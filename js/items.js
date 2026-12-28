@@ -4,7 +4,7 @@ function clampUnit(u) { u.x = clampX(u.x); u.z = clampZ(u.z); }
 function newUnit(kind, team, x, z, mesh) {
   const u = {
     id: uid++, kind: kind, team: team,
-    isChamp: kind === 'yasuo' || kind === 'azir' || kind === 'aatrox',
+    isChamp: Object.prototype.hasOwnProperty.call(DEFS, kind),
     tauntT: 0, recFx: 0, colR: 0, airMax: 0, asMul: 1, crit: 0, rPenT: 0, recallT: 0, sup: false, tStk: 0, tStkUntil: 0, tStkTarget: null, isStruct: kind === 'tower' || kind === 'nexus' || kind === 'inhib',
     x: x, z: z, y: 0, yaw: team === 0 ? Math.PI / 2 : -Math.PI / 2,
     hp: 1, maxHp: 1, mp: 0, maxMp: 0, ad: 0, ap: 0, armor: 0, mr: 0,
@@ -32,6 +32,7 @@ function recalc(u) {
   u.armor = d.armor + d.arg * L;
   u.mr = d.mr + d.mrg * L + (u.kind === "yasuo" ? 15 : 0);
   u.maxMp = d.mana ? d.mp + d.mpg * L : 100;
+  if (u.ex && u.ex.souls) { u.armor += u.ex.souls; u.ap += u.ex.souls; }
   u.regen = d.regen + d.regg * L;
   u.mpRegen = d.mpr + d.mprg * L;
   let bAs = 0;
@@ -145,7 +146,7 @@ const AIP = [
 ];
 let AI = AIP[1];
 function icn(e) {
-  const v = ICONS[e];
+  const v = ICONS[e] || EXT_ICONS[e];
   return v ? '<svg class="svgi" viewBox="0 0 48 48" aria-hidden="true">' + v + '</svg>' : e;
 }
 function mkItem(n, ic, cost, ad, ap, ar, hp, ms, as, cr, d, uniq) { return { n: n, ic: ic, cost: cost, ad: ad, ap: ap, ar: ar, hp: hp, ms: ms, as: as, cr: cr, d: d, uniq: uniq }; }
@@ -272,9 +273,9 @@ function recCount(u) {
   RC_OWN.fill(0);
   for (let i = 0; i < 6; i++) if (u.items[i] >= 0) recAdd(u.items[i]);
 }
-const REC_OFF = { yasuo: [14, 24, 18, 19], aatrox: [19, 17, 24, 14], azir: [23, 20, 15, 9] };
-const REC_BOOT = { yasuo: 12, aatrox: 12, azir: 13 };
-const REC_GW = { yasuo: 22, aatrox: 22, azir: -1 };
+const REC_OFF = { yasuo: [14, 24, 18, 19], aatrox: [19, 17, 24, 14], azir: [23, 20, 15, 9], jin: [14, 24, 18, 19], magma: [19, 17, 24, 14], fox: [23, 20, 15, 9], warden: [19, 17, 24, 14] };
+const REC_BOOT = { yasuo: 12, aatrox: 12, azir: 13, jin: 12, magma: 12, fox: 13, warden: 12 };
+const REC_GW = { yasuo: 22, aatrox: 22, azir: -1, jin: 22, magma: 22, fox: -1, warden: -1 };
 const recL = new Int16Array(12);
 let recN = 0;
 function recPush(k) {
@@ -289,7 +290,7 @@ function buildRec(u) {
   for (let i = 0; i < champs.length; i++) {
     const c = champs[i];
     if (c.team === u.team) continue;
-    if (c.kind === 'azir') ap++; else ad++;
+    if (c.kind === 'azir' || (EXT[c.kind] && EXT[c.kind].ap)) ap++; else ad++;
     if (c.kind === 'aatrox') heal++;
   }
   const off = REC_OFF[u.kind];
@@ -418,7 +419,7 @@ function learnSkill(u, s) {
   return true;
 }
 function autoLearn(u) {
-  const ord = u.kind === 'azir' ? AZ_ORD : (u.kind === 'aatrox' ? AX_ORD : YA_ORD);
+  const ord = EXT[u.kind] ? EXT[u.kind].ord : u.kind === 'azir' ? AZ_ORD : (u.kind === 'aatrox' ? AX_ORD : YA_ORD);
   while (u.skillPts > 0) {
     if (learnSkill(u, 3)) continue;
     let pick = -1;
@@ -509,6 +510,7 @@ function spellTipHtml(p, i) {
   return '<div class="tn">' + sp.n + ' <span class="tl">[' + key + ']</span></div><div>' + sp.d + '</div>' + hl + '<div>재사용 대기시간: <span class="tv">' + sp.cd + '초</span>' + (rem > 0 ? ' · 남은 시간 <span class="tv">' + Math.ceil(rem) + '초</span>' : '') + '</div>';
 }
 function passiveTipHtml(p) {
+  if (EXT[p.kind]) return '<div class="tn">' + EXT[p.kind].passiveText[0] + ' <span class="tl">[패시브]</span></div><div>' + EXT[p.kind].passiveText[1] + '</div>';
   if (p.kind === 'aatrox') {
     const pc = 4 + 6 * (p.level - 1) / 17;
     return '<div class="tn">수정 태세 <span class="tl">[패시브]</span></div><div>기본 공격이 대상 최대 체력에 비례하는 마법 피해를 추가로 입히고, 가한 피해량만큼 체력을 회복합니다(미니언 상대로는 회복 25%). 준비되면 기본 공격 사거리가 늘어납니다.</div><div>추가 피해: <span class="tv">최대 체력의 ' + pc.toFixed(1) + '%</span></div><div>재사용 대기시간: <span class="tv">' + axPasMax(p).toFixed(1) + '초</span>' + (p.pasT > 0 ? ' · 남은 시간 <span class="tv">' + Math.ceil(p.pasT) + '초</span>' : '') + '</div><div class="tl">챔피언에게 기본 공격·스킬이 적중하면 2초, 망치 끝이 적중하면 4초 감소</div>';
@@ -556,6 +558,7 @@ function aatroxTipHtml(p, i) {
 }
 function tipHtml(p, i) {
   if (i === 7) return passiveTipHtml(p);
+  if (EXT[p.kind] && i < 4) return extTip(p, i);
   if (p.kind === 'aatrox' && i < 4) return aatroxTipHtml(p, i);
   if (i >= 4) return spellTipHtml(p, i);
   const k = p.def.skills[i];
@@ -653,7 +656,7 @@ const auraMat1 = new THREE.MeshBasicMaterial({ color: 0xcfefff, transparent: tru
 const auraMat2 = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7, wireframe: true, depthWrite: false });
 function createChampion(kind, team, x, z) {
   const def = DEFS[kind];
-  const mesh = kind === 'yasuo' ? buildYasuo(team) : (kind === 'aatrox' ? buildAatrox(team) : buildAzir(team));
+  const mesh = EXT[kind] ? buildExt(kind, team) : kind === 'yasuo' ? buildYasuo(team) : (kind === 'aatrox' ? buildAatrox(team) : buildAzir(team));
   scene.add(mesh);
   if (kind === 'yasuo') {
     const a1 = new THREE.Mesh(auraGeo, auraMat1);
@@ -732,6 +735,7 @@ function createChampion(kind, team, x, z) {
   u.name = def.name;
   u.level = 6;
   u.sl = kind === 'azir' ? [1, 3, 1, 1] : [3, 1, 1, 1];
+  if (EXT[kind]) EXT[kind].reset(u);
   u.skillPts = u.level - (u.sl[0] + u.sl[1] + u.sl[2] + u.sl[3]);
   u.gold = 0;
   u.items = [-1, -1, -1, -1, -1, -1];

@@ -132,6 +132,7 @@ function killUnit(d, s) {
     d.stunT = 0;
     d.slowT = 0;
     d.slowAmt = 0;
+    if (EXT[d.kind]) EXT[d.kind].reset(d);
     d.forceT = 0;
     d.dashT = 0;
     d.eqQueued = false;

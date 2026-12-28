@@ -413,7 +413,7 @@ function initHud() {
   abEl[4].title = SPELLS[p.sp[0]].n + ' - ' + SPELLS[p.sp[0]].d;
   abEl[5].title = SPELLS[p.sp[1]].n + ' - ' + SPELLS[p.sp[1]].d;
   abEl[6].title = '표식';
-  abIc[7].innerHTML = icn(p.kind === 'azir' ? 'P_AZ' : (p.kind === 'aatrox' ? 'P_AX' : 'P_YA'));
+  abIc[7].innerHTML = icn(EXT[p.kind] ? EXT[p.kind].passive : p.kind === 'azir' ? 'P_AZ' : (p.kind === 'aatrox' ? 'P_AX' : 'P_YA'));
   refreshStats();
 }
 function setCd(i, cd, total, low, cnt) {
@@ -487,6 +487,13 @@ function updateHud(dt) {
         low = true;
         if (p.wRecharge > cd) { cd = p.wRecharge; tot = wRech(p); }
       }
+    } else if (p.kind === 'jin' && i === 3) {
+      cnt = p.ex.rN;
+      if (p.ex.rT > 0) { cd = p.ex.rGap > 0 ? p.ex.rGap : 0; low = false; }
+    } else if (p.kind === 'fox' && i === 3 && p.ex.rT > 0 && p.ex.rN > 0) {
+      cnt = p.ex.rN;
+      cd = p.ex.rGap > 0 ? p.ex.rGap : 0;
+      low = false;
     } else if (!isAzir && i === 0) cnt = p.qStacks;
     setCd(i, cd, tot, low, cnt);
     const can = canLearn(p, i);
@@ -499,6 +506,7 @@ function updateHud(dt) {
   }
   if (isAzir) setCd(7, p.pCd, p.pCd > SIGIL_CD ? SIGIL_CD_TWIN : SIGIL_CD, false, 0);
   else if (p.kind === 'aatrox') setCd(7, p.pasT, axPasMax(p), false, 0);
+  else if (EXT[p.kind]) setCd(7, EXT[p.kind].pas(p), 8, false, EXT[p.kind].count(p));
   else setCd(7, 0, 1, p.mp < 100, 0);
   const pr = isAzir ? (p.pCd <= 0 ? 1 : 0) : (p.mp >= 100 ? 1 : 0);
   if (pr !== last.pas) { last.pas = pr; abEl[7].classList.remove('canup'); }
@@ -835,7 +843,7 @@ function drawMini() {
       mctx.font = 'bold 7px sans-serif';
       mctx.textAlign = 'center';
       mctx.textBaseline = 'middle';
-      mctx.fillText(u.kind === 'azir' ? 'A' : (u.kind === 'aatrox' ? 'X' : 'Y'), x, z + 0.5);
+      mctx.fillText(EXT[u.kind] ? EXT[u.kind].letter : u.kind === 'azir' ? 'A' : (u.kind === 'aatrox' ? 'X' : 'Y'), x, z + 0.5);
     } else {
       mctx.fillRect(x - 1.5, z - 1.5, 3, 3);
     }
@@ -874,6 +882,7 @@ function update(dt) {
     updateSoldiers(dt);
     updateRWalls(dt);
     updateProjs(dt);
+    updateRoster(dt);
     updateAxChains(dt);
     updateBeams(dt);
     updateWalls(dt);
@@ -1005,7 +1014,7 @@ let loadPick = null;
 let loading = false;
 let portR = null;
 const portCache = {};
-const KIND_ROLE = { azir: '별의 인도자', yasuo: '떠도는 검사', aatrox: '깨어난 바위' };
+const KIND_ROLE = { azir: '별의 인도자', yasuo: '떠도는 검사', aatrox: '깨어난 바위', jin: EXT.jin.role, magma: EXT.magma.role, fox: EXT.fox.role, warden: EXT.warden.role };
 const chmEls = document.querySelectorAll('.chm');
 const lockEl = $('lockBtn');
 function portrait(kind, team, bust) {
@@ -1028,7 +1037,7 @@ function portrait(kind, team, bust) {
       sc.add(rim);
       portR = { r: r, sc: sc, cam: new THREE.PerspectiveCamera(26, 0.8, 0.1, 60), box: new THREE.Box3(), c: new THREE.Vector3(), sz: new THREE.Vector3() };
     }
-    const m = kind === 'yasuo' ? buildYasuo(team) : (kind === 'aatrox' ? buildAatrox(team) : buildAzir(team));
+    const m = EXT[kind] ? buildExt(kind, team) : kind === 'yasuo' ? buildYasuo(team) : (kind === 'aatrox' ? buildAatrox(team) : buildAzir(team));
     m.rotation.y = -0.5;
     m.traverse(function (o) { if (o.isMesh && o.geometry === teamRingGeo) o.visible = false; });
     portR.sc.add(m);
@@ -1070,10 +1079,10 @@ function csSelect(k) {
   lockEl.disabled = false;
 }
 function pickTeams(kind) {
-  const pool = ['azir', 'yasuo', 'aatrox'];
+  const pool = SV_KINDS.slice();
   const rest = [];
   for (let i = 0; i < pool.length; i++) if (pool[i] !== kind) rest.push(pool[i]);
-  const other = rest[Math.random() < 0.5 ? 0 : 1];
+  const other = rest[(Math.random() * rest.length) | 0];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = (Math.random() * (i + 1)) | 0;
     const tmp = pool[i];

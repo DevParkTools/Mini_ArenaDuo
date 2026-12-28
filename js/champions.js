@@ -850,6 +850,9 @@ function cast(u, slot, tx, tz) {
   castFail = '';
   if (!u.alive) return false;
   const free = u.stunT <= 0 && u.airT <= 0 && u.forceT <= 0;
+  const ext = EXT[u.kind];
+  if (ext && ext.recast && free && ext.recast(u, slot, tx, tz)) return true;
+  if (ext && u.ex.rT > 0 && u.kind === 'jin') { castFail = '행동 불가 상태입니다'; return false; }
   const eq = u.kind === 'yasuo' && slot === 0 && u.dashT > 0 && free;
   const rOk = u.kind === 'yasuo' && slot === 3 && free;
   const axE = u.kind === 'aatrox' && slot === 2 && free;
@@ -860,14 +863,14 @@ function cast(u, slot, tx, tz) {
   if (u.cd[slot] > 0) { castFail = '재사용 대기 중'; return false; }
   const cost = skCost(u, slot);
   if (u.def.mana && u.mp < cost) { castFail = '마나가 부족합니다'; return false; }
-  const ok = u.kind === 'yasuo' ? castYasuo(u, slot, tx, tz, eq) : (u.kind === 'aatrox' ? castAatrox(u, slot, tx, tz) : castAzir(u, slot, tx, tz));
+  const ok = ext ? ext.cast(u, slot, tx, tz) : u.kind === 'yasuo' ? castYasuo(u, slot, tx, tz, eq) : (u.kind === 'aatrox' ? castAatrox(u, slot, tx, tz) : castAzir(u, slot, tx, tz));
   if (!ok) return false;
   if (u.kind === 'yasuo' && slot === 0 && !eq) u.lockT = Math.max(u.lockT, u.bigQ ? 0.3 : 0.22);
   startCastAnim(u, slot, eq);
-  if (slot < 3) ringFx(u.x, u.z, 0.3, 1.9, u.kind === 'azir' ? 0xa58cff : (u.kind === 'aatrox' ? tcA(0xff5a5a, u.team) : 0x59b9ff), 0.25);
+  if (slot < 3) ringFx(u.x, u.z, 0.3, 1.9, ext ? ext.color : u.kind === 'azir' ? 0xa58cff : (u.kind === 'aatrox' ? tcA(0xff5a5a, u.team) : 0x59b9ff), 0.25);
   if (u === player) addShake(slot === 3 ? 0.3 : 0.07, 0.15);
   u.recallT = 0;
-  sfx(u.kind === 'azir' ? 10 + slot : (u.kind === 'aatrox' ? 34 + slot : 14 + slot), u.x, u.z);
+  sfx(ext ? ext.sfx + slot : u.kind === 'azir' ? 10 + slot : (u.kind === 'aatrox' ? 34 + slot : 14 + slot), u.x, u.z);
   u.cd[slot] = skCd(u, slot);
   if (u.def.mana) u.mp -= cost;
   return true;
@@ -1086,6 +1089,7 @@ function deliverAttack(u) {
   const dx = t.x - u.x;
   const dz = t.z - u.z;
   const d = Math.sqrt(dx * dx + dz * dz);
+  if (EXT[u.kind] && EXT[u.kind].attack && EXT[u.kind].attack(u, t)) return;
   if (u.kind === 'azir') {
     let first = true;
     let any = false;

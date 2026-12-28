@@ -31,6 +31,7 @@ function updateChampTimers(u, dt) {
     }
   }
   if (u.kind === 'aatrox') updateAatrox(u, dt);
+  if (EXT[u.kind]) EXT[u.kind].update(u, dt);
   if (u.recallT > 0) {
     if (u.order !== 0 || u.lockT > 0 || u.windT > 0 || u.dashT > 0 || u.stunT > 0 || u.airT > 0 || u.forceT > 0) {
       u.recallT = 0;
@@ -594,6 +595,10 @@ function aiSkills(u, t, hr) {
     else if (sd === 'exhaust' && d < 5.5 && hr < 0.6) useSummoner(u, 0, t.x, t.z);
     else if (sd === 'ghost' && d > 5 && d < 10 && t.hp < t.maxHp * 0.5) useSummoner(u, 0, u.x, u.z);
   }
+  if (EXT[u.kind]) {
+    if (!t.isStruct) EXT[u.kind].ai(u, t, hr, d);
+    return;
+  }
   if (u.kind === 'aatrox') {
     if (u.axQT > 0) {
       if (u.cd[2] <= 0 && d > 3.4 && d < 8) cast(u, 2, t.x, t.z);
@@ -671,6 +676,7 @@ function yaWallBetween(u, t) {
   return false;
 }
 function aiChampion(u, dt) {
+  if (EXT[u.kind] && EXT[u.kind].channel && EXT[u.kind].channel(u)) return;
   if (u.kind === 'yasuo' && u.alive && u.dashT > 0 && u.aiEqT > gameTime && u.cd[0] <= 0 && !u.eqQueued) {
     u.aiEqT = 0;
     cast(u, 0, u.aiEqX, u.aiEqZ);

@@ -529,3 +529,8 @@ body.tch #shopList{grid-template-columns:repeat(3,1fr)}body.tch .si{min-height:6
 #dpHook{background:radial-gradient(ellipse at center,#1a1530,#08060f)}
 #modeN,#urfBtn{white-space:nowrap}
 @media (max-height:520px) and (max-width:640px){#modeN,#urfBtn{min-width:0;padding:4px 3px}#modeN b,#urfBtn b{font-size:11px;letter-spacing:0}#modeN.on::after,#urfBtn.on::after{display:none}}
+#csGrid{flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px;margin-left:auto;margin-right:auto}
+.chm{width:70px}
+.chm .ph{width:60px;height:60px}
+.chm .cn{font-size:11px}
+@media (max-height:520px){#csGrid{max-width:250px}.chm{width:56px}.chm .ph{width:44px;height:44px}.chm .cn{font-size:9px}.chm .cms{display:none}}

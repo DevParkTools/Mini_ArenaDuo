@@ -197,7 +197,7 @@ function newSave() {
     v: 1,
     set: { diff: 1, red: false, urf: false, sp: ['heal', 'flash'], champ: 'azir', sfx: 1, mus: 1 },
     tot: { g: 0, w: 0, k: 0, d: 0, a: 0, cs: 0, t: 0, bk: 0, ba: 0, bdmg: 0, fast: 0, streak: 0, bstreak: 0 },
-    ms: { azir: newMs(), yasuo: newMs(), aatrox: newMs() },
+    ms: SV_KINDS.reduce(function (o, k) { o[k] = newMs(); return o; }, {}),
     hist: []
   };
 }
