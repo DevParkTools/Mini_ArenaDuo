@@ -162,8 +162,8 @@ function updateSoldiers(dt) {
         e.qStamp = s.castId;
         damage(o, e, AZ_Q[rk(o, 0) - 1] + o.ap * azC(0, rk(o, 0)), 1);
         skillHit(o, e, 1);
-        e.slowT = 1;
-        e.slowAmt = 0.25;
+        e.slowT = Math.max(e.slowT, 1);
+        e.slowAmt = Math.max(e.slowAmt, 0.25);
         sparkBurst(e.x, 1.0, e.z, 8, 5, 3, 0xa58cff, 0.4);
         arcFx(e.x, 1.0, e.z, Math.atan2(s.tx - e.x, s.tz - e.z), 1.4, 0.9, 2.0, 1.3, 0xa58cff, 0.22, 0, 0);
       }
@@ -1113,11 +1113,10 @@ function deliverAttack(u) {
       sfx(2, s.x, s.z);
       for (let k = 0; k < hitN; k++) {
         const e = hitBuf[k];
-        const m = e === t ? (first ? 1 : 0.25) : pierceMul(u.level);
         let ai = 0;
         while (ai < accN && solAccE[ai] !== e) ai++;
         if (ai === accN) { solAccE[accN] = e; solAccM[accN] = 0; accN++; }
-        solAccM[ai] += m;
+        solAccM[ai] += (solAccM[ai] === 0 ? 1 : 0.25) * (e === t ? 1 : pierceMul(u.level));
       }
       atkSol = false;
       first = false;

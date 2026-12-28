@@ -446,7 +446,7 @@ function healUnit(u, a) {
   floater(u, a, 4);
 }
 function knockUp(u, t) {
-  if (u.kind === 'aatrox' && (u.axQT > 0 || u.dashT > 0 || u.lockT > 0 || u.windT > 0)) return;
+  if (u.kind === 'aatrox' && (u.axQT > 0 || u.dashT > 0 || u.lockT > 0)) return;
   u.airT = Math.max(u.airT, t);
   u.airH = 0;
   sfx(7, u.x, u.z);
@@ -578,6 +578,7 @@ function trySigilClick() {
   const dx = d.x - p.x;
   const dz = d.z - p.z;
   if (dx * dx + dz * dz > SIGIL_R * SIGIL_R) { showMsg('표식이 너무 멉니다 (거리 600 이내)'); return true; }
+  if (p.stunT > 0 || p.airT > 0 || p.forceT > 0 || p.dashT > 0) { showMsg('행동 불가 상태입니다'); return true; }
   placeSolar(p, d);
   return true;
 }

@@ -206,7 +206,7 @@ function updateUnit(u, dt) {
   u.moving = false;
   if (u.atkCd > 0) u.atkCd -= dt;
   if (u.stunT > 0) u.stunT -= dt;
-  if (u.slowT > 0) u.slowT -= dt;
+  if (u.slowT > 0) { u.slowT -= dt; if (u.slowT <= 0) u.slowAmt = 0; }
   if (u.invulT > 0) u.invulT -= dt;
   if (u.lockT > 0) u.lockT -= dt;
   if (u.speedBoostT > 0) u.speedBoostT -= dt;
@@ -807,7 +807,8 @@ function aiChampion(u, dt) {
     }
   }
   let t = findEnemy(u, u.kind === 'azir' ? 11 : 10);
-  if (t && !dive && !siege && towerAt(u.team, t.x, t.z, 0) !== null) {
+  if (t && !siege && t.kind === 'tower' && !t.temp && !u.diving && !minionsAt(u.team, t)) t = null;
+  if (t && !u.diving && !siege && towerAt(u.team, t.x, t.z, 0) !== null) {
     if (u.kind === 'azir' && (u.wCharges > 0 || soldierCount(u) > 0)) {
       aiSkills(u, t, hr);
       const adx = t.x - u.x;

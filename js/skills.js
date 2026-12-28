@@ -131,6 +131,7 @@ function killUnit(d, s) {
     d.airT = 0;
     d.stunT = 0;
     d.slowT = 0;
+    d.slowAmt = 0;
     d.forceT = 0;
     d.dashT = 0;
     d.eqQueued = false;
@@ -225,6 +226,7 @@ function respawn(u) {
   u.rT = 0;
   u.rHitN = 0;
   u.slowT = 0;
+  u.slowAmt = 0;
   u.shield = 0;
   u.dashT = 0;
   u.forceT = 0;
@@ -670,7 +672,7 @@ function updateProjs(dt) {
   }
 }
 const soldiers = [];
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 20; i++) {
   soldiers.push({ on: false, owner: null, mesh: null, team: -1, x: 0, z: 0, ox: 0, oz: 0, tx: 0, tz: 0, state: 0, life: 0, age: 0, castId: 0, atkT: 0, glT: 0, faced: false, atkDur: 0.3, trailT: 0, faceYaw: 0, warned: false, sandT: 0, danger: false });
 }
 function spawnSoldier(owner, x, z) {
@@ -894,7 +896,9 @@ function pierceMul(lv) {
 function soldiersWindup(u, t) {
   for (let i = 0; i < soldiers.length; i++) {
     const s = soldiers[i];
-    if (!s.on || s.owner !== u || s.state !== 0 || !soldierCanHit(u, s, t, 0)) continue;
+    if (!s.on || s.owner !== u) continue;
+    s.aimT = null;
+    if (s.state !== 0 || !soldierCanHit(u, s, t, 0)) continue;
     s.faceYaw = Math.atan2(t.x - s.x, t.z - s.z);
     s.faced = true;
     s.atkDur = u.windup * 2;
