@@ -245,6 +245,7 @@ function tryLearn(slot) {
   else showMsg(p.skillPts > 0 ? '지금은 배울 수 없는 스킬입니다' : '스킬 포인트가 없습니다');
 }
 function pressSkill(slot) {
+  if (augPause) return;
   const p = player;
   aimKey = slot;
   if (!p || !p.alive) return;
@@ -649,6 +650,7 @@ function saveSet() {
   save.set.diff = selDiff;
   save.set.red = sideRed;
   save.set.urf = urf;
+  save.set.aug = augMode;
   save.set.sp[0] = selSp[0];
   save.set.sp[1] = selSp[1];
   save.set.sfx = sfxVol;

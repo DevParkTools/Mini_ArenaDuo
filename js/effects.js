@@ -195,7 +195,7 @@ function newMs() { return { xp: 0, g: 0, w: 0, k: 0, d: 0, a: 0 }; }
 function newSave() {
   return {
     v: 1,
-    set: { diff: 1, red: false, urf: false, sp: ['heal', 'flash'], champ: 'azir', sfx: 1, mus: 1 },
+    set: { diff: 1, red: false, urf: false, aug: false, sp: ['heal', 'flash'], champ: 'azir', sfx: 1, mus: 1 },
     tot: { g: 0, w: 0, k: 0, d: 0, a: 0, cs: 0, t: 0, bk: 0, ba: 0, bdmg: 0, fast: 0, streak: 0, bstreak: 0 },
     ms: SV_KINDS.reduce(function (o, k) { o[k] = newMs(); return o; }, {}),
     hist: []
@@ -212,6 +212,7 @@ function loadSave() {
       if (typeof o.set.diff === 'number' && o.set.diff >= 0 && o.set.diff < 4) base.set.diff = o.set.diff;
       base.set.red = o.set.red === true;
       base.set.urf = o.set.urf === true;
+        base.set.aug = o.set.aug === true;
       if (Array.isArray(o.set.sp) && o.set.sp.length === 2) base.set.sp = [String(o.set.sp[0]), String(o.set.sp[1])];
       if (typeof o.set.sfx === 'number') base.set.sfx = Math.max(0, Math.min(1, o.set.sfx));
       if (typeof o.set.mus === 'number') base.set.mus = Math.max(0, Math.min(1, o.set.mus));

@@ -13,7 +13,7 @@ function newUnit(kind, team, x, z, mesh) {
     alive: true, targetable: true, mesh: mesh, order: 0, mx: x, mz: z, target: null, moving: false,
     stunT: 0, airT: 0, airY: 0, slowT: 0, slowAmt: 0, shield: 0, shieldT: 0, lockT: 0, invulT: 0,
     dashT: 0, dvx: 0, dvz: 0, dashKind: 0, dashSoldier: null, dtx: 0, dtz: 0, forceT: 0, fvx: 0, fvz: 0,
-    speedBoostT: 0, speedBoost: 0,
+    speedBoostT: 0, speedBoost: 0, augs: [], av: null, augKills: 0, augRng: 0, augGuardAt: 0, augReviveAt: 0, augBoltT: 0, burnT: 0, burnAcc: 0, burnBy: null, dr: 0, drT: 0, luxT: 0, luxBy: null, dawnT: 0, dawnBy: null,
     level: 1, xp: 0, kills: 0, deaths: 0, assists: 0, cs: 0, respawnT: 0, respawnMax: 1, cid: 0, dmgTs: null, bush: -1, revealT: -99, temp: false, life: 0, twin: false, dmgT: -99, spawnZ: 0, ruin: null, unlocked: false, lastHitBy: null, lastHitT: 0, recDone: [], cdr: 0, apen: 0, gw: false, cutUntil: 0, sbT: 0, sbTarget: null, diving: false, aiZ: 0, aiZt: 0, ls: 0, buyLog: [], streak: 0, mkN: 0, mkT: -99, mkRep: 0, cheat: false, pCd: 0, sigil: null, sigilT: 0, hinted: false, occ: null, owner: null, ruinOf: null, buildT: 0,
     retreating: false, retreatEnd: 0, backing: false, backEnd: 0, pasT: 0, axQT: 0, axQN: 0, axQDx: 0, axQDz: 1, axRT: 0, axMsT: 0, axFxT: 0, axBig: false, fearT: 0, fearX: 0, fearZ: 0, shopT: 0, cd: [0, 0, 0, 0], sumCd: [0, 0, 0], sp: ['heal', 'flash'], exT: 0, ghT: 0, aiEqT: 0, aiEqX: 0, aiEqZ: 0, aiMode: 0, aiModeT: 0, igT: 0, igAcc: 0, igDmg: 0, igSrc: null, buffT: 0, aiT: Math.random() * 0.2, aiState: 0,
     fxT: 0, nash: false, ie: false, comboR: false, dOut: 0, dOutC: 0, dIn: 0, bigQ: false, humAt: 0, spQ: -1, spT: null, spUntil: 0, spLx: 0, spLz: 0, eMarkT: 0, eMarkD: 8, eMarkBy: null, eqLast: -99, comboT: null, comboEnd: 0, qStamp: 0, tStamp: 0, eStamp: 0, qStacks: 0, qStackT: 0,
@@ -42,6 +42,9 @@ function recalc(u) {
   let bPen = 0;
   let hasGw = false;
   const oldQ = u.kind === 'yasuo' && u.cd[0] > 0 ? skCd(u, 0) : 0;
+  const av = u.av;
+  u.range -= u.augRng;
+  u.augRng = 0;
   u.speed = d.speed;
   if (u.items !== null) {
     for (let i = 0; i < 6; i++) {
@@ -62,6 +65,17 @@ function recalc(u) {
       u.speed += it.ms;
     }
   }
+  if (av !== null) {
+    u.ad += av.ad;
+    u.ap += av.ap;
+    u.armor += av.ar;
+    u.mr += av.mr;
+    u.maxHp += av.hp;
+    bAs += av.as;
+    bCr += av.cr;
+    bLs += av.ls;
+    bCd += av.cdr;
+  }
   if (u.cheat) bAs += 1;
   if (urf) { bAs += 0.5; u.speed *= 1.2; }
   u.asMul = (1 + d.asg * L) * (1 + bAs);
@@ -72,6 +86,15 @@ function recalc(u) {
   u.gw = hasGw;
   u.nash = u.items.indexOf(23) >= 0;
   u.ie = u.items.indexOf(24) >= 0;
+  if (EXT[u.kind] && EXT[u.kind].stats) EXT[u.kind].stats(u);
+  if (av !== null) {
+    u.maxHp *= 1 + av.hpPct;
+    u.ad *= 1 + av.adPct;
+    u.ap *= 1 + av.apPct;
+    u.speed *= 1 + av.ms + (av.snipe && u.def.range <= 2.5 ? 0.15 : 0);
+    u.cdr = Math.min(0.65, u.cdr + av.cdrX);
+    if (av.snipe && u.def.range > 2.5) { u.augRng = 1.5; u.range += 1.5; }
+  }
   if (oldQ > 0) u.cd[0] = u.cd[0] * skCd(u, 0) / oldQ;
   const rawCr = bCr * (u.kind === 'yasuo' ? 2 : 1);
   u.crit = Math.min(1, rawCr);
@@ -273,9 +296,10 @@ function recCount(u) {
   RC_OWN.fill(0);
   for (let i = 0; i < 6; i++) if (u.items[i] >= 0) recAdd(u.items[i]);
 }
-const REC_OFF = { yasuo: [14, 24, 18, 19], aatrox: [19, 17, 24, 14], azir: [23, 20, 15, 9], jin: [14, 24, 18, 19], magma: [19, 17, 24, 14], fox: [23, 20, 15, 9], warden: [19, 17, 24, 14] };
-const REC_BOOT = { yasuo: 12, aatrox: 12, azir: 13, jin: 12, magma: 12, fox: 13, warden: 12 };
-const REC_GW = { yasuo: 22, aatrox: 22, azir: -1, jin: 22, magma: 22, fox: -1, warden: -1 };
+const REC_OFF = { yasuo: [14, 24, 18, 19], aatrox: [19, 17, 24, 14], azir: [23, 20, 15, 9] };
+const REC_BOOT = { yasuo: 12, aatrox: 12, azir: 13 };
+const REC_GW = { yasuo: 22, aatrox: 22, azir: -1 };
+for (const k in EXT) { REC_OFF[k] = EXT[k].rec; REC_BOOT[k] = EXT[k].ap ? 13 : 12; REC_GW[k] = EXT[k].ap || k === 'warden' ? -1 : 22; }
 const recL = new Int16Array(12);
 let recN = 0;
 function recPush(k) {

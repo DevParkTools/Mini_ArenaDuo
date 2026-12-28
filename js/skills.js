@@ -68,6 +68,7 @@ function killUnit(d, s) {
       if (gameTime - d.dmgTs[c.cid] <= 10) {
         asBuf[asN++] = c;
         c.assists++;
+        augKill(c);
         if (c.kind === 'aatrox') axTake(c);
         c.gold += 150;
         if (c === player) floater(d, 150, 5);
@@ -91,6 +92,7 @@ function killUnit(d, s) {
         ringFx(s.x, s.z, 0.4, 2.4, 0x6ab0ff, 0.5);
       }
       s.kills++;
+      augKill(s);
       s.streak++;
       s.gold += bounty;
       if (s === player) floater(d, bounty, 5);
@@ -132,7 +134,7 @@ function killUnit(d, s) {
     d.stunT = 0;
     d.slowT = 0;
     d.slowAmt = 0;
-    if (EXT[d.kind]) EXT[d.kind].reset(d);
+    if (EXT[d.kind]) { EXT[d.kind].reset(d); recalc(d); }
     d.forceT = 0;
     d.dashT = 0;
     d.eqQueued = false;

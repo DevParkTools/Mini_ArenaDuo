@@ -32,6 +32,7 @@ function updateChampTimers(u, dt) {
   }
   if (u.kind === 'aatrox') updateAatrox(u, dt);
   if (EXT[u.kind]) EXT[u.kind].update(u, dt);
+  if (augMode) { augTick(u, dt); if (!u.alive) return; }
   if (u.recallT > 0) {
     if (u.order !== 0 || u.lockT > 0 || u.windT > 0 || u.dashT > 0 || u.stunT > 0 || u.airT > 0 || u.forceT > 0) {
       u.recallT = 0;

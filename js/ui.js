@@ -563,7 +563,7 @@ function updateHud(dt) {
   }
   if (teamKills[0] !== last.sb) { last.sb = teamKills[0]; el.sb.textContent = teamKills[0]; }
   if (teamKills[1] !== last.sr) { last.sr = teamKills[1]; el.sr.textContent = teamKills[1]; }
-  const kda = (urf ? '⚡URF  ' : '') + p.kills + '/' + p.deaths + '/' + p.assists + '   CS ' + p.cs;
+  const kda = (urf ? '⚡URF  ' : (augMode ? '✦증강  ' : '')) + p.kills + '/' + p.deaths + '/' + p.assists + '   CS ' + p.cs;
   if (kda !== last.kda) { last.kda = kda; el.kda.textContent = kda; }
   if (!p.alive) {
     const ds = Math.ceil(p.respawnT);
@@ -883,6 +883,7 @@ function update(dt) {
     updateRWalls(dt);
     updateProjs(dt);
     updateRoster(dt);
+    augUpdate();
     updateAxChains(dt);
     updateBeams(dt);
     updateWalls(dt);
@@ -1014,7 +1015,22 @@ let loadPick = null;
 let loading = false;
 let portR = null;
 const portCache = {};
-const KIND_ROLE = { azir: '별의 인도자', yasuo: '떠도는 검사', aatrox: '깨어난 바위', jin: EXT.jin.role, magma: EXT.magma.role, fox: EXT.fox.role, warden: EXT.warden.role };
+const KIND_ROLE = { azir: '별의 인도자', yasuo: '떠도는 검사', aatrox: '깨어난 바위' };
+for (const k in EXT) KIND_ROLE[k] = EXT[k].role;
+const ROLE_ORDER = ['전사', '탱커', '암살자', '마법사', '원딜', '지원가'];
+const BASE_CLS = { azir: '마법사', yasuo: '전사', aatrox: '전사' };
+(function () {
+  let h = '';
+  for (let i = 0; i < ROLE_ORDER.length; i++) {
+    h += '<div class="rcol"><div class="rh">' + ROLE_ORDER[i] + '</div>';
+    for (let j = 0; j < SV_KINDS.length; j++) {
+      const k = SV_KINDS[j];
+      if ((EXT[k] ? EXT[k].cls : BASE_CLS[k]) === ROLE_ORDER[i]) h += '<div class="chm" data-k="' + k + '"><div class="ph"></div><div class="cn">' + KIND_NAME[k] + '</div><div class="cms" id="cms_' + k + '"></div></div>';
+    }
+    h += '</div>';
+  }
+  $('csGrid').innerHTML = h;
+})();
 const chmEls = document.querySelectorAll('.chm');
 const lockEl = $('lockBtn');
 function portrait(kind, team, bust) {
@@ -1189,17 +1205,22 @@ function startGame(kind) {
     buildEd(enemyChamps[i]);
   }
   updateVision(0, true);
+  augStart();
 }
 const sideEls = document.querySelectorAll('.side[data-s]');
 const urfEl = $('urfBtn');
 const modeNEl = $('modeN');
 function csMode() {
   urfEl.classList.toggle('on', urf);
-  modeNEl.classList.toggle('on', !urf);
+  augModeEl.classList.toggle('on', augMode);
+  modeNEl.classList.toggle('on', !urf && !augMode);
 }
-urfEl.addEventListener('click', function () { urf = true; csMode(); saveSet(); });
-modeNEl.addEventListener('click', function () { urf = false; csMode(); saveSet(); });
+urfEl.addEventListener('click', function () { urf = true; augMode = false; csMode(); saveSet(); });
+const augModeEl = $('augBtn');
+augModeEl.addEventListener('click', function () { augMode = true; urf = false; csMode(); saveSet(); });
+modeNEl.addEventListener('click', function () { urf = false; augMode = false; csMode(); saveSet(); });
 if (save.set.urf) urf = true;
+else if (save.set.aug) augMode = true;
 csMode();
 for (let i = 0; i < sideEls.length; i++) {
   sideEls[i].addEventListener('click', function () {
@@ -1270,7 +1291,7 @@ function frame(now) {
   if (dt > 0.05) dt = 0.05;
   if (dt < 0) dt = 0;
   if (hitStopT > 0) { hitStopT -= dt; dt *= 0.06; }
-  if (started && !settingsOpen) { update(dt); musicTick(); qHumTick(); }
+  if (started && !settingsOpen && !augPause) { update(dt); musicTick(); qHumTick(); }
   updateSnow(dt);
   renderer.render(scene, camera);
 }

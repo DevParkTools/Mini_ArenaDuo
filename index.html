@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>미니 아레나</title>
-<link rel="stylesheet" href="css/style.css?v=20261230">
+<link rel="stylesheet" href="css/style.css?v=20270101">
 </head>
 <body>
 <div id="game"></div>
@@ -70,13 +70,6 @@
     <div id="csC">
       <div id="csHero"><div id="hrImg"></div><div id="hrTxt"><div id="hrName">챔피언 선택</div><div id="hrRole"></div></div></div>
       <div id="csGrid">
-        <div class="chm" data-k="azir"><div class="ph"></div><div class="cn">별지기</div><div class="cms" id="cms_azir"></div></div>
-        <div class="chm" data-k="yasuo"><div class="ph"></div><div class="cn">바람 검객</div><div class="cms" id="cms_yasuo"></div></div>
-        <div class="chm" data-k="aatrox"><div class="ph"></div><div class="cn">수정 골렘</div><div class="cms" id="cms_aatrox"></div></div>
-        <div class="chm" data-k="jin"><div class="ph"></div><div class="cn">달빛 사수</div><div class="cms" id="cms_jin"></div></div>
-        <div class="chm" data-k="magma"><div class="ph"></div><div class="cn">용암 수호자</div><div class="cms" id="cms_magma"></div></div>
-        <div class="chm" data-k="fox"><div class="ph"></div><div class="cn">홍련 여우</div><div class="cms" id="cms_fox"></div></div>
-        <div class="chm" data-k="warden"><div class="ph"></div><div class="cn">영혼 감시자</div><div class="cms" id="cms_warden"></div></div>
       </div>
       <div id="csSp">
         <div class="spb" data-r="0"><span class="spk">D</span><div class="spi"></div></div>
@@ -90,7 +83,7 @@
       <div class="slot foe"><div class="sph q">?</div><div class="sti"><span class="sn">상대 AI 2</span><span class="sc">선택 대기</span></div></div>
       <div id="csOpts">
         <div class="opH">게임 모드</div>
-        <div class="modes"><div class="mode on" id="modeN"><b>일반</b><span>표준 규칙</span></div><div class="mode" id="urfBtn"><b>⚡ 우르프</b><span>쿨타임 단축 · 마나 소모 없음 · 시작 골드 3000</span></div></div>
+        <div class="modes"><div class="mode on" id="modeN"><b>일반</b><span>표준 규칙</span></div><div class="mode" id="augBtn"><b>✦ 증강</b><span>3지선다 증강 4번 선택</span></div><div class="mode" id="urfBtn"><b>⚡ 우르프</b><span>쿨타임 단축 · 마나 소모 없음 · 시작 골드 3000</span></div></div>
         <div class="opH">진영</div>
         <div class="sides"><div class="side on" data-s="0">블루 진영</div><div class="side red" data-s="1">레드 진영</div></div>
         <div class="opH">AI 난이도</div>
@@ -114,25 +107,30 @@
   <div id="endStats"></div>
   <button id="restart">다시 시작</button>
 </div>
+<div id="augPick"><div id="augTitle"></div><div id="augRow"></div></div>
+<div id="augBar"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/models.js?v=20261230"></script>
-<script src="js/stone.js?v=20261230"></script>
-<script src="js/config.js?v=20261230"></script>
-<script src="js/model.js?v=20261230"></script>
-<script src="js/world.js?v=20261230"></script>
-<script src="js/effects.js?v=20261230"></script>
-<script src="js/roster.js?v=20261230"></script>
-<script src="js/audio.js?v=20261230"></script>
-<script src="js/items.js?v=20261230"></script>
-<script src="js/units.js?v=20261230"></script>
-<script src="js/skills.js?v=20261230"></script>
-<script src="js/champions.js?v=20261230"></script>
-<script src="js/ai.js?v=20261230"></script>
-<script src="js/input.js?v=20261230"></script>
-<script src="js/ui.js?v=20261230"></script>
+<script src="js/models.js?v=20270101"></script>
+<script src="js/stone.js?v=20270101"></script>
+<script src="js/config.js?v=20270101"></script>
+<script src="js/model.js?v=20270101"></script>
+<script src="js/world.js?v=20270101"></script>
+<script src="js/effects.js?v=20270101"></script>
+<script src="js/roster.js?v=20270101"></script>
+<script src="js/roster2.js?v=20270101"></script>
+<script src="js/roster3.js?v=20270101"></script>
+<script src="js/augment.js?v=20270101"></script>
+<script src="js/audio.js?v=20270101"></script>
+<script src="js/items.js?v=20270101"></script>
+<script src="js/units.js?v=20270101"></script>
+<script src="js/skills.js?v=20270101"></script>
+<script src="js/champions.js?v=20270101"></script>
+<script src="js/ai.js?v=20270101"></script>
+<script src="js/input.js?v=20270101"></script>
+<script src="js/ui.js?v=20270101"></script>
 <div id="dpTitle"><i>MINI ARENA</i><b>협곡 듀오전</b><span>챔피언 고르고 2 VS 2</span><button type="button">▶ 게임 시작</button></div>
-<script src="js/title.js?v=20261230"></script>
+<script src="js/title.js?v=20270101"></script>
 <div id="dpHook"><strong>아군 탓 금지 ㅋ</strong><b>협곡 듀오전</b><small>탭하면 바로 시작</small></div>
-<script src="js/hook.js?v=20261230"></script>
+<script src="js/hook.js?v=20270101"></script>
 </body>
 </html>

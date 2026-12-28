@@ -355,7 +355,9 @@ function damage(src, dst, amount, type) {
   if (cs !== null && cs.isChamp) { cs.dOut += a; if (dst.isChamp) cs.dOutC += a; }
   if (dst.isChamp) dst.dIn += a;
   const champFx = src === player || dst === player || (src !== null && src.kind === 'tower' && dst.isChamp);
-  if (dst.kind === 'magma') dst.ex.hurtAt = gameTime;
+  if (dst.drT > gameTime) a *= 1 - dst.dr;
+  if (augMode) a *= augDmgMul(cs, dst);
+  if (dst.ex) dst.ex.hurtAt = gameTime;
   if (dst.shield > 0) {
     if (dst.shield >= a) {
       dst.shield -= a;
@@ -384,7 +386,8 @@ function damage(src, dst, amount, type) {
     floater(dst, a, type);
     discFx(dst.x, dst.y + 1, dst.z, 0.2, 0.9, type === 1 ? 0x8fd8ff : 0xffe6b0, 0.18);
   }
-  if (dst.hp <= 0) { soulGain(dst); killUnit(dst, src); }
+  if (augMode) augOnHit(cs, dst, a);
+  if (dst.hp <= 0 && !(augMode && augRevive(dst))) { soulGain(dst); killUnit(dst, src); }
   return a;
 }
 const kfEl = $('kf');

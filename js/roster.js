@@ -377,6 +377,7 @@ function soulGain(d) {
 }
 const EXT = {
   jin: {
+    cls: '원딜', rec: [14, 24, 18, 19],
     name: '달빛 사수', role: '네 발의 저격수', model: 'gunner', ring: 1.05, handY: 0.95, color: 0xff7a9a, sfx: 10, letter: 'J', passive: 'P_JN', ord: [0, 1, 2],
     reset: function (u) { u.ex = { ammo: 4, reload: 0, rN: 0, rT: 0, rGap: 0, traps: 0, hits: 0, souls: 0, wT: 0, hook: null, hookT: 0 }; },
     attack: function (u, t) {
@@ -522,6 +523,7 @@ const EXT = {
     ]
   },
   magma: {
+    cls: '탱커', rec: [19, 17, 24, 14],
     name: '용암 수호자', role: '끓어오르는 방패', model: 'magma', ring: 1.3, handY: 0.9, color: 0xff9a3a, sfx: 34, letter: 'M', passive: 'P_MG', ord: [0, 2, 1],
     reset: function (u) { u.ex = { wT: 0, hurtAt: -99, souls: 0 }; },
     attack: function (u, t) {
@@ -616,6 +618,7 @@ const EXT = {
     ]
   },
   fox: {
+    cls: '암살자', rec: [23, 20, 15, 9],
     name: '홍련 여우', role: '홀리는 불꽃', model: 'fox', ring: 1.0, handY: 1.0, color: 0xff9ad0, sfx: 10, letter: 'F', passive: 'P_FX', ord: [0, 1, 2], ap: true,
     reset: function (u) { u.ex = { hits: 0, rN: 0, rT: 0, rGap: 0, souls: 0 }; },
     update: function (u, dt) {
@@ -708,6 +711,7 @@ const EXT = {
     ]
   },
   warden: {
+    cls: '지원가', rec: [19, 17, 24, 14],
     name: '영혼 감시자', role: '사슬과 등불', model: 'warden', ring: 1.2, handY: 0.9, color: 0x6affb0, sfx: 34, letter: 'W', passive: 'P_WD', ord: [0, 2, 1],
     reset: function (u) { u.ex = { souls: u.ex ? u.ex.souls : 0, hook: null, hookT: 0, rT: 0, rN: 0 }; },
     update: function (u, dt) {
@@ -787,11 +791,12 @@ const EXT = {
     ]
   }
 };
-for (const kind in EXT) {
+function regHero(kind) {
   SV_KINDS.push(kind);
   KIND_NAME[kind] = EXT[kind].name;
   KIND_ICON[kind] = EXT[kind].passive;
 }
+for (const kind in EXT) regHero(kind);
 function buildExt(kind, team) {
   const e = EXT[kind];
   const g = buildHero(team, e.model, e.ring, e.handY);
