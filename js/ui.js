@@ -1254,9 +1254,14 @@ $('restart').addEventListener('click', function () { window.location.reload(); }
 function resize() {
   W = window.innerWidth;
   H = window.innerHeight;
+  const pr = DPQuality.ratio;
+  renderer.setPixelRatio(pr);
   renderer.setSize(W, H);
-  hudCv.width = W;
-  hudCv.height = H;
+  hudCv.width = Math.round(W * pr);
+  hudCv.height = Math.round(H * pr);
+  hudCv.style.width = W + 'px';
+  hudCv.style.height = H + 'px';
+  hctx.setTransform(pr, 0, 0, pr, 0, 0);
   camera.aspect = W / H;
   zoomAuto = camera.aspect < 1.3 ? Math.min(2.2, 1.3 / camera.aspect) : 1;
   camera.updateProjectionMatrix();
@@ -1270,12 +1275,13 @@ function layoutHud() {
   barEl.style.transform = 'none';
   const bw = barEl.offsetWidth || 840;
   const smm = W < 900;
-  const sc = Math.min(1, (smm ? W - 12 : W - 284) / bw, H / 560);
+  const sc = Math.min(1, (smm ? W - 12 : W - 284) / bw, H / (smm ? 455 : 560));
   const off = smm ? 0 : -138;
   barEl.style.transformOrigin = '50% 100%';
   barEl.style.transform = 'translateX(-50%) translateX(' + off + 'px) scale(' + sc + ')';
 }
 function fitStart() {}
+DPQuality.onChange(resize);
 window.addEventListener('resize', function () { resize(); if (shopOpen) fitShop(); fitStart(); });
 buildWorld();
 resize();

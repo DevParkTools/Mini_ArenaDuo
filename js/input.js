@@ -255,31 +255,13 @@ function pressSkill(slot) {
 sndEl.addEventListener('mousedown', function (e) { e.stopPropagation(); });
 sndEl.addEventListener('click', function () { toggleMute(); });
 const gearEl = $('gear');
-const setpEl = $('setp');
 let settingsOpen = false;
 function setSettings(v) {
-  settingsOpen = v;
-  setpEl.style.display = v ? 'block' : 'none';
+  if (v) DPSettings.open();
+  else DPSettings.close();
 }
 gearEl.addEventListener('mousedown', function (e) { e.stopPropagation(); });
-setpEl.addEventListener('mousedown', function (e) { e.stopPropagation(); });
 gearEl.addEventListener('click', function () { setSettings(!settingsOpen); });
-$('reBtn').addEventListener('click', function () { window.location.reload(); });
-$('muteBtn').addEventListener('click', function () { toggleMute(); });
-$('closeBtn').addEventListener('click', function () { setSettings(false); });
-const sfxRange = $('sfxVol');
-const musRange = $('musVol');
-sfxRange.value = Math.round(sfxVol * 100);
-musRange.value = Math.round(musVol * 100);
-sfxRange.addEventListener('change', saveSet);
-musRange.addEventListener('change', saveSet);
-sfxRange.addEventListener('input', function () { sfxVol = sfxRange.value / 100; if (sfxG) sfxG.gain.value = 0.7 * sfxVol; });
-musRange.addEventListener('input', function () { musVol = musRange.value / 100; if (musG) musG.gain.value = 0.16 * musVol; });
-if (!DPRotate.can) $('rotBtn').style.display = 'none';
-$('rotBtn').addEventListener('click', function () {
-  DPRotate.toggle();
-  setSettings(false);
-});
 window.addEventListener('mousedown', initAudio);
 window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 window.addEventListener('mousemove', function (e) {
@@ -423,7 +405,7 @@ window.addEventListener('touchstart', function (e) {
     lpTimer = setTimeout(lpFire, 380);
     return;
   }
-  if (tg.closest('#bar,#shop,#setp,#gear,#snd,#minimap,#items')) return;
+  if (tg.closest('#bar,#shop,#gear,#snd,#minimap,#items')) return;
   e.preventDefault();
   if (e.touches.length >= 2 && touchId >= 0) {
     pinchD = pinchDist(e);
