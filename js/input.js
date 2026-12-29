@@ -311,17 +311,12 @@ window.addEventListener('mousedown', function (e) {
     const p = player;
     const tt = pickEnemy(mouseX, mouseZ);
     if (tt && p.alive && p.dashT <= 0) {
-      p.order = 2;
-      p.target = tt;
+      attackOrder(tt);
       selected = tt;
       ringFx(tt.x, tt.z, 0.4, 1.4, 0xff4a4a, 0.35);
     } else if (p.alive && p.dashT <= 0) {
-      p.order = 3;
-      p.target = null;
-      p.windT = 0;
-      p.mx = clampX(mouseX);
-      p.mz = clampZ(mouseZ);
-      ringFx(p.mx, p.mz, 0.2, 1.0, 0xff4a4a, 0.35);
+      attackOrder(null);
+      ringFx(clampX(mouseX), clampZ(mouseZ), 0.2, 1.0, 0xff4a4a, 0.35);
     }
   }
 });
@@ -342,14 +337,14 @@ window.addEventListener('keydown', function (e) {
     case 'KeyW': if (!e.repeat) { if (e.shiftKey) tryLearn(1); else pressSkill(1); } break;
     case 'KeyE': if (!e.repeat) { if (e.shiftKey) tryLearn(2); else pressSkill(2); } break;
     case 'KeyR': if (!e.repeat) { if (e.shiftKey) tryLearn(3); else pressSkill(3); } break;
-    case 'KeyD': if (!e.repeat) { ringSp(0); updateMouseWorld(); if (!useSummoner(player, 0, mouseX, mouseZ) && player.alive) showMsg(spFail || '재사용 대기 중'); } break;
-    case 'KeyG': if (!e.repeat) { updateMouseWorld(); if (!useSummoner(player, 2, mouseX, mouseZ) && player.alive) showMsg(spFail || '재사용 대기 중'); } break;
-    case 'KeyF': if (!e.repeat) { ringSp(1); updateMouseWorld(); if (!useSummoner(player, 1, mouseX, mouseZ) && player.alive) showMsg(spFail || '재사용 대기 중'); } break;
+    case 'KeyD': if (!e.repeat) { ringSp(0); updateMouseWorld(); pressSummoner(0); } break;
+    case 'KeyG': if (!e.repeat) { updateMouseWorld(); pressSummoner(2); } break;
+    case 'KeyF': if (!e.repeat) { ringSp(1); updateMouseWorld(); pressSummoner(1); } break;
     case 'KeyA': armed = true; document.body.style.cursor = 'crosshair'; break;
-    case 'KeyS': if (player.alive) { player.order = 0; player.target = null; player.windT = 0; } break;
+    case 'KeyS': holdOrder(); break;
     case 'KeyM': if (!e.repeat) toggleMute(); break;
     case 'KeyP': if (!e.repeat) setShop(!shopOpen); break;
-    case 'KeyB': if (!e.repeat) startRecall(player); break;
+    case 'KeyB': if (!e.repeat) pressRecall(); break;
     case 'KeyC': if (!e.repeat) toggleStats(); break;
     case 'ArrowLeft': panK[0] = 1; break;
     case 'ArrowRight': panK[1] = 1; break;
@@ -362,6 +357,32 @@ window.addEventListener('keydown', function (e) {
   }
   if (handled) e.preventDefault();
 });
+function pressSummoner(i) {
+  if (!useSummoner(player, i, mouseX, mouseZ) && player.alive) showMsg(spFail || '재사용 대기 중');
+}
+function pressRecall() { startRecall(player); }
+function holdOrder() {
+  if (!player.alive) return;
+  player.order = 0;
+  player.target = null;
+  player.windT = 0;
+}
+function attackOrder(t) {
+  const p = player;
+  p.order = t ? 2 : 3;
+  p.target = t;
+  if (t) return;
+  p.windT = 0;
+  p.mx = clampX(mouseX);
+  p.mz = clampZ(mouseZ);
+}
+function moveOrder(x, z) {
+  player.order = 1;
+  player.target = null;
+  player.windT = 0;
+  player.mx = x;
+  player.mz = z;
+}
 function aimAtNearest(p) {
   const e = findEnemy(p, 12);
   if (e) { mouseX = e.x; mouseZ = e.z; }
@@ -377,7 +398,7 @@ function touchSkill(i) {
     aimKey = -1;
   } else {
     if (i === 5 && p.order === 1) { mouseX = p.mx; mouseZ = p.mz; }
-    if (!useSummoner(p, i - 4, mouseX, mouseZ)) showMsg(spFail || '재사용 대기 중');
+    pressSummoner(i - 4);
   }
   aimOverride = false;
 }
@@ -491,11 +512,7 @@ miniCv.addEventListener('mousedown', function (e) {
   const r = miniCv.getBoundingClientRect();
   const px = (e.clientX - r.left) / r.width;
   const pz = (e.clientY - r.top) / r.height;
-  player.order = 1;
-  player.target = null;
-  player.windT = 0;
-  player.mx = clampX(mmFlip ? MAP_W / 2 - px * MAP_W : px * MAP_W - MAP_W / 2);
-  player.mz = clampZ(mmFlip ? 13 - pz * 26 : pz * 26 - 13);
+  moveOrder(clampX(mmFlip ? MAP_W / 2 - px * MAP_W : px * MAP_W - MAP_W / 2), clampZ(mmFlip ? 13 - pz * 26 : pz * 26 - 13));
 });
 const hoverRing = new THREE.Mesh(ringUnit, new THREE.MeshBasicMaterial({ color: 0xff4a4a, transparent: true, opacity: 0.9, depthWrite: false }));
 hoverRing.visible = false;

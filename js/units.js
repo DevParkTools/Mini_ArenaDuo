@@ -246,7 +246,7 @@ function findEnemy(u, radius) {
   for (let i = 0; i < units.length; i++) {
     const e = units[i];
     if (e.team === u.team || !e.alive || !e.targetable) continue;
-    if (e.team === 1 && !e.mesh.visible) continue;
+    if (!e.vis) continue;
     if (!e.isStruct && hiddenFor(e, u.team)) continue;
     const dx = e.x - u.x;
     const dz = e.z - u.z;
@@ -290,7 +290,7 @@ function gainXp(u, a) {
     sfx(24, u.x, u.z);
     u.skillPts++;
     if (u === player) { showMsg('레벨 업! Lv.' + u.level + ' · 스킬 포인트 획득'); refreshStats(); }
-    else autoLearn(u);
+    if (!u.hum) autoLearn(u);
   }
 }
 let siegeMsgT = -99;
@@ -434,7 +434,7 @@ function killLog(k, d) {
 function structLog(d) {
   const row = kfRow();
   kfIcon(row, d.kind === 'inhib' ? '💠' : '🗼', d.team);
-  kfSpan(row, (d.team === 0 ? '아군 ' : '적 ') + (d.kind === 'inhib' ? '정수기' : '파워랙') + ' 파괴', TEAM_CSS[d.team]);
+  kfSpan(row, (d.team === player.team ? '아군 ' : '적 ') + (d.kind === 'inhib' ? '정수기' : '파워랙') + ' 파괴', TEAM_CSS[d.team]);
 }
 function tickKf(dt) {
   for (let i = kfList.length - 1; i >= 0; i--) {
@@ -600,7 +600,7 @@ function removeTemp(d) {
   sfx(22, d.x, d.z);
 }
 function expireTemp(d) {
-  showMsg(d.team === 0 ? '아군 팀 파워랙이 파괴되었습니다' : '적 팀 파워랙이 파괴되었습니다');
+  showMsg(d.team === player.team ? '아군 팀 파워랙이 파괴되었습니다' : '적 팀 파워랙이 파괴되었습니다');
   removeTemp(d);
 }
 let hitStopT = 0;

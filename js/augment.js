@@ -68,7 +68,7 @@ function augOffer(u, round, skip) {
     if (a.tag && (a.tag === 'ap') !== !!ap) continue;
     list.push(a);
   }
-  return list[(Math.random() * list.length) | 0];
+  return list[(simRand() * list.length) | 0];
 }
 function augTake(u, a) {
   u.augs.push(a);
@@ -162,7 +162,7 @@ function augStart() {
   if (!augMode) return;
   augTiers = [];
   for (let i = 0; i < AUG_LEVELS.length; i++) {
-    const r = Math.random();
+    const r = simRand();
     augTiers.push(r < 0.4 ? 0 : (r < 0.8 ? 1 : 2));
   }
   augBar.style.display = 'flex';
@@ -246,7 +246,7 @@ function augUpdate() {
     if (c === player || !augPending(c) || (c.augs.length > 0 && c.alive)) continue;
     const offers = [];
     for (let k = 0; k < 3; k++) offers.push(augOffer(c, c.augs.length, offers));
-    augTake(c, offers[(Math.random() * 3) | 0]);
+    augTake(c, offers[(simRand() * 3) | 0]);
   }
   const can = augPending(player) && (player.augs.length === 0 || !player.alive);
   if (can && augShown === null) augShow();

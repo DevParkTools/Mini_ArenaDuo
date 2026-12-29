@@ -392,7 +392,7 @@ function aiDodgeR(u) {
   const w = rWalls[1 - u.team];
   if (!w.on) { u.drSeen = false; return false; }
   if (w.state !== 0) return false;
-  if (!u.drSeen) { u.drSeen = true; u.drOk = Math.random() < AI.dodge; }
+  if (!u.drSeen) { u.drSeen = true; u.drOk = simRand() < AI.dodge; }
   if (!u.drOk) return false;
   const rx = u.x - w.ox;
   const rz = u.z - w.oz;
@@ -434,7 +434,7 @@ function aiDodgeQ(u) {
     const ap = perp < 0 ? -perp : perp;
     const need = p.radius + u.radius + 0.7;
     if (ap >= need) continue;
-    if (u.dqStamp !== p.stamp) { u.dqStamp = p.stamp; u.dqOk = Math.random() < AI.dodge; }
+    if (u.dqStamp !== p.stamp) { u.dqStamp = p.stamp; u.dqOk = simRand() < AI.dodge; }
     if (!u.dqOk) continue;
     const move = need - ap + 0.4;
     let sg = perp >= 0 ? 1 : -1;
@@ -525,7 +525,7 @@ function nearestMinion(u, r) {
   for (let i = 0; i < units.length; i++) {
     const m = units[i];
     if (m.team === u.team || !m.alive || !m.targetable || m.isChamp || m.isStruct) continue;
-    if (m.team === 1 && !m.mesh.visible) continue;
+    if (!m.vis) continue;
     const dx = m.x - u.x;
     const dz = m.z - u.z;
     const d2 = dx * dx + dz * dz;
@@ -586,7 +586,7 @@ function aiSiege(u) {
   return false;
 }
 function aiSkills(u, t, hr) {
-  if (Math.random() > AI.skill) return;
+  if (simRand() > AI.skill) return;
   const dx = t.x - u.x;
   const dz = t.z - u.z;
   const d = Math.sqrt(dx * dx + dz * dz);
@@ -659,7 +659,8 @@ function aiSkills(u, t, hr) {
     }
     if (u.cd[1] <= 0 && u.wCharges > 0 && soldierCount(u) < 3 && d < 10.5) cast(u, 1, t.x, t.z);
     if (t.isChamp && u.cd[0] <= 0 && soldierCount(u) > 0 && d < 9.5) cast(u, 0, t.x, t.z);
-    if (t.isChamp && u.cd[3] <= 0 && ((d < 3.2 && hr < 0.75) || (d < 5.5 && player !== null && player.alive && player.kind === 'yasuo' && player.team === u.team && Math.abs(player.x - t.x) + Math.abs(player.z - t.z) < 8))) cast(u, 3, t.x, t.z);
+    const mt = humMate(u.team);
+    if (t.isChamp && u.cd[3] <= 0 && ((d < 3.2 && hr < 0.75) || (d < 5.5 && mt !== null && mt.alive && mt.kind === 'yasuo' && Math.abs(mt.x - t.x) + Math.abs(mt.z - t.z) < 8))) cast(u, 3, t.x, t.z);
   }
 }
 function yaWallBetween(u, t) {
@@ -675,6 +676,10 @@ function yaWallBetween(u, t) {
     }
   }
   return false;
+}
+function humMate(team) {
+  for (let i = 0; i < champs.length; i++) if (champs[i].hum && champs[i].team === team) return champs[i];
+  return null;
 }
 function aiChampion(u, dt) {
   if (EXT[u.kind] && EXT[u.kind].channel && EXT[u.kind].channel(u)) return;
@@ -706,7 +711,8 @@ function aiChampion(u, dt) {
   if (aiDodgeR(u)) return;
   if (aiBlockProj(u)) return;
   if (aiDodgeQ(u)) return;
-  if (player !== null && u !== player && u.team === player.team && !player.alive) { aiDefend(u, dir, hr); return; }
+  const hm = humMate(u.team);
+  if (hm !== null && !hm.alive) { aiDefend(u, dir, hr); return; }
   if (u.kind === 'azir' && u.pCd <= 0) {
     let sg = null;
     for (let i = 0; i < structList.length; i++) {
@@ -898,7 +904,7 @@ function aiChampion(u, dt) {
     if (st.team === u.team || !st.alive || st.kind !== 'tower' || !st.targetable) continue;
     if (ft === null || st.x * dir < ft.x * dir) ft = st;
   }
-  if (!(u.aiZt > gameTime)) { u.aiZ = (Math.random() - 0.5) * 3; u.aiZt = gameTime + 3; }
+  if (!(u.aiZt > gameTime)) { u.aiZ = (simRand() - 0.5) * 3; u.aiZt = gameTime + 3; }
   if (ft !== null) {
     const fdx = ft.x - u.x;
     const fdz = ft.z - u.z;
@@ -959,8 +965,8 @@ function updateInhibs(dt) {
     discFx(u.x, 2, u.z, 1, 5, 0xffffff, 0.4);
     if (u.kind === 'inhib') {
       superOn[1 - u.team] = false;
-      showMsg(u.team === 0 ? '아군 정수기가 재생성되었습니다' : '적 정수기가 재생성되었습니다');
-    } else showMsg(u.team === 0 ? '아군 쌍둥이 랙이 재생성되었습니다' : '적 쌍둥이 랙이 재생성되었습니다');
+      showMsg(u.team === player.team ? '아군 정수기가 재생성되었습니다' : '적 정수기가 재생성되었습니다');
+    } else showMsg(u.team === player.team ? '아군 쌍둥이 랙이 재생성되었습니다' : '적 쌍둥이 랙이 재생성되었습니다');
     inhibWait[i] = inhibWait[inhibWait.length - 1];
     inhibWait.pop();
   }
@@ -1075,33 +1081,42 @@ function seenBy(x, z, rad) {
   return false;
 }
 function updateVision(dt, force) {
+  const my = player.team;
   for (let i = 0; i < soldiers.length; i++) {
     const s = soldiers[i];
-    if (s.on && s.owner.team === 1 && !seenBy(s.x, s.z, 0.5)) s.mesh.visible = false;
+    if (s.on && s.owner.team !== my && !seenBy(s.x, s.z, 0.5)) s.mesh.visible = false;
   }
   visT -= dt;
   if (visT > 0 && !force) return;
   visT = 0.1;
+  if (duelNet !== null) lookTeam(1 - my);
+  lookTeam(my);
+  drawFog();
+}
+function lookTeam(team) {
   visN = 0;
   for (let i = 0; i < units.length && visN < VIS_N; i++) {
     const u = units[i];
-    if (!u.alive || u.team !== 0) continue;
+    if (!u.alive || u.team !== team) continue;
     visX[visN] = u.x;
     visZ[visN] = u.z;
     visR[visN++] = u.isChamp ? 11 : (u.kind === 'tower' ? 12 : (u.kind === 'nexus' ? 10 : (u.kind === 'inhib' ? 9 : 8)));
   }
   for (let i = 0; i < soldiers.length && visN < VIS_N; i++) {
     const s = soldiers[i];
-    if (!s.on || s.owner.team !== 0) continue;
+    if (!s.on || s.owner.team !== team) continue;
     visX[visN] = s.x;
     visZ[visN] = s.z;
     visR[visN++] = 6;
   }
   for (let i = 0; i < units.length; i++) {
     const u = units[i];
-    if (!u.alive || u.team !== 1 || u.isStruct) continue;
-    u.mesh.visible = seenBy(u.x, u.z, u.radius) && !hiddenFor(u, 0);
+    if (!u.alive || u.team === team || u.isStruct) continue;
+    u.vis = seenBy(u.x, u.z, u.radius) && !hiddenFor(u, team);
+    if (team === player.team) u.mesh.visible = u.vis;
   }
+}
+function drawFog() {
   fctx.globalCompositeOperation = 'source-over';
   fctx.clearRect(0, 0, FOG_W, FOG_H);
   fctx.fillStyle = 'rgba(8,16,34,0.55)';
@@ -1171,6 +1186,7 @@ function buildResult() {
 }
 function endGame(winner) {
   over = true;
+  if (duelNet !== null) { duelNet.end(winner); return; }
   const win = winner === player.team;
   $('endText').textContent = win ? '벤치 확보!' : '벤치를 뺏겼습니다';
   sfx(win ? 29 : 30);

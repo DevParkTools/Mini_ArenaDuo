@@ -185,10 +185,10 @@ function killUnit(d, s) {
       d.sigilT = 1;
       superOn[1 - d.team] = true;
       inhibWait.push({ u: d, t: 60 });
-      showMsg(d.team === 0 ? '아군 정수기가 파괴되었습니다' : '적 정수기를 파괴했습니다! 바벨 든 신입 출격');
+      showMsg(d.team === player.team ? '아군 정수기가 파괴되었습니다' : '적 정수기를 파괴했습니다! 바벨 든 신입 출격');
     }
     else {
-      showMsg(d.team === 0 ? '아군 파워랙이 파괴되었습니다' : '적 파워랙을 파괴했습니다!');
+      showMsg(d.team === player.team ? '아군 파워랙이 파괴되었습니다' : '적 파워랙을 파괴했습니다!');
       if (d.twin) inhibWait.push({ u: d, t: 75 });
       d.sigilT = 1;
     }
@@ -242,8 +242,9 @@ function respawn(u) {
   u.diving = false;
   u.sbTarget = null;
   u.mesh.visible = true;
+  u.vis = true;
   ringFx(u.x, u.z, 0.5, 3, 0xffffff, 0.6);
-  if (u !== player && u.items !== null) aiShop(u);
+  if (!u.hum && u.items !== null) aiShop(u);
   if (u === player) { camX = u.x; camZ = u.z * 0.4; }
 }
 const projs = [];

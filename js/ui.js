@@ -164,7 +164,7 @@ abEl[0].appendChild(qtEl);
 const edEl = $('eDeath');
 function buildEd(u) {
   const el = document.createElement('div');
-  el.className = u.team === 0 ? 'edi al' : 'edi';
+  el.className = u.team === player.team ? 'edi al' : 'edi';
   const ic = document.createElement('span');
   ic.textContent = u.def.icon;
   const ek = document.createElement('span');
@@ -309,8 +309,8 @@ function trySell(i) {
   if (!canShop(p)) { showMsg('기지에서만 판매할 수 있습니다'); return; }
   if (sellItem(p, i)) { sfx(8); refreshStats(); refreshShop(); }
 }
-$('undoBtn').addEventListener('click', tryUndo);
-$('recBuyBtn').addEventListener('click', tryRecBuy);
+$('undoBtn').addEventListener('click', function () { tryUndo(); });
+$('recBuyBtn').addEventListener('click', function () { tryRecBuy(); });
 let shopLpTimer = 0;
 let shopLpFired = false;
 let shopLpX = 0;
@@ -382,7 +382,7 @@ shopEl.addEventListener('mousedown', function (e) { e.stopPropagation(); });
 $('shopClose').addEventListener('mousedown', function (e) { e.stopPropagation(); setShop(false); });
 $('shopX').addEventListener('mousedown', function (e) { e.stopPropagation(); setShop(false); });
 shopBtn.addEventListener('mousedown', function (e) { e.stopPropagation(); if (started && !over) setShop(!shopOpen); });
-$('recBtn').addEventListener('mousedown', function (e) { e.stopPropagation(); if (started && !over) startRecall(player); });
+$('recBtn').addEventListener('mousedown', function (e) { e.stopPropagation(); if (started && !over) pressRecall(); });
 const statsEl = $('stats');
 function toggleStats() {
   statsEl.classList.toggle('on');
@@ -865,16 +865,17 @@ function updateSupBuff() {
     }
   }
 }
-function update(dt) {
-  gameTime += dt;
+function updateInput(dt) {
   updateMouseWorld();
+  if (over || !rightHeld) return;
+  rightTimer -= dt;
+  if (rightTimer <= 0) { rightTimer = 0.06; playerRightClick(false); }
+}
+function updateSim(dt) {
+  gameTime += dt;
   if (!over) {
-    if (rightHeld) {
-      rightTimer -= dt;
-      if (rightTimer <= 0) { rightTimer = 0.06; playerRightClick(false); }
-    }
     updateWaves(dt);
-    for (let i = 0; i < champs.length; i++) if (champs[i] !== player) aiChampion(champs[i], dt);
+    for (let i = 0; i < champs.length; i++) if (!champs[i].hum) aiChampion(champs[i], dt);
     updateSupBuff();
     for (let i = 0; i < units.length; i++) updateUnit(units[i], dt);
     separate(dt);
@@ -893,6 +894,8 @@ function update(dt) {
     updateBush();
     updateVision(dt, false);
   }
+}
+function updateView(dt) {
   updateFx(dt);
   syncMeshes(dt);
   updateCamera(dt);
@@ -901,6 +904,11 @@ function update(dt) {
   drawHud(dt);
   updateInfo(dt);
   drawMini();
+}
+function update(dt) {
+  updateInput(dt);
+  updateSim(dt);
+  updateView(dt);
 }
 function buildStructures() {
   for (let team = 0; team < 2; team++) {
@@ -1098,15 +1106,15 @@ function pickTeams(kind) {
   const pool = SV_KINDS.slice();
   const rest = [];
   for (let i = 0; i < pool.length; i++) if (pool[i] !== kind) rest.push(pool[i]);
-  const other = rest[(Math.random() * rest.length) | 0];
+  const other = rest[(simRand() * rest.length) | 0];
   for (let i = pool.length - 1; i > 0; i--) {
-    const j = (Math.random() * (i + 1)) | 0;
+    const j = (simRand() * (i + 1)) | 0;
     const tmp = pool[i];
     pool[i] = pool[j];
     pool[j] = tmp;
   }
   const dp = ['heal', 'exhaust', 'ignite', 'ghost'];
-  return { other: other, pool: pool, sp0: [dp[(Math.random() * 4) | 0], 'flash'], sp1: [dp[(Math.random() * 4) | 0], 'flash'] };
+  return { other: other, pool: pool, sp0: [dp[(simRand() * 4) | 0], 'flash'], sp1: [dp[(simRand() * 4) | 0], 'flash'] };
 }
 function ldCard(k, t, sub, sp, red) {
   return '<div class="ldc' + (red ? ' red' : '') + '"><div class="img" style="background-image:' + portrait(k, t, true) + '"></div><div class="inf"><div class="ldn">' + KIND_NAME[k] + '</div><div class="lds">' + sub + '</div><div class="ldsp">' + icn(SPELLS[sp[0]].ic) + icn(SPELLS[sp[1]].ic) + '</div></div><div class="ldp">0%</div><div class="ldb"><i></i></div></div>';
@@ -1179,6 +1187,7 @@ function startGame(kind) {
   const other = loadPick.other;
   const pool = loadPick.pool;
   player = createChampion(kind, 0, -SPAWN_X, 0);
+  player.hum = true;
   player.sp = [selSp[0], selSp[1]];
   const allyChamp = createChampion(other, 0, -SPAWN_X, 2.6);
   enemyChamps.push(createChampion(pool[0], 1, SPAWN_X, -1.6));
@@ -1279,6 +1288,7 @@ let fpsAcc = 0;
 let fpsN = 0;
 function frame(now) {
   requestAnimationFrame(frame);
+  if (duelIdle) { lastT = now; return; }
   let dt = (now - lastT) / 1000;
   fpsAcc += dt;
   fpsN++;
@@ -1290,8 +1300,9 @@ function frame(now) {
   lastT = now;
   if (dt > 0.05) dt = 0.05;
   if (dt < 0) dt = 0;
-  if (hitStopT > 0) { hitStopT -= dt; dt *= 0.06; }
-  if (started && !settingsOpen && !augPause) { update(dt); musicTick(); qHumTick(); }
+  if (duelNet !== null) { hitStopT = 0; if (started) { duelNet.step(dt); musicTick(); qHumTick(); } }
+  else if (hitStopT > 0) { hitStopT -= dt; dt *= 0.06; }
+  if (duelNet === null && started && !settingsOpen && !augPause) { update(dt); musicTick(); qHumTick(); }
   updateSnow(dt);
   renderer.render(scene, camera);
 }

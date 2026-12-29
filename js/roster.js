@@ -317,7 +317,7 @@ function lantern(u, x, z) {
         if (amt > c.shield) { c.shield = amt; c.shieldT = 3; }
         discFx(c.x, 1, c.z, 0.3, 1.6, 0x6affb0, 0.3);
         const far = (c.x - u.x) * (c.x - u.x) + (c.z - u.z) * (c.z - u.z) > 9;
-        if (c !== u && u.alive && far && c.stunT <= 0 && c.airT <= 0 && c.forceT <= 0 && c.recallT <= 0 && !(c.kind === 'jin' && c.ex.rT > 0) && (c !== player || c.hp < c.maxHp * 0.6)) leap(c, u.x, u.z, 0.45, 1.6, null);
+        if (c !== u && u.alive && far && c.stunT <= 0 && c.airT <= 0 && c.forceT <= 0 && c.recallT <= 0 && !(c.kind === 'jin' && c.ex.rT > 0) && (!c.hum || c.hp < c.maxHp * 0.6)) leap(c, u.x, u.z, 0.45, 1.6, null);
       }
       return false;
     }

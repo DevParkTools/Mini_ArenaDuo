@@ -32,6 +32,9 @@ let PICK_Z = -Math.cos(CAM_YAW);
 let PAN_RX = Math.cos(CAM_YAW);
 let PAN_RZ = Math.sin(CAM_YAW);
 let mmFlip = false;
+let simRand = Math.random;
+let duelNet = null;
+let duelIdle = false;
 function setCamYaw(y) {
   CAM_YAW = y;
   CAM_SX = -Math.sin(y);

@@ -222,7 +222,7 @@ function updateSoldiers(dt) {
     const lx = s.x - o.x;
     const lz = s.z - o.z;
     const ll = Math.sqrt(lx * lx + lz * lz);
-    lk.visible = o.alive && ll > 0.5 && o.team === 0;
+    lk.visible = o.alive && ll > 0.5 && o.team === player.team;
     if (lk.visible) {
       lk.position.set(o.x + lx * 0.5, 0.1, o.z + lz * 0.5);
       lk.rotation.y = Math.atan2(lx, lz);
@@ -881,7 +881,7 @@ function spellTarget(u, tx, tz) {
   for (let i = 0; i < champs.length; i++) {
     const c = champs[i];
     if (c.team === u.team || !c.alive || !c.targetable) continue;
-    if (c.team === 1 && !c.mesh.visible) continue;
+    if (!c.vis) continue;
     const ux = c.x - u.x;
     const uz = c.z - u.z;
     if (ux * ux + uz * uz > 36) continue;
@@ -903,13 +903,13 @@ function useSummoner(u, idx, tx, tz) {
       let fd = 6.25;
       for (let i = 0; i < champs.length; i++) {
         const c = champs[i];
-        if (c.team === u.team || !c.alive || !c.targetable || (c.team === 1 && !c.mesh.visible)) continue;
+        if (c.team === u.team || !c.alive || !c.targetable || !c.vis) continue;
         const mx = c.x - tx;
         const mz = c.z - tz;
         const d2 = mx * mx + mz * mz;
         if (d2 < fd) { fd = d2; far = c; }
       }
-      if (u !== player || far === null) { spFail = '사거리 내 적 회원이 없습니다'; return false; }
+      if (!u.hum || far === null) { spFail = '사거리 내 적 회원이 없습니다'; return false; }
       u.spQ = idx;
       u.spT = far;
       u.spUntil = gameTime + 6;
@@ -1077,7 +1077,7 @@ function engage(u, t, dt) {
     moveToward(u, t.x, t.z, dt);
   }
 }
-function atkDmg(u) { return (u.crit > 0 && Math.random() < u.crit) ? u.ad * ((u.kind === 'yasuo' ? 1.575 : 1.75) + (u.ie ? 0.35 : 0)) : u.ad; }
+function atkDmg(u) { return (u.crit > 0 && simRand() < u.crit) ? u.ad * ((u.kind === 'yasuo' ? 1.575 : 1.75) + (u.ie ? 0.35 : 0)) : u.ad; }
 const solAccE = new Array(64).fill(null);
 const solAccM = new Float32Array(64);
 function deliverAttack(u) {
@@ -1232,7 +1232,7 @@ function minionPick(u, dt) {
   for (let i = 0; i < units.length; i++) {
     const e = units[i];
     if (e.team === u.team || !e.alive || !e.targetable) continue;
-    if (e.team === 1 && !e.mesh.visible) continue;
+    if (!e.vis) continue;
     if (!e.isStruct && hiddenFor(e, u.team)) continue;
     const cls = aggroClass(u, e);
     const lr = (cls === 1 ? (u.aggroSol ? 12 : VIS + 3) : VIS) + e.radius;

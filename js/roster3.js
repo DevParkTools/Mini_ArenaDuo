@@ -364,7 +364,7 @@ addHero('soraka', heroDef('정수기 요정', '💧', { hp: 605, hpg: 98, mp: 42
   name: '정수기 요정', cls: '지원가', role: '모두를 살리는 정수기', model: 'healer', ring: 1.0, handY: 0.95, color: 0xc8a8ff, sfx: 10, letter: 'S', passive: 'P_SR', ord: [0, 1, 2], rec: [23, 20, 15, 9], ap: true,
   reset: function (u) { u.ex = {}; },
   update: function (u) {
-    if (u !== player && u.cd[3] <= 0 && u.sl[3] > 0 && weakMate(u, 80, 0.3)) cast(u, 3, u.x, u.z);
+    if (!u.hum && u.cd[3] <= 0 && u.sl[3] > 0 && weakMate(u, 80, 0.3)) cast(u, 3, u.x, u.z);
     if (weakMate(u, 14, 0.4)) { u.speedBoostT = 0.2; u.speedBoost = 0.25; }
   },
   cast: function (u, slot, tx, tz) {

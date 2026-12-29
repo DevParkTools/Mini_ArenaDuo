@@ -15,10 +15,10 @@ function newUnit(kind, team, x, z, mesh) {
     dashT: 0, dvx: 0, dvz: 0, dashKind: 0, dashSoldier: null, dtx: 0, dtz: 0, forceT: 0, fvx: 0, fvz: 0,
     speedBoostT: 0, speedBoost: 0, augs: [], av: null, augKills: 0, augRng: 0, augGuardAt: 0, augReviveAt: 0, augBoltT: 0, burnT: 0, burnAcc: 0, burnBy: null, dr: 0, drT: 0, luxT: 0, luxBy: null, dawnT: 0, dawnBy: null,
     level: 1, xp: 0, kills: 0, deaths: 0, assists: 0, cs: 0, respawnT: 0, respawnMax: 1, cid: 0, dmgTs: null, bush: -1, revealT: -99, temp: false, life: 0, twin: false, dmgT: -99, spawnZ: 0, ruin: null, unlocked: false, lastHitBy: null, lastHitT: 0, recDone: [], cdr: 0, apen: 0, gw: false, cutUntil: 0, sbT: 0, sbTarget: null, diving: false, aiZ: 0, aiZt: 0, ls: 0, buyLog: [], streak: 0, mkN: 0, mkT: -99, mkRep: 0, cheat: false, pCd: 0, sigil: null, sigilT: 0, hinted: false, occ: null, owner: null, ruinOf: null, buildT: 0,
-    retreating: false, retreatEnd: 0, backing: false, backEnd: 0, pasT: 0, axQT: 0, axQN: 0, axQDx: 0, axQDz: 1, axRT: 0, axMsT: 0, axFxT: 0, axBig: false, fearT: 0, fearX: 0, fearZ: 0, shopT: 0, cd: [0, 0, 0, 0], sumCd: [0, 0, 0], sp: ['heal', 'flash'], exT: 0, ghT: 0, aiEqT: 0, aiEqX: 0, aiEqZ: 0, aiMode: 0, aiModeT: 0, igT: 0, igAcc: 0, igDmg: 0, igSrc: null, buffT: 0, aiT: Math.random() * 0.2, aiState: 0,
+    retreating: false, retreatEnd: 0, backing: false, backEnd: 0, pasT: 0, axQT: 0, axQN: 0, axQDx: 0, axQDz: 1, axRT: 0, axMsT: 0, axFxT: 0, axBig: false, fearT: 0, fearX: 0, fearZ: 0, shopT: 0, cd: [0, 0, 0, 0], sumCd: [0, 0, 0], sp: ['heal', 'flash'], exT: 0, ghT: 0, aiEqT: 0, aiEqX: 0, aiEqZ: 0, aiMode: 0, aiModeT: 0, igT: 0, igAcc: 0, igDmg: 0, igSrc: null, buffT: 0, aiT: simRand() * 0.2, aiState: 0,
     fxT: 0, nash: false, ie: false, comboR: false, dOut: 0, dOutC: 0, dIn: 0, bigQ: false, humAt: 0, spQ: -1, spT: null, spUntil: 0, spLx: 0, spLz: 0, eMarkT: 0, eMarkD: 8, eMarkBy: null, eqLast: -99, comboT: null, comboEnd: 0, qStamp: 0, tStamp: 0, eStamp: 0, qStacks: 0, qStackT: 0,
     sl: [0, 0, 0, 0], skillPts: 0, gold: 0, aggroT: 0, aggroTarget: null, airH: 0, eGot: false, aggroSoft: false, aggroSol: false, hitTower: false, hitMinT: -99, hitMinTeam: -1, hitMinX: 0, hitMinZ: 0, retT: 0, mpRegen: 0, rT: 0, rFx: 0, rHitN: 0, rHit: [null, null, null, null, null, null, null, null], wCharges: 2, wRecharge: 0, eqQueued: false, eStk: 0, eStkT: 0, animT: 0, animKind: 0, animDur: 0.3, barW: 40, headY: 1.6, next: null, unlocks: null, req: 0, arcH: 0, forceTot: 1, items: null, buyIdx: 0, buyList: null,
-    name: '', def: null
+    name: '', def: null, vis: true, hum: false
   };
   units.push(u);
   return u;
@@ -223,7 +223,7 @@ function buyItem(u, k) {
     u.gold -= it.cost;
     u.items[bootSlot] = k;
     recalc(u);
-    if (u === player) u.buyLog.push({ k: k, slot: bootSlot, up: true, batch: curBatch, pos: curRecPos });
+    if (u.hum) u.buyLog.push({ k: k, slot: bootSlot, up: true, batch: curBatch, pos: curRecPos });
     return 0;
   }
   if (it.from) {
@@ -245,7 +245,7 @@ function buyItem(u, k) {
     const oldHp = u.maxHp;
     recalc(u);
     u.hp += u.maxHp - oldHp;
-    if (u === player) u.buyLog.push({ k: k, slot: target, up: false, batch: curBatch, pos: curRecPos, craft: craft, paid: price });
+    if (u.hum) u.buyLog.push({ k: k, slot: target, up: false, batch: curBatch, pos: curRecPos, craft: craft, paid: price });
     return 0;
   }
   if (u.gold < it.cost) return 1;
@@ -255,7 +255,7 @@ function buyItem(u, k) {
   const old = u.maxHp;
   recalc(u);
   u.hp += u.maxHp - old;
-  if (u === player) u.buyLog.push({ k: k, slot: slot, up: false, batch: curBatch, pos: curRecPos });
+  if (u.hum) u.buyLog.push({ k: k, slot: slot, up: false, batch: curBatch, pos: curRecPos });
   return 0;
 }
 function undoBuy(u) {
@@ -418,7 +418,7 @@ const YA_R = [200, 350, 500];
 const YA_WW = [3.2, 3.9, 4.6, 5.3, 6.0];
 const YA_T = [YA_Q, null, YA_E, YA_R];
 function bonusAd(u) { const v = u.ad - u.def.ad - u.def.adg * (u.level - 1); return v > 0 ? v : 0; }
-function yaQDmg(u) { return Math.random() < u.crit ? YA_Q[rk(u, 0) - 1] + u.ad * 1.65375 : YA_Q[rk(u, 0) - 1] + u.ad * 1.05; }
+function yaQDmg(u) { return simRand() < u.crit ? YA_Q[rk(u, 0) - 1] + u.ad * 1.65375 : YA_Q[rk(u, 0) - 1] + u.ad * 1.05; }
 function skMul(u, s) { return 1 + (s === 3 ? 0.4 : 0.25) * (rk(u, s) - 1); }
 function skCd(u, s) {
   const c = u.def.skills[s].cds[rk(u, s) - 1];
@@ -783,7 +783,7 @@ function createMinion(team, ranged, scale, cannon, sup) {
   const mesh = ranged ? buildCaster(team) : buildMelee(team);
   scene.add(mesh);
   const sx = team === 0 ? -(HALF_X - 6) : (HALF_X - 6);
-  const u = newUnit(ranged ? 'ranged' : 'melee', team, sx, (Math.random() - 0.5) * 3, mesh);
+  const u = newUnit(ranged ? 'ranged' : 'melee', team, sx, (simRand() - 0.5) * 3, mesh);
   ringFx(sx, u.z, 0.3, 1.8, TEAM_HEX[team], 0.5);
   u.hp = u.maxHp = (ranged ? 380 : 580) * scale;
   u.ad = (ranged ? 50 : 32) * scale;
@@ -797,7 +797,7 @@ function createMinion(team, ranged, scale, cannon, sup) {
   u.headY = 2.1;
   u.order = 3;
   u.mx = team === 0 ? 46 + MAP_EXT : -(46 + MAP_EXT);
-  u.mz = (Math.random() - 0.5) * 4;
+  u.mz = (simRand() - 0.5) * 4;
   u.name = '신입';
   const br = new THREE.Mesh(ringUnit, basic(0xffd45a, 0.85));
   br.position.y = 0.09;
