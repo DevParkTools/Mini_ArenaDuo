@@ -959,8 +959,8 @@ function updateInhibs(dt) {
     discFx(u.x, 2, u.z, 1, 5, 0xffffff, 0.4);
     if (u.kind === 'inhib') {
       superOn[1 - u.team] = false;
-      showMsg(u.team === 0 ? '아군 억제기가 재생성되었습니다' : '적 억제기가 재생성되었습니다');
-    } else showMsg(u.team === 0 ? '아군 쌍둥이 포탑이 재생성되었습니다' : '적 쌍둥이 포탑이 재생성되었습니다');
+      showMsg(u.team === 0 ? '아군 정수기가 재생성되었습니다' : '적 정수기가 재생성되었습니다');
+    } else showMsg(u.team === 0 ? '아군 쌍둥이 랙이 재생성되었습니다' : '적 쌍둥이 랙이 재생성되었습니다');
     inhibWait[i] = inhibWait[inhibWait.length - 1];
     inhibWait.pop();
   }
@@ -1153,8 +1153,8 @@ function buildResult() {
       tc += c.dOutC;
       ti += c.dIn;
     }
-    h += '<table><tr><th colspan="9" class="tt" style="color:' + col + '">' + (team === player.team ? '우리 팀' : '상대 팀') + ' · 킬 ' + tk + ' · 총 피해 ' + fmtN(td) + ' · 챔피언 피해 ' + fmtN(tc) + ' · 받은 피해 ' + fmtN(ti) + '</th></tr>';
-    h += '<tr><th>챔피언</th><th>레벨</th><th>K / D / A</th><th>CS</th><th>입힌 피해</th><th>챔피언 피해</th><th>받은 피해</th><th>골드</th><th>아이템</th></tr>';
+    h += '<table><tr><th colspan="9" class="tt" style="color:' + col + '">' + (team === player.team ? '우리 팀' : '상대 팀') + ' · 킬 ' + tk + ' · 총 피해 ' + fmtN(td) + ' · 회원 피해 ' + fmtN(tc) + ' · 받은 피해 ' + fmtN(ti) + '</th></tr>';
+    h += '<tr><th>회원</th><th>레벨</th><th>K / D / A</th><th>CS</th><th>입힌 피해</th><th>회원 피해</th><th>받은 피해</th><th>코인</th><th>용품</th></tr>';
     for (let i = 0; i < champs.length; i++) {
       const c = champs[i];
       if (c.team !== team) continue;
@@ -1172,7 +1172,7 @@ function buildResult() {
 function endGame(winner) {
   over = true;
   const win = winner === player.team;
-  $('endText').textContent = win ? '승리!' : '패배...';
+  $('endText').textContent = win ? '벤치 확보!' : '벤치를 뺏겼습니다';
   sfx(win ? 29 : 30);
   $('endText').style.color = win ? '#ffe7a3' : '#ff8a80';
   buildResult();

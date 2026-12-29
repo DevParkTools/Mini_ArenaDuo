@@ -26,29 +26,29 @@ function sk(n, ic, cds, costs, r) { return { n: n, ic: ic, cd: cds[0], cost: cos
 function heroDef(name, icon, o, skills) {
   return Object.assign({ name: name, icon: icon, mana: true, asg: 0.03, apg: 0, ap: 0, windup: 0.22, regg: 0.15, mprg: 0.14, skills: skills }, o);
 }
-DEFS.jin = heroDef('달빛 사수', '🌙', { hp: 585, hpg: 107, mp: 300, mpg: 50, ad: 62, adg: 4.4, armor: 24, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.625, range: 5.5, regen: 1.2, mpr: 1.6 }, [
-  sk('튕기는 탄', 'K_JQ', [9, 8, 7, 6, 5], [40, 45, 50, 55, 60], 6),
-  sk('관통 저격', 'K_JW', [14, 13, 12, 11, 10], [50, 60, 70, 80, 90], 14),
-  sk('달꽃 덫', 'K_JE', [16, 15, 14, 13, 12], [40, 40, 40, 40, 40], 8),
-  sk('네 번의 막', 'K_JR', [90, 75, 60], [100, 100, 100], 22)
+DEFS.jin = heroDef('쉐이크 사수', '🥤', { hp: 585, hpg: 107, mp: 300, mpg: 50, ad: 62, adg: 4.4, armor: 24, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.625, range: 5.5, regen: 1.2, mpr: 1.6 }, [
+  sk('튕기는 단백질', 'K_JQ', [9, 8, 7, 6, 5], [40, 45, 50, 55, 60], 6),
+  sk('빨대 저격', 'K_JW', [14, 13, 12, 11, 10], [50, 60, 70, 80, 90], 14),
+  sk('쏟은 쉐이크', 'K_JE', [16, 15, 14, 13, 12], [40, 40, 40, 40, 40], 8),
+  sk('네 모금 원샷', 'K_JR', [90, 75, 60], [100, 100, 100], 22)
 ]);
-DEFS.magma = heroDef('용암 수호자', '🌋', { hp: 660, hpg: 118, mp: 280, mpg: 45, ad: 62, adg: 4, armor: 38, arg: 5.2, mr: 32, mrg: 2.05, speed: 3.4, as: 0.66, range: 1.75, regen: 1.8, mpr: 1.5 }, [
-  sk('용암 파편', 'K_MQ', [8, 8, 8, 8, 8], [60, 65, 70, 75, 80], 6.5),
-  sk('달군 주먹', 'K_MW', [12, 11, 10, 9, 8], [30, 35, 40, 45, 50], 1.8),
-  sk('지면 강타', 'K_ME', [7, 6.5, 6, 5.5, 5], [50, 55, 60, 65, 70], 3.2),
-  sk('화산 돌진', 'K_MR', [110, 95, 80], [100, 100, 100], 9)
+DEFS.magma = heroDef('스쿼트 장인', '🦵', { hp: 660, hpg: 118, mp: 280, mpg: 45, ad: 62, adg: 4, armor: 38, arg: 5.2, mr: 32, mrg: 2.05, speed: 3.4, as: 0.66, range: 1.75, regen: 1.8, mpr: 1.5 }, [
+  sk('원판 굴리기', 'K_MQ', [8, 8, 8, 8, 8], [60, 65, 70, 75, 80], 6.5),
+  sk('달군 허벅지', 'K_MW', [12, 11, 10, 9, 8], [30, 35, 40, 45, 50], 1.8),
+  sk('쿵 앉기', 'K_ME', [7, 6.5, 6, 5.5, 5], [50, 55, 60, 65, 70], 3.2),
+  sk('풀스쿼트 돌진', 'K_MR', [110, 95, 80], [100, 100, 100], 9)
 ]);
-DEFS.fox = heroDef('홍련 여우', '🦊', { hp: 560, hpg: 104, mp: 400, mpg: 30, ad: 53, adg: 3, ap: 40, apg: 9, armor: 22, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.4, as: 0.67, range: 5.2, regen: 1.3, mpr: 1.8 }, [
-  sk('여우 구슬', 'K_FQ', [7, 7, 7, 7, 7], [55, 60, 65, 70, 75], 8.5),
-  sk('여우불', 'K_FW', [9, 8, 7, 6, 5], [40, 40, 40, 40, 40], 5.5),
-  sk('홀림', 'K_FE', [14, 13, 12, 11, 10], [70, 70, 70, 70, 70], 9),
-  sk('혼령 질주', 'K_FR', [120, 100, 80], [100, 100, 100], 4)
+DEFS.fox = heroDef('거울 셀카족', '🤳', { hp: 560, hpg: 104, mp: 400, mpg: 30, ad: 53, adg: 3, ap: 40, apg: 9, armor: 22, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.4, as: 0.67, range: 5.2, regen: 1.3, mpr: 1.8 }, [
+  sk('플래시 셀카', 'K_FQ', [7, 7, 7, 7, 7], [55, 60, 65, 70, 75], 8.5),
+  sk('좋아요 세 개', 'K_FW', [9, 8, 7, 6, 5], [40, 40, 40, 40, 40], 5.5),
+  sk('같이 찍어요', 'K_FE', [14, 13, 12, 11, 10], [70, 70, 70, 70, 70], 9),
+  sk('각도 바꾸기', 'K_FR', [120, 100, 80], [100, 100, 100], 4)
 ]);
-DEFS.warden = heroDef('영혼 감시자', '🏮', { hp: 620, hpg: 115, mp: 280, mpg: 44, ad: 56, adg: 2.6, armor: 33, arg: 4, mr: 30, mrg: 1.5, speed: 3.35, as: 0.62, range: 4.2, regen: 1.6, mpr: 1.4 }, [
-  sk('사슬 갈고리', 'K_WQ', [18, 16, 14, 12, 10], [80, 80, 80, 80, 80], 9.5),
-  sk('인도 등불', 'K_WW', [20, 19, 18, 17, 16], [60, 65, 70, 75, 80], 8),
-  sk('사슬 휩쓸기', 'K_WE', [12, 11, 10, 9, 8], [60, 70, 80, 90, 100], 2.8),
-  sk('영혼 감옥', 'K_WR', [120, 100, 80], [100, 100, 100], 3.5)
+DEFS.warden = heroDef('새벽반 어르신', '👴', { hp: 620, hpg: 115, mp: 280, mpg: 44, ad: 56, adg: 2.6, armor: 33, arg: 4, mr: 30, mrg: 1.5, speed: 3.35, as: 0.62, range: 4.2, regen: 1.6, mpr: 1.4 }, [
+  sk('밴드 갈고리', 'K_WQ', [18, 16, 14, 12, 10], [80, 80, 80, 80, 80], 9.5),
+  sk('이리 와 보게', 'K_WW', [20, 19, 18, 17, 16], [60, 65, 70, 75, 80], 8),
+  sk('밴드 휘두르기', 'K_WE', [12, 11, 10, 9, 8], [60, 70, 80, 90, 100], 2.8),
+  sk('인생 이야기 감옥', 'K_WR', [120, 100, 80], [100, 100, 100], 3.5)
 ]);
 const fxMats = new Map();
 function fxMat(color, opacity) {
@@ -378,7 +378,7 @@ function soulGain(d) {
 const EXT = {
   jin: {
     cls: '원딜', rec: [14, 24, 18, 19],
-    name: '달빛 사수', role: '네 발의 저격수', model: 'gunner', ring: 1.05, handY: 0.95, color: 0xff7a9a, sfx: 10, letter: 'J', passive: 'P_JN', ord: [0, 1, 2],
+    name: '쉐이크 사수', role: '네 모금의 저격수', model: 'gunner', ring: 1.05, handY: 0.95, color: 0xff7a9a, sfx: 10, letter: 'J', passive: 'P_JN', ord: [0, 1, 2],
     reset: function (u) { u.ex = { ammo: 4, reload: 0, rN: 0, rT: 0, rGap: 0, traps: 0, hits: 0, souls: 0, wT: 0, hook: null, hookT: 0 }; },
     attack: function (u, t) {
       if (u.ex.ammo <= 0) return true;
@@ -514,17 +514,17 @@ const EXT = {
     },
     pas: function () { return 0; },
     count: function (u) { return u.ex.ammo; },
-    passiveText: ['네 발의 탄창', '탄창은 4발이며 마지막 탄은 1.75배 피해에 잃은 체력 15%를 더하고 이동 속도를 올립니다. 다 쏘면 2.2초 동안 재장전합니다.'],
+    passiveText: ['네 모금 물통', '물통은 4발이며 마지막 모금은 1.75배 피해에 잃은 체력 15%를 더하고 이동 속도를 올립니다. 다 쏘면 2.2초 동안 리필합니다.'],
     desc: [
-      '대상에게 탄을 던져 최대 4번 튕깁니다. 처치할 때마다 다음 피해가 35% 늘어납니다.',
-      '0.5초 조준 후 긴 직선을 저격합니다. 처음 맞은 챔피언에게서 멈추고 1.2초 동안 거의 멈추게 합니다.',
+      '대상에게 단백질을 던져 최대 4번 튕깁니다. 처치할 때마다 다음 피해가 35% 늘어납니다.',
+      '0.5초 조준 후 긴 직선을 저격합니다. 처음 맞은 회원에게서 멈추고 1.2초 동안 거의 멈추게 합니다.',
       '덫을 놓습니다. 적이 밟으면 폭발해 피해와 둔화를 줍니다(최대 3개).',
       '제자리에서 초장거리 탄 4발을 쏩니다. R을 다시 누를 때마다 커서 방향으로 발사하며, 마지막 발은 2배 피해입니다. 이동하면 취소됩니다.'
     ]
   },
   magma: {
     cls: '탱커', rec: [19, 17, 24, 14],
-    name: '용암 수호자', role: '끓어오르는 방패', model: 'magma', ring: 1.3, handY: 0.9, color: 0xff9a3a, sfx: 34, letter: 'M', passive: 'P_MG', ord: [0, 2, 1],
+    name: '스쿼트 장인', role: '하체 하는 날만 온다', model: 'magma', ring: 1.3, handY: 0.9, color: 0xff9a3a, sfx: 34, letter: 'M', passive: 'P_MG', ord: [0, 2, 1],
     reset: function (u) { u.ex = { wT: 0, hurtAt: -99, souls: 0 }; },
     attack: function (u, t) {
       const d = Math.sqrt((t.x - u.x) * (t.x - u.x) + (t.z - u.z) * (t.z - u.z));
@@ -609,9 +609,9 @@ const EXT = {
     },
     pas: function (u) { return u.shield > 0 ? 0 : Math.max(0, 8 - (gameTime - u.ex.hurtAt)); },
     count: function () { return 0; },
-    passiveText: ['식지 않는 껍질', '8초 동안 피해를 받지 않으면 최대 체력의 10%만큼 보호막이 생깁니다.'],
+    passiveText: ['굳은살', '8초 동안 피해를 받지 않으면 최대 체력의 10%만큼 보호막이 생깁니다.'],
     desc: [
-      '대상에게 용암 파편을 날려 3초 동안 둔화시키고 자신은 빨라집니다.',
+      '대상에게 원판을 날려 3초 동안 둔화시키고 자신은 빨라집니다.',
       '6초 동안 기본 공격이 강해지고 주변 적에게도 피해를 줍니다. 평타를 초기화합니다.',
       '땅을 내려쳐 주변에 피해를 주고 적의 다음 공격을 늦춥니다.',
       '지정 지점으로 돌진해 범위 안의 적을 1.4초 동안 띄웁니다.'
@@ -619,7 +619,7 @@ const EXT = {
   },
   fox: {
     cls: '암살자', rec: [23, 20, 15, 9],
-    name: '홍련 여우', role: '홀리는 불꽃', model: 'fox', ring: 1.0, handY: 1.0, color: 0xff9ad0, sfx: 10, letter: 'F', passive: 'P_FX', ord: [0, 1, 2], ap: true,
+    name: '거울 셀카족', role: '운동 5분 촬영 50분', model: 'fox', ring: 1.0, handY: 1.0, color: 0xff9ad0, sfx: 10, letter: 'F', passive: 'P_FX', ord: [0, 1, 2], ap: true,
     reset: function (u) { u.ex = { hits: 0, rN: 0, rT: 0, rGap: 0, souls: 0 }; },
     update: function (u, dt) {
       const x = u.ex;
@@ -702,17 +702,17 @@ const EXT = {
     },
     pas: function () { return 0; },
     count: function (u) { return u.ex.hits; },
-    passiveText: ['여우의 생기', '스킬을 9번 맞힐 때마다 체력을 회복합니다.'],
+    passiveText: ['좋아요 충전', '스킬을 9번 맞힐 때마다 체력을 회복합니다.'],
     desc: [
-      '구슬을 던졌다가 되돌립니다. 갈 때는 마법 피해, 올 때는 고정 피해를 줍니다.',
-      '여우불 3개가 가까운 적을 쫓아가고 잠시 빨라집니다. 같은 대상의 추가 타격은 30% 피해입니다.',
+      '플래시를 던졌다가 되돌립니다. 갈 때는 기합 피해, 올 때는 고정 피해를 줍니다.',
+      '좋아요 3개가 가까운 적을 쫓아가고 잠시 빨라집니다. 같은 대상의 추가 타격은 30% 피해입니다.',
       '처음 맞은 적을 홀려 자신에게 걸어오게 합니다.',
-      '짧게 돌진하며 주변 적에게 혼불 3발을 쏩니다. 10초 안에 총 3번 쓸 수 있습니다.'
+      '짧게 돌진하며 주변 적에게 하트 3발을 쏩니다. 10초 안에 총 3번 쓸 수 있습니다.'
     ]
   },
   warden: {
     cls: '지원가', rec: [19, 17, 24, 14],
-    name: '영혼 감시자', role: '사슬과 등불', model: 'warden', ring: 1.2, handY: 0.9, color: 0x6affb0, sfx: 34, letter: 'W', passive: 'P_WD', ord: [0, 2, 1],
+    name: '새벽반 어르신', role: '밴드와 덕담', model: 'warden', ring: 1.2, handY: 0.9, color: 0x6affb0, sfx: 34, letter: 'W', passive: 'P_WD', ord: [0, 2, 1],
     reset: function (u) { u.ex = { souls: u.ex ? u.ex.souls : 0, hook: null, hookT: 0, rT: 0, rN: 0 }; },
     update: function (u, dt) {
       if (u.ex.hookT > 0) { u.ex.hookT -= dt; if (u.ex.hookT <= 0) u.ex.hook = null; }
@@ -782,12 +782,12 @@ const EXT = {
     },
     pas: function () { return 0; },
     count: function (u) { return u.ex.souls; },
-    passiveText: ['영혼 수집', '근처에서 적이 죽으면 영혼을 얻어 방어력과 주문력이 1씩 오릅니다(최대 40).'],
+    passiveText: ['출석 도장', '근처에서 적이 죽으면 도장을 얻어 맷집과 기합이 1씩 오릅니다(최대 40).'],
     desc: [
-      '갈고리를 던져 처음 맞은 적을 끌어당기고 기절시킵니다. 다시 누르면 그 적에게 날아갑니다.',
-      '등불을 놓습니다. 닿은 아군은 보호막을 얻고, 멀리 있는 아군은 자신에게 날아옵니다.',
-      '사슬을 휘둘러 적을 커서 방향으로 밀고 둔화시킵니다. 뒤쪽을 조준하면 끌어옵니다.',
-      '오각형 감옥을 만듭니다. 벽을 통과하는 적은 큰 피해와 강한 둔화를 받습니다.'
+      '밴드를 던져 처음 맞은 적을 끌어당기고 기절시킵니다. 다시 누르면 그 적에게 날아갑니다.',
+      '손짓을 합니다. 닿은 아군은 보호막을 얻고, 멀리 있는 아군은 자신에게 날아옵니다.',
+      '밴드를 휘둘러 적을 커서 방향으로 밀고 둔화시킵니다. 뒤쪽을 조준하면 끌어옵니다.',
+      '오각형 이야기판을 만듭니다. 벽을 통과하는 적은 큰 피해와 강한 둔화를 받습니다.'
     ]
   }
 };
@@ -809,7 +809,7 @@ function extTip(p, i) {
   const rr = r > 0 ? r : 1;
   let h = '<div class="tn">' + k.n + ' <span class="tl">[' + 'QWER'.charAt(i) + '] 레벨 ' + r + ' / ' + SK_MAX[i] + '</span></div><div>' + EXT[p.kind].desc[i] + '</div>';
   h += '<div>재사용 대기시간: <span class="tv">' + skCd(p, i).toFixed(1) + '초</span></div>';
-  h += '<div>마나 소모: <span class="tv">' + k.costs[rr - 1] + '</span></div>';
+  h += '<div>기력 소모: <span class="tv">' + k.costs[rr - 1] + '</span></div>';
   if (r <= 0) h += '<div>아직 배우지 않은 스킬입니다.</div>';
   if (canLearn(p, i)) h += '<div class="tv">Shift + ' + 'QWER'.charAt(i) + ' 또는 ↑ 클릭으로 레벨업</div>';
   return h;

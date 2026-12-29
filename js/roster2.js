@@ -94,13 +94,13 @@ const P = {
   blades: '<path d="M10 10l28 28M38 10L10 38M24 4v10M24 34v10"/>',
   clone: '<circle cx="18" cy="16" r="7"/><path d="M6 40c2-16 22-16 24 0M32 10a7 7 0 0 1 0 13M36 28c5 2 7 6 7 12"/>'
 };
-addHero('garen', heroDef('철벽 검사', '⚔️', { hp: 690, hpg: 112, mp: 100, mpg: 0, ad: 66, adg: 4.5, armor: 36, arg: 4.7, mr: 32, mrg: 2, speed: 3.4, as: 0.625, range: 1.75, regen: 1.6, mpr: 20 }, [
-  sk('결의의 일격', 'K_GAQ', [8, 8, 8, 8, 8], [0, 0, 0, 0, 0], 2),
-  sk('강철 의지', 'K_GAW', [23, 21, 19, 17, 15], [0, 0, 0, 0, 0], 2),
-  sk('회전 칼날', 'K_GAE', [9, 8.5, 8, 7.5, 7], [0, 0, 0, 0, 0], 2.3),
-  sk('심판의 대검', 'K_GAR', [110, 95, 80], [0, 0, 0], 4.5)
+addHero('garen', heroDef('벤치 지킴이', '🛋️', { hp: 690, hpg: 112, mp: 100, mpg: 0, ad: 66, adg: 4.5, armor: 36, arg: 4.7, mr: 32, mrg: 2, speed: 3.4, as: 0.625, range: 1.75, regen: 1.6, mpr: 20 }, [
+  sk('한 세트만 더', 'K_GAQ', [8, 8, 8, 8, 8], [0, 0, 0, 0, 0], 2),
+  sk('벨트 조이기', 'K_GAW', [23, 21, 19, 17, 15], [0, 0, 0, 0, 0], 2),
+  sk('원판 돌리기', 'K_GAE', [9, 8.5, 8, 7.5, 7], [0, 0, 0, 0, 0], 2.3),
+  sk('무게 추가 심판', 'K_GAR', [110, 95, 80], [0, 0, 0], 4.5)
 ]), {
-  name: '철벽 검사', cls: '전사', role: '꺾이지 않는 검', model: 'bastion', ring: 1.15, handY: 0.9, color: 0x7ab8ff, sfx: 14, letter: 'G', passive: 'P_GA', ord: [2, 0, 1], rec: [19, 17, 24, 14],
+  name: '벤치 지킴이', cls: '전사', role: '아직 한 세트 남았다', model: 'bastion', ring: 1.15, handY: 0.9, color: 0x7ab8ff, sfx: 14, letter: 'G', passive: 'P_GA', ord: [2, 0, 1], rec: [19, 17, 24, 14],
   reset: function (u) { u.ex = { qT: 0, hurtAt: -99 }; },
   update: function (u, dt) {
     if (u.ex.qT > 0) u.ex.qT -= dt;
@@ -148,19 +148,19 @@ addHero('garen', heroDef('철벽 검사', '⚔️', { hp: 690, hpg: 112, mp: 100
   },
   pas: function (u) { return Math.max(0, 8 - (gameTime - u.ex.hurtAt)); },
   count: function () { return 0; },
-  passiveText: ['끈기', '8초 동안 피해를 받지 않으면 초당 최대 체력의 1.5%를 회복합니다.'],
-  desc: ['잠시 빨라지고 다음 평타가 강해지며 적을 둔화시키고 다음 공격을 늦춥니다.', '3초 동안 받는 피해를 45% 줄이고 보호막을 얻습니다.', '3초 동안 검을 돌려 주변에 지속 피해를 줍니다. 이동할 수 있습니다.', '가까운 적에게 잃은 체력에 비례한 고정 피해를 줍니다.']
+  passiveText: ['벤치에 앉아 쉬기', '8초 동안 피해를 받지 않으면 초당 최대 체력의 1.5%를 회복합니다.'],
+  desc: ['잠시 빨라지고 다음 평타가 강해지며 적을 둔화시키고 다음 공격을 늦춥니다.', '3초 동안 받는 피해를 45% 줄이고 보호막을 얻습니다.', '3초 동안 원판을 돌려 주변에 지속 피해를 줍니다. 이동할 수 있습니다.', '가까운 적에게 잃은 체력에 비례한 고정 피해를 줍니다.']
 }, ic('#14243f', '#cfe0ff', keysOf('GA'), [P.heart, P.sword, P.shield, P.spin, P.down]));
 function emberStun(u, e) {
   if (u.ex.stun && e.alive) stunUnit(e, 1.25);
 }
-addHero('annie', heroDef('불씨 소녀', '🔥', { hp: 560, hpg: 102, mp: 420, mpg: 26, ad: 50, adg: 2.6, ap: 42, apg: 9.5, armor: 22, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.61, range: 5.4, regen: 1.3, mpr: 1.8 }, [
-  sk('화염구', 'K_ANQ', [4.5, 4.3, 4.1, 3.9, 3.7], [60, 65, 70, 75, 80], 6.2),
-  sk('불길 뿜기', 'K_ANW', [8, 7.5, 7, 6.5, 6], [70, 80, 90, 100, 110], 4.6),
-  sk('불의 장막', 'K_ANE', [14, 13, 12, 11, 10], [40, 40, 40, 40, 40], 8),
-  sk('불곰 소환', 'K_ANR', [120, 100, 80], [100, 100, 100], 6.5)
+addHero('annie', heroDef('첫날 회원', '🔰', { hp: 560, hpg: 102, mp: 420, mpg: 26, ad: 50, adg: 2.6, ap: 42, apg: 9.5, armor: 22, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.61, range: 5.4, regen: 1.3, mpr: 1.8 }, [
+  sk('의욕 불덩이', 'K_ANQ', [4.5, 4.3, 4.1, 3.9, 3.7], [60, 65, 70, 75, 80], 6.2),
+  sk('땀 뿜기', 'K_ANW', [8, 7.5, 7, 6.5, 6], [70, 80, 90, 100, 110], 4.6),
+  sk('땀복 입기', 'K_ANE', [14, 13, 12, 11, 10], [40, 40, 40, 40, 40], 8),
+  sk('PT 선생님 소환', 'K_ANR', [120, 100, 80], [100, 100, 100], 6.5)
 ]), {
-  name: '불씨 소녀', cls: '마법사', role: '타오르는 친구', model: 'ember', ring: 1.0, handY: 0.95, color: 0xff7a3a, sfx: 10, letter: 'N', passive: 'P_AN', ord: [0, 1, 2], rec: [23, 20, 15, 9], ap: true,
+  name: '첫날 회원', cls: '마법사', role: '의욕만 3대 500', model: 'ember', ring: 1.0, handY: 0.95, color: 0xff7a3a, sfx: 10, letter: 'N', passive: 'P_AN', ord: [0, 1, 2], rec: [23, 20, 15, 9], ap: true,
   reset: function (u) { u.ex = { n: 0, stun: false }; },
   update: function () {},
   charge: function (u) { u.ex.stun = u.ex.n >= 4; if (u.ex.stun) u.ex.n = 0; else u.ex.n++; },
@@ -242,8 +242,8 @@ addHero('annie', heroDef('불씨 소녀', '🔥', { hp: 560, hpg: 102, mp: 420, 
   },
   pas: function () { return 0; },
   count: function (u) { return u.ex.n; },
-  passiveText: ['발화', '스킬을 4번 쓰면 다음 공격 스킬이 1.25초 동안 기절시킵니다.'],
-  desc: ['대상에게 화염구를 던집니다. 처치하면 마나를 돌려받고 재사용 대기시간이 줄어듭니다.', '부채꼴로 불길을 뿜습니다.', '자신 또는 커서의 아군에게 보호막과 이동 속도를 줍니다.', '지정 지점에 불곰을 불러 피해를 주고, 20초 동안 곰이 적을 쫓아 태웁니다.']
+  passiveText: ['의욕 과다', '스킬을 4번 쓰면 다음 공격 스킬이 1.25초 동안 기절시킵니다.'],
+  desc: ['대상에게 의욕 불덩이를 던집니다. 처치하면 기력을 돌려받고 재사용 대기시간이 줄어듭니다.', '부채꼴로 땀을 뿜습니다.', '자신 또는 커서의 아군에게 보호막과 이동 속도를 줍니다.', '지정 지점에 PT 선생님을 불러 피해를 주고, 20초 동안 선생님이 적을 쫓아 태웁니다.']
 }, ic('#3f140c', '#ffc08a', keysOf('AN'), [P.star, P.orb, P.cone, P.shield, P.skull]));
 function prismMark(u, e) { e.luxT = gameTime + 5; e.luxBy = u; }
 function prismPop(u, e) {
@@ -252,13 +252,13 @@ function prismPop(u, e) {
   discFx(e.x, 1.2, e.z, 0.2, 1.2, 0xfff0a0, 0.25);
   damage(u, e, 30 + u.level * 10 + u.ap * 0.2, 1);
 }
-addHero('lux', heroDef('빛의 현자', '✨', { hp: 560, hpg: 99, mp: 450, mpg: 24, ad: 54, adg: 3.3, ap: 40, apg: 9, armor: 21, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.67, range: 5.4, regen: 1.1, mpr: 1.8 }, [
-  sk('빛의 속박', 'K_LXQ', [11, 10.5, 10, 9.5, 9], [50, 55, 60, 65, 70], 9.5),
-  sk('무지개 방벽', 'K_LXW', [14, 13, 12, 11, 10], [60, 65, 70, 75, 80], 8),
-  sk('빛 웅덩이', 'K_LXE', [10, 9.5, 9, 8.5, 8], [70, 80, 90, 100, 110], 8.5),
-  sk('섬광 포격', 'K_LXR', [60, 50, 40], [100, 100, 100], 18)
+addHero('lux', heroDef('필라테스 고수', '🧘', { hp: 560, hpg: 99, mp: 450, mpg: 24, ad: 54, adg: 3.3, ap: 40, apg: 9, armor: 21, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.67, range: 5.4, regen: 1.1, mpr: 1.8 }, [
+  sk('링 속박', 'K_LXQ', [11, 10.5, 10, 9.5, 9], [50, 55, 60, 65, 70], 9.5),
+  sk('짐볼 방벽', 'K_LXW', [14, 13, 12, 11, 10], [60, 65, 70, 75, 80], 8),
+  sk('매트 깔기', 'K_LXE', [10, 9.5, 9, 8.5, 8], [70, 80, 90, 100, 110], 8.5),
+  sk('긴 날숨', 'K_LXR', [60, 50, 40], [100, 100, 100], 18)
 ]), {
-  name: '빛의 현자', cls: '마법사', role: '긴 빛줄기', model: 'prism', ring: 1.0, handY: 0.95, color: 0xfff0a0, sfx: 10, letter: 'L', passive: 'P_LX', ord: [2, 0, 1], rec: [23, 20, 15, 9], ap: true,
+  name: '필라테스 고수', cls: '마법사', role: '긴 호흡', model: 'prism', ring: 1.0, handY: 0.95, color: 0xfff0a0, sfx: 10, letter: 'L', passive: 'P_LX', ord: [2, 0, 1], rec: [23, 20, 15, 9], ap: true,
   reset: function (u) { u.ex = { pool: null }; },
   update: function () {},
   attack: function (u, t) { atkShot(u, t, 0xfff0a0, 14, atkDmg(u), function (e) { prismPop(u, e); }); return true; },
@@ -344,16 +344,16 @@ addHero('lux', heroDef('빛의 현자', '✨', { hp: 560, hpg: 99, mp: 450, mpg:
   },
   pas: function () { return 0; },
   count: function () { return 0; },
-  passiveText: ['광휘', '속박이나 빛 웅덩이에 맞은 적을 평타나 섬광 포격으로 때리면 추가 피해를 줍니다.'],
-  desc: ['빛 구체로 최대 2명을 속박합니다.', '자신과 직선상의 아군에게 보호막을 줍니다.', '둔화 지대를 만듭니다. 2초 뒤 또는 E를 다시 누르면 폭발합니다.', '0.7초 뒤 아주 긴 빛줄기를 발사합니다.']
+  passiveText: ['바른 자세', '속박이나 매트에 맞은 적을 평타나 긴 날숨으로 때리면 추가 피해를 줍니다.'],
+  desc: ['링으로 최대 2명을 속박합니다.', '자신과 직선상의 아군에게 보호막을 줍니다.', '둔화 지대를 만듭니다. 2초 뒤 또는 E를 다시 누르면 폭발합니다.', '0.7초 뒤 아주 긴 날숨을 발사합니다.']
 }, ic('#3a3418', '#fff0a0', keysOf('LX'), [P.star, P.orb, P.shield, P.ring, P.beam]));
-addHero('ashe', heroDef('서리 궁수', '❄️', { hp: 590, hpg: 101, mp: 280, mpg: 35, ad: 61, adg: 3.6, armor: 26, arg: 4.6, mr: 30, mrg: 1.3, speed: 3.3, as: 0.66, range: 6, regen: 1.2, mpr: 1.4 }, [
-  sk('속사', 'K_ASQ', [16, 14, 12, 10, 9], [50, 50, 50, 50, 50], 6),
-  sk('부채꼴 사격', 'K_ASW', [14, 12, 10, 8, 6], [70, 70, 70, 70, 70], 8),
-  sk('정찰 매', 'K_ASE', [30, 27, 24, 21, 18], [0, 0, 0, 0, 0], 30),
-  sk('얼음 대화살', 'K_ASR', [90, 75, 60], [100, 100, 100], 30)
+addHero('ashe', heroDef('얼음팩 회원', '🧊', { hp: 590, hpg: 101, mp: 280, mpg: 35, ad: 61, adg: 3.6, armor: 26, arg: 4.6, mr: 30, mrg: 1.3, speed: 3.3, as: 0.66, range: 6, regen: 1.2, mpr: 1.4 }, [
+  sk('연속 찜질', 'K_ASQ', [16, 14, 12, 10, 9], [50, 50, 50, 50, 50], 6),
+  sk('얼음팩 뿌리기', 'K_ASW', [14, 12, 10, 8, 6], [70, 70, 70, 70, 70], 8),
+  sk('빈자리 탐색', 'K_ASE', [30, 27, 24, 21, 18], [0, 0, 0, 0, 0], 30),
+  sk('초대형 얼음팩', 'K_ASR', [90, 75, 60], [100, 100, 100], 30)
 ]), {
-  name: '서리 궁수', cls: '원딜', role: '얼어붙는 화살', model: 'frost', ring: 1.0, handY: 1.0, color: 0x9fe4ff, sfx: 10, letter: 'H', passive: 'P_AS', ord: [1, 0, 2], rec: [14, 24, 18, 19],
+  name: '얼음팩 회원', cls: '원딜', role: '운동보다 찜질', model: 'frost', ring: 1.0, handY: 1.0, color: 0x9fe4ff, sfx: 10, letter: 'H', passive: 'P_AS', ord: [1, 0, 2], rec: [14, 24, 18, 19],
   reset: function (u) { u.ex = { qT: 0 }; },
   update: function (u, dt) { if (u.ex.qT > 0) u.ex.qT -= dt; },
   attack: function (u, t) {
@@ -412,16 +412,16 @@ addHero('ashe', heroDef('서리 궁수', '❄️', { hp: 590, hpg: 101, mp: 280,
   },
   pas: function () { return 0; },
   count: function () { return 0; },
-  passiveText: ['서리 화살', '평타에 맞은 적은 1.2초 동안 둔화됩니다.'],
-  desc: ['5초 동안 공격 속도와 평타 피해가 오릅니다.', '부채꼴로 화살 7발을 쏴 둔화시킵니다.', '매를 날려 지나는 곳의 적을 드러냅니다.', '맵을 가로지르는 화살을 쏩니다. 멀리 날아갈수록 오래 기절시킵니다.']
+  passiveText: ['냉찜질', '평타에 맞은 적은 1.2초 동안 둔화됩니다.'],
+  desc: ['5초 동안 공격 속도와 평타 피해가 오릅니다.', '부채꼴로 얼음팩 7개를 쏴 둔화시킵니다.', '눈을 굴려 지나는 곳의 적을 드러냅니다.', '맵을 가로지르는 얼음팩을 쏩니다. 멀리 날아갈수록 오래 기절시킵니다.']
 }, ic('#0e2c40', '#bff0ff', keysOf('AS'), [P.arrow, P.bolt, P.cone, P.eye, P.arrow]));
-addHero('jinx', heroDef('폭죽 난사수', '🚀', { hp: 580, hpg: 105, mp: 260, mpg: 45, ad: 59, adg: 3.2, armor: 26, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.65, range: 5.2, regen: 1.2, mpr: 1.5 }, [
-  sk('무기 교체', 'K_JXQ', [0.9, 0.9, 0.9, 0.9, 0.9], [0, 0, 0, 0, 0], 6.8),
-  sk('전기 충격', 'K_JXW', [9, 8, 7, 6, 5], [50, 60, 70, 80, 90], 12),
-  sk('폭죽 덫', 'K_JXE', [24, 21, 18, 15, 12], [70, 70, 70, 70, 70], 8),
-  sk('초대형 폭죽', 'K_JXR', [85, 70, 55], [100, 100, 100], 40)
+addHero('jinx', heroDef('부스터 과다족', '⚡', { hp: 580, hpg: 105, mp: 260, mpg: 45, ad: 59, adg: 3.2, armor: 26, arg: 4.7, mr: 30, mrg: 1.3, speed: 3.3, as: 0.65, range: 5.2, regen: 1.2, mpr: 1.5 }, [
+  sk('음료 교체', 'K_JXQ', [0.9, 0.9, 0.9, 0.9, 0.9], [0, 0, 0, 0, 0], 6.8),
+  sk('카페인 충격', 'K_JXW', [9, 8, 7, 6, 5], [50, 60, 70, 80, 90], 12),
+  sk('안 치운 덤벨', 'K_JXE', [24, 21, 18, 15, 12], [70, 70, 70, 70, 70], 8),
+  sk('대용량 부스터', 'K_JXR', [85, 70, 55], [100, 100, 100], 40)
 ]), {
-  name: '폭죽 난사수', cls: '원딜', role: '두 개의 총', model: 'rocket', ring: 1.0, handY: 0.95, color: 0xff6ab0, sfx: 10, letter: 'I', passive: 'P_JX', ord: [0, 1, 2], rec: [14, 24, 18, 19],
+  name: '부스터 과다족', cls: '원딜', role: '심장이 먼저 달린다', model: 'rocket', ring: 1.0, handY: 0.95, color: 0xff6ab0, sfx: 10, letter: 'I', passive: 'P_JX', ord: [0, 1, 2], rec: [14, 24, 18, 19],
   reset: function (u) { u.ex = { big: false, spin: 0, spinT: 0 }; },
   stats: function (u) { u.range = u.def.range + (u.ex && u.ex.big ? 1.1 + 0.15 * u.sl[0] : 0); },
   update: function (u, dt) {
@@ -496,6 +496,6 @@ addHero('jinx', heroDef('폭죽 난사수', '🚀', { hp: 580, hpg: 105, mp: 260
   },
   pas: function () { return 0; },
   count: function (u) { return u.ex.spin; },
-  passiveText: ['신난 난사', '기관총으로 계속 쏘면 공격 속도가 최대 3번까지 오릅니다.'],
-  desc: ['기관총과 로켓포를 바꿉니다. 로켓포는 사거리가 길고 광역 피해를 주지만 발당 마나 20을 씁니다.', '0.4초 뒤 전기를 쏴 둔화시키고 위치를 드러냅니다.', '덫 3개를 던집니다. 밟은 챔피언은 속박됩니다.', '맵을 가로지르는 폭죽을 쏩니다. 멀수록, 적의 잃은 체력이 많을수록 강합니다.']
+  passiveText: ['손떨림', '캔으로 계속 쏘면 공격 속도가 최대 3번까지 오릅니다.'],
+  desc: ['캔과 대용량통을 바꿉니다. 대용량통은 사거리가 길고 광역 피해를 주지만 발당 기력 20을 씁니다.', '0.4초 뒤 카페인을 쏴 둔화시키고 위치를 드러냅니다.', '덤벨 3개를 던집니다. 밟은 회원은 속박됩니다.', '맵을 가로지르는 부스터를 쏩니다. 멀수록, 적의 잃은 체력이 많을수록 강합니다.']
 }, ic('#3a1030', '#ff9ad0', keysOf('JX'), [P.bolt, P.spin, P.beam, P.trap, P.star]));

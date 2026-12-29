@@ -17,7 +17,7 @@ function skillHit(src, dst, pw) {
   const hs = 0.025 + 0.03 * pw;
   if (hs > hitStopT) hitStopT = hs;
 }
-const MK_NAMES = ['', '', '더블 킬!', '트리플 킬!', '쿼드라 킬!', '펜타 킬!', '헥사 킬!'];
+const MK_NAMES = ['', '', '2명 퇴장!', '3명 퇴장!', '4명 퇴장!', '5명 퇴장!', '6명 퇴장!'];
 const annEl = $('ann');
 let annT = 0;
 function announceKill(s, d) {
@@ -33,9 +33,9 @@ function announceKill(s, d) {
     cls = ally ? 'ally' : 'foe';
     if (s.mkRep > 0) low = true;
     s.mkRep++;
-  } else if (d === player) { txt = '적에게 당했습니다!'; cls = 'foe'; }
-  else if (d.team === player.team) { txt = '아군이 당했습니다!'; cls = 'foe'; }
-  else { txt = '적을 처치했습니다!'; cls = 'ally'; }
+  } else if (d === player) { txt = '탈의실로 밀려났습니다!'; cls = 'foe'; }
+  else if (d.team === player.team) { txt = '우리 편이 탈의실로 갔습니다!'; cls = 'foe'; }
+  else { txt = '상대를 탈의실로 보냈습니다!'; cls = 'ally'; }
   annEl.textContent = txt;
   annEl.className = cls + ' n' + n;
   annEl.style.animation = 'none';
@@ -106,7 +106,7 @@ function killUnit(d, s) {
         if (c === s || dx * dx + dz * dz <= 169) { gainXp(c, xpv); if (c === s) sg = true; }
       }
       if (!sg) gainXp(s, xpv);
-      if (!firstBlood) { firstBlood = true; showMsg('선취점! ' + s.name); sfx(29); }
+      if (!firstBlood) { firstBlood = true; showMsg('오늘의 첫 퇴장! ' + s.name); sfx(29); }
       else if (d.streak >= 3) showMsg(d.name + ' 처치 · 현상금 ' + bounty);
       let win = 10;
       if (s.mkN >= 4) {
@@ -185,10 +185,10 @@ function killUnit(d, s) {
       d.sigilT = 1;
       superOn[1 - d.team] = true;
       inhibWait.push({ u: d, t: 60 });
-      showMsg(d.team === 0 ? '아군 억제기가 파괴되었습니다' : '적 억제기를 파괴했습니다! 슈퍼 미니언 출격');
+      showMsg(d.team === 0 ? '아군 정수기가 파괴되었습니다' : '적 정수기를 파괴했습니다! 바벨 든 신입 출격');
     }
     else {
-      showMsg(d.team === 0 ? '아군 포탑이 파괴되었습니다' : '적 포탑을 파괴했습니다!');
+      showMsg(d.team === 0 ? '아군 파워랙이 파괴되었습니다' : '적 파워랙을 파괴했습니다!');
       if (d.twin) inhibWait.push({ u: d, t: 75 });
       d.sigilT = 1;
     }

@@ -1,18 +1,15 @@
 'use strict';
 function buildWorld() {
   scene.background = makeSkyTexture();
-  const chasm = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), new THREE.MeshBasicMaterial({ color: 0x2a4d70 }));
-  chasm.rotation.x = -Math.PI / 2;
-  chasm.position.y = -18;
-  scene.add(chasm);
+  const room = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ map: makeRoomTexture() }));
+  room.rotation.x = -Math.PI / 2;
+  room.position.y = -1.2;
+  scene.add(room);
 
-  const slab = new THREE.Mesh(new THREE.BoxGeometry(MAP_W, 3, 25.6), mat(0x55687c));
-  slab.position.y = -1.5;
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(MAP_W, 1.2, 25.6), mat(0x2f3542));
+  slab.position.y = -0.62;
   scene.add(slab);
-  const trim = new THREE.Mesh(new THREE.BoxGeometry(MAP_W + 0.6, 0.5, 26.4), matP(0x8798ab, 0, 25));
-  trim.position.y = -0.2;
-  trim.receiveShadow = true;
-  scene.add(trim);
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(MAP_W + 0.6, 0.5, 26.4), matP(0xffd23c, 0, 25));
 
   const bridge = new THREE.Mesh(new THREE.PlaneGeometry(MAP_W, 25.6), new THREE.MeshLambertMaterial({ map: makeBridgeTexture() }));
   bridge.rotation.x = -Math.PI / 2;
@@ -44,20 +41,11 @@ function buildWorld() {
     part(scene, gCyl(6.5, 6.8, 0.16, 6), mat(t === 0 ? 0x46607e : 0x7a4c58), bx, 0.12, 0);
     part(scene, gTor(6.4, 0.07), matP(0xc8aa6e, 0, 70), bx, 0.22, 0).rotation.x = Math.PI / 2;
     part(scene, gTor(6.0, 0.05), glow(TCm, 0.7), bx, 0.23, 0).rotation.x = Math.PI / 2;
-    for (let sd = -1; sd <= 1; sd += 2) {
-      for (let k = 0; k < 3; k++) {
-        const h = 1.4 + k * 0.5;
-        const cr = part(scene, gOct(0.5), new THREE.MeshPhongMaterial({ color: TCm, emissive: TEAM_EMI[t], shininess: 90 }), bx + (k - 1) * 0.8 + (t === 0 ? -1.2 : 1.2), h * 0.9, sd * (8.6 + k * 0.3));
-        cr.scale.set(0.7, h * 1.3, 0.7);
-        cr.rotation.z = (k - 1) * 0.18;
-        part(scene, gOct(0.8), glow(TCm, 0.18), cr.position.x, cr.position.y, cr.position.z).scale.set(0.9, h * 1.5, 0.9);
-      }
-    }
   }
 
   const posts = new THREE.InstancedMesh(mdGeo('props', 'post', 'f'), mdMat('f', 0), 80);
-  const caps = new THREE.InstancedMesh(gOct(0.34), new THREE.MeshPhongMaterial({ color: 0x9fe8ff, emissive: 0x2aa6c0, shininess: 90 }), 80);
-  const halos = new THREE.InstancedMesh(gOct(0.55), glow(0x9fe8ff, 0.18), 80);
+  const caps = new THREE.InstancedMesh(gOct(0.34), new THREE.MeshPhongMaterial({ color: 0xffd23c, emissive: 0x6a4a00, shininess: 90 }), 80);
+  const halos = new THREE.InstancedMesh(gOct(0.55), glow(0xffd23c, 0.12), 80);
   const dm = new THREE.Object3D();
   let ri = 0;
   for (let side = -1; side <= 1; side += 2) {
@@ -81,69 +69,39 @@ function buildWorld() {
   scene.add(halos);
   worldAnim.crystals = caps;
   for (let side = -1; side <= 1; side += 2) {
-    part(scene, gBox(MAP_W, 0.18, 0.3), matP(0x93a5b8, 0, 40), 0, 1.15, side * 12.8);
-    part(scene, gBox(MAP_W, 0.06, 0.34), glow(0x9fe8ff, 0.35), 0, 1.28, side * 12.8);
+    part(scene, gBox(MAP_W, 0.18, 0.3), matP(0xe5443c, 0, 40), 0, 1.15, side * 12.8);
+    part(scene, gBox(MAP_W, 0.06, 0.34), glow(0xff8a7a, 0.3), 0, 1.28, side * 12.8);
   }
 
-  for (let i = 0; i < 26; i++) {
-    const h = 3 + Math.random() * 6;
-    const m = part(scene, gCone(0.7 + Math.random() * 1.2, h, 5), mat(0xb6d2ea), -MAP_W / 2 + (i + Math.random()) * (MAP_W / 26), -1.5 - h / 2 - Math.random() * 2, (Math.random() < 0.5 ? -1 : 1) * (11 + Math.random() * 2));
-    m.rotation.x = Math.PI;
+  function gymRow(name, n, step, z, turn) {
+    const im = new THREE.InstancedMesh(mdGeo('props', name, 'f'), mdMat('f', 0), n);
+    for (let i = 0; i < n; i++) {
+      dm.position.set(-MAP_W / 2 + (i + 0.5) * step, -1.2, z);
+      dm.rotation.set(0, turn, 0);
+      dm.scale.setScalar(1);
+      dm.updateMatrix();
+      im.setMatrixAt(i, dm.matrix);
+    }
+    im.frustumCulled = false;
+    scene.add(im);
   }
-  for (let i = 0; i < 18; i++) {
-    const h = 5 + Math.random() * 10;
-    const m = part(scene, gCone(1.2 + Math.random() * 2, h, 5), mat(0xa6c4de), -MAP_W / 2 + (i + Math.random()) * (MAP_W / 18), -3 - h / 2, (Math.random() - 0.5) * 20);
-    m.rotation.x = Math.PI;
-  }
-
-  for (let i = 0; i < 40; i++) {
-    const h = 18 + Math.random() * 30;
-    const r = 7 + Math.random() * 9;
-    const far = i % 3 === 0;
-    const m = new THREE.Mesh(mdGeo('props', 'peak', 'f'), mdTint(far ? 0x9db9d6 : 0xcad9e8));
-    m.scale.set(r, h, r);
-    m.rotation.y = i * 1.7;
-    const side = i % 2 === 0 ? 1 : -1;
-    m.position.set(-120 + (i >> 1) * 13 + Math.random() * 6, -18 + h / 2, side * (30 + Math.random() * 40) + (far ? side * 20 : 0));
-    scene.add(m);
-    const cap = new THREE.Mesh(mdGeo('props', 'peak', 'f'), mdTint(0xffffff));
-    cap.scale.set(r * 0.32, h * 0.32, r * 0.32);
-    cap.rotation.y = m.rotation.y;
-    cap.position.set(m.position.x, m.position.y + h * 0.34, m.position.z);
-    scene.add(cap);
-  }
-
+  gymRow('mill', 34, 3.6, -17.5, Math.PI);
+  gymRow('rackd', 18, 6.8, -23.5, 0);
+  gymRow('rackd', 18, 6.8, 16.5, Math.PI);
+  gymRow('mill', 34, 3.6, 21.5, 0);
+  const mirror = part(scene, gBox(MAP_W + 60, 9, 0.4), matP(0xbfe0f2, 0x24384a, 120), 0, 3, -28);
+  for (let i = 0; i < 26; i++) part(scene, gBox(0.3, 9, 0.5), mat(0x3a3f4c), -90 + i * 7.2, 3, mirror.position.z + 0.05);
+  const BALLC = [0xff6aa0, 0x4fc3ff, 0xffd23c, 0x7ddc6a, 0xb48cff];
   for (let i = 0; i < 14; i++) {
-    const r = 1.2 + Math.random() * 2.4;
-    const m = new THREE.Mesh(mdGeo('props', 'rock', 'f'), mdTint(i % 2 ? 0x8aa3bb : 0xb4cbe0));
-    const side = i % 2 === 0 ? 1 : -1;
-    m.scale.set(r, r * (0.6 + Math.random() * 0.5), r);
-    m.position.set(-60 + Math.random() * 120, 3 + Math.random() * 14, side * (20 + Math.random() * 26));
+    const r = 0.8 + Math.random() * 0.5;
+    const m = new THREE.Mesh(mdGeo('props', 'rock', 'f'), mdTint(BALLC[i % 5]));
+    m.scale.setScalar(r);
+    m.position.set(-60 + i * 9, -1.2 + r + 0.5, i % 2 === 0 ? 14.6 : -14.8);
     m.userData.by = m.position.y;
-    m.userData.ph = Math.random() * 6.28;
+    m.userData.ph = i * 1.3;
     scene.add(m);
     worldAnim.rocks.push(m);
-    if (i % 3 === 0) {
-      const cr = new THREE.Mesh(gOct(0.5), new THREE.MeshPhongMaterial({ color: 0x9fe8ff, emissive: 0x2aa6c0, shininess: 90 }));
-      cr.position.set(m.position.x, m.position.y + r * 0.7 + 0.5, m.position.z);
-      cr.scale.set(0.8, 1.6, 0.8);
-      cr.userData.by = cr.position.y;
-      cr.userData.ph = m.userData.ph;
-      scene.add(cr);
-      worldAnim.rocks.push(cr);
-    }
   }
-
-  const ct = makeCloudTexture();
-  for (let i = 0; i < 46; i++) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ct, transparent: true, opacity: 0.55, depthWrite: false }));
-    const s = 22 + Math.random() * 30;
-    sp.scale.set(s, s * 0.45, 1);
-    sp.position.set(-130 + Math.random() * 260, -7 - Math.random() * 6, (Math.random() - 0.5) * 140);
-    scene.add(sp);
-    worldAnim.clouds.push(sp);
-  }
-
   for (let i = 0; i < SNOW_N; i++) {
     snowPos[i * 3] = (Math.random() - 0.5) * 80;
     snowPos[i * 3 + 1] = Math.random() * 30;
@@ -157,7 +115,7 @@ function updateWorldAnim(dt) {
   const r = worldAnim.rocks;
   for (let i = 0; i < r.length; i++) {
     const m = r[i];
-    m.position.y = m.userData.by + Math.sin(gameTime * 0.6 + m.userData.ph) * 0.5;
+    m.position.y = m.userData.by + Math.abs(Math.sin(gameTime * 2.2 + m.userData.ph)) * 0.9 - 0.5;
     m.rotation.y += dt * 0.12;
   }
   const c = worldAnim.clouds;

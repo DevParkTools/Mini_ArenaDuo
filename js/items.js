@@ -153,10 +153,10 @@ const ICONS = {
 '🔪': '<path d="M8 42L36 6l5 5-27 33z" fill="#e0e6ee" stroke="#6b7d92" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 44l9-4-4-4z" fill="#9b3a3a" stroke="#4d1515" stroke-width="2"/>'
 };
 const SPELLS = {
-  heal: { n: '회복', ic: '💚', cd: 141, d: '체력을 회복하고 잠시 이동 속도가 증가합니다. 주변 아군 챔피언도 50%만큼 회복합니다.' },
+  heal: { n: '회복', ic: '💚', cd: 141, d: '체력을 회복하고 잠시 이동 속도가 증가합니다. 주변 아군 회원도 50%만큼 회복합니다.' },
   flash: { n: '점멸', ic: '✨', cd: 176, d: '조준한 방향으로 순간이동합니다.' },
-  exhaust: { n: '탈진', ic: '😮', cd: 171, d: '사거리 내 적 챔피언을 3초간 40% 둔화시키고 가하는 피해를 35% 줄입니다.' },
-  ignite: { n: '점화', ic: '🔥', cd: 106, d: '사거리 내 적 챔피언에게 5초간 70~475의 고정 피해를 주고 치유 효과를 줄입니다.' },
+  exhaust: { n: '탈진', ic: '😮', cd: 171, d: '사거리 내 적 회원을 3초간 40% 둔화시키고 가하는 피해를 35% 줄입니다.' },
+  ignite: { n: '점화', ic: '🔥', cd: 106, d: '사거리 내 적 회원에게 5초간 70~475의 고정 피해를 주고 치유 효과를 줄입니다.' },
   ghost: { n: '유체화', ic: '👻', cd: 141, d: '10초간 유닛과 충돌하지 않고 레벨에 따라 이동 속도가 24~48% 증가합니다.' }
 };
 const SP_KEYS = ['heal', 'flash', 'exhaust', 'ignite', 'ghost'];
@@ -174,31 +174,31 @@ function icn(e) {
 }
 function mkItem(n, ic, cost, ad, ap, ar, hp, ms, as, cr, d, uniq) { return { n: n, ic: ic, cost: cost, ad: ad, ap: ap, ar: ar, hp: hp, ms: ms, as: as, cr: cr, d: d, uniq: uniq }; }
 const ITEMS = [
-  Object.assign(mkItem('가죽 장화', '👢', 300, 0, 0, 0, 0, 0.25, 0, 0, '이동 속도 +25 · 신발로 업그레이드 가능', true), { boot: true }),
-  mkItem('강철 대검', '⚔️', 1300, 40, 0, 0, 0, 0, 0, 0, '공격력 +40', false),
-  mkItem('마력 지팡이', '🪄', 1200, 0, 60, 0, 0, 0, 0, 0, '주문력 +60', false),
-  mkItem('철갑 조끼', '🦺', 800, 0, 0, 40, 0, 0, 0, 0, '방어력 +40', false),
-  mkItem('붉은 수정', '💎', 800, 0, 0, 0, 300, 0, 0, 0, '체력 +300', false),
-  mkItem('쾌속의 단검', '🌩️', 875, 0, 0, 0, 0, 0, 0.35, 0, '공격 속도 +35%', false),
-  mkItem('예리한 장갑', '🎯', 1000, 0, 0, 0, 0, 0, 0, 0.25, '치명타 확률 +25% (바람 검객는 2배)', false),
-  Object.assign(mkItem('흡혈의 낫', '🩸', 900, 15, 0, 0, 0, 0, 0, 0, '공격력 +15 · 물리 피해 흡혈 +15%', false), { ls: 0.15 }),
-  Object.assign(mkItem('푸른 망토', '🧥', 800, 0, 0, 0, 0, 0, 0, 0, '마법 저항력 +40', false), { mr: 40 }),
-  Object.assign(mkItem('시간의 모래시계', '⏳', 900, 0, 20, 0, 0, 0, 0, 0, '주문력 +20 · 스킬 쿨타임 감소 15%', true), { cdr: 0.15 }),
-  Object.assign(mkItem('파쇄의 도끼', '🪓', 1000, 20, 0, 0, 0, 0, 0, 0, '공격력 +20 · 방어구 관통 20%', true), { apen: 0.2 }),
-  Object.assign(mkItem('상처의 단검', '🔪', 900, 15, 0, 0, 0, 0, 0, 0, '공격력 +15 · 적중 시 3초간 치유 효과 40% 감소', true), { gw: true }),
-  Object.assign(mkItem('광전사의 신발', '👟', 800, 0, 0, 0, 0, 0.45, 0.3, 0, '이동 속도 +45 · 공격 속도 +30% (가죽 장화 업그레이드)', false), { boot: true, up: true }),
-  Object.assign(mkItem('마법사의 신발', '🥾', 800, 0, 20, 0, 0, 0.45, 0, 0, '이동 속도 +45 · 주문력 +20 (가죽 장화 업그레이드)', false), { boot: true, up: true }),
-  Object.assign(mkItem('폭풍의 대검', '🗡️', 2675, 55, 0, 0, 0, 0, 0.3, 0, '공격력 +55 · 공격 속도 +30% · 조합: 강철 대검 + 쾌속의 단검', true), { from: [1, 5] }),
-  Object.assign(mkItem('심연의 지팡이', '🔮', 2600, 0, 90, 0, 300, 0, 0, 0, '주문력 +90 · 체력 +300 · 조합: 마력 지팡이 + 붉은 수정', true), { from: [2, 4] }),
-  Object.assign(mkItem('불멸의 갑주', '🏰', 2300, 0, 0, 55, 450, 0, 0, 0, '방어력 +55 · 체력 +450 · 조합: 철갑 조끼 + 붉은 수정', true), { from: [3, 4] }),
-  Object.assign(mkItem('죽음의 춤', '💀', 2825, 50, 0, 35, 0, 0, 0, 0, '공격력 +50 · 방어력 +35 · 물리 피해 흡혈 +15% · 조합: 흡혈의 낫 + 철갑 조끼', true), { from: [7, 3], ls: 0.15 }),
-  Object.assign(mkItem('무한의 사격', '🏹', 3200, 30, 0, 0, 0, 0, 0.3, 0.35, '공격력 +30 · 공격 속도 +30% · 치명타 확률 +35% · 조합: 예리한 장갑 + 쾌속의 단검', true), { from: [6, 5] }),
-  Object.assign(mkItem('파멸의 쐐기', '🔱', 3100, 75, 0, 0, 0, 0, 0, 0, '공격력 +75 · 방어구 관통 35% · 조합: 파쇄의 도끼 + 강철 대검', true), { from: [10, 1], apen: 0.35 }),
-  Object.assign(mkItem('영원의 서', '📘', 3000, 0, 100, 0, 0, 0, 0, 0, '주문력 +100 · 스킬 쿨타임 감소 25% · 조합: 시간의 모래시계 + 마력 지팡이', true), { from: [9, 2], cdr: 0.25 }),
-  Object.assign(mkItem('수호자의 외투', '🛡️', 2550, 0, 0, 0, 500, 0, 0, 0, '체력 +500 · 마법 저항력 +60 · 조합: 푸른 망토 + 붉은 수정', true), { from: [8, 4], mr: 60 }),
-  Object.assign(mkItem('독사의 송곳니', '🐍', 2600, 40, 0, 0, 0, 0, 0.35, 0, '공격력 +40 · 공격 속도 +35% · 적중 시 치유 효과 감소 · 조합: 상처의 단검 + 쾌속의 단검', true), { from: [11, 5], gw: true }),
-  Object.assign(mkItem('내셔의 이빨', '🦷', 3300, 0, 100, 0, 0, 0, 0.5, 0, '주문력 +100 · 공격 속도 +50% · 기본 공격 시 마법 피해 15 + 주문력의 20% · 조합: 마력 지팡이 + 쾌속의 단검', true), { from: [2, 5], nash: true }),
-  Object.assign(mkItem('무한의 대검', '♾️', 3400, 70, 0, 0, 0, 0, 0, 0.25, '공격력 +70 · 치명타 확률 +25% · 치명타 피해 +35% · 조합: 강철 대검 + 예리한 장갑', true), { from: [1, 6], ie: true })
+  Object.assign(mkItem('실내용 운동화', '👟', 300, 0, 0, 0, 0, 0.25, 0, 0, '이동 속도 +25 · 신발로 업그레이드 가능', true), { boot: true }),
+  mkItem('20kg 원판', '⚙️', 1300, 40, 0, 0, 0, 0, 0, 0, '근력 +40', false),
+  mkItem('큰 기합', '📢', 1200, 0, 60, 0, 0, 0, 0, 0, '기합 +60', false),
+  mkItem('중량 조끼', '🎽', 800, 0, 0, 40, 0, 0, 0, 0, '맷집 +40', false),
+  mkItem('닭가슴살 팩', '🍗', 800, 0, 0, 0, 300, 0, 0, 0, '체력 +300', false),
+  mkItem('가벼운 줄넘기', '➰', 875, 0, 0, 0, 0, 0, 0.35, 0, '공격 속도 +35%', false),
+  mkItem('헬스 장갑', '🧤', 1000, 0, 0, 0, 0, 0, 0, 0.25, '치명타 확률 +25% (봉 스트레칭족는 2배)', false),
+  Object.assign(mkItem('단백질 바', '🍫', 900, 15, 0, 0, 0, 0, 0, 0, '근력 +15 · 근력 피해 흡혈 +15%', false), { ls: 0.15 }),
+  Object.assign(mkItem('무선 이어폰', '🎧', 800, 0, 0, 0, 0, 0, 0, 0, '정신력 +40', false), { mr: 40 }),
+  Object.assign(mkItem('휴식 타이머', '⏱️', 900, 0, 20, 0, 0, 0, 0, 0, '기합 +20 · 스킬 쿨타임 감소 15%', true), { cdr: 0.15 }),
+  Object.assign(mkItem('리프팅 벨트', '🥋', 1000, 20, 0, 0, 0, 0, 0, 0, '근력 +20 · 맷집 관통 20%', true), { apen: 0.2 }),
+  Object.assign(mkItem('땀에 젖은 수건', '🧻', 900, 15, 0, 0, 0, 0, 0, 0, '근력 +15 · 적중 시 3초간 치유 효과 40% 감소', true), { gw: true }),
+  Object.assign(mkItem('러닝화', '🏃', 800, 0, 0, 0, 0, 0.45, 0.3, 0, '이동 속도 +45 · 공격 속도 +30% (실내용 운동화 업그레이드)', false), { boot: true, up: true }),
+  Object.assign(mkItem('삭스 슈즈', '🧦', 800, 0, 20, 0, 0, 0.45, 0, 0, '이동 속도 +45 · 기합 +20 (실내용 운동화 업그레이드)', false), { boot: true, up: true }),
+  Object.assign(mkItem('스미스 머신 이용권', '🏋️', 2675, 55, 0, 0, 0, 0, 0.3, 0, '근력 +55 · 공격 속도 +30% · 조합: 20kg 원판 + 가벼운 줄넘기', true), { from: [1, 5] }),
+  Object.assign(mkItem('거울 앞 명당', '🪞', 2600, 0, 90, 0, 300, 0, 0, 0, '기합 +90 · 체력 +300 · 조합: 큰 기합 + 닭가슴살 팩', true), { from: [2, 4] }),
+  Object.assign(mkItem('허리 보호대 세트', '🦾', 2300, 0, 0, 55, 450, 0, 0, 0, '맷집 +55 · 체력 +450 · 조합: 중량 조끼 + 닭가슴살 팩', true), { from: [3, 4] }),
+  Object.assign(mkItem('스텝박스 60분', '📦', 2825, 50, 0, 35, 0, 0, 0, 0, '근력 +50 · 맷집 +35 · 근력 피해 흡혈 +15% · 조합: 단백질 바 + 중량 조끼', true), { from: [7, 3], ls: 0.15 }),
+  Object.assign(mkItem('부스터 한 통', '🥤', 3200, 30, 0, 0, 0, 0, 0.3, 0.35, '근력 +30 · 공격 속도 +30% · 치명타 확률 +35% · 조합: 헬스 장갑 + 가벼운 줄넘기', true), { from: [6, 5] }),
+  Object.assign(mkItem('PT 10회권', '🎫', 3100, 75, 0, 0, 0, 0, 0, 0, '근력 +75 · 맷집 관통 35% · 조합: 리프팅 벨트 + 20kg 원판', true), { from: [10, 1], apen: 0.35 }),
+  Object.assign(mkItem('운동 일지', '📓', 3000, 0, 100, 0, 0, 0, 0, 0, '기합 +100 · 스킬 쿨타임 감소 25% · 조합: 휴식 타이머 + 큰 기합', true), { from: [9, 2], cdr: 0.25 }),
+  Object.assign(mkItem('대형 수건', '🛁', 2550, 0, 0, 0, 500, 0, 0, 0, '체력 +500 · 정신력 +60 · 조합: 무선 이어폰 + 닭가슴살 팩', true), { from: [8, 4], mr: 60 }),
+  Object.assign(mkItem('폼롤러', '🧴', 2600, 40, 0, 0, 0, 0, 0.35, 0, '근력 +40 · 공격 속도 +35% · 적중 시 치유 효과 감소 · 조합: 땀에 젖은 수건 + 가벼운 줄넘기', true), { from: [11, 5], gw: true }),
+  Object.assign(mkItem('스트랩 한 쌍', '🪢', 3300, 0, 100, 0, 0, 0, 0.5, 0, '기합 +100 · 공격 속도 +50% · 기본 공격 시 기합 피해 15 + 기합의 20% · 조합: 큰 기합 + 가벼운 줄넘기', true), { from: [2, 5], nash: true }),
+  Object.assign(mkItem('평생 회원권', '👑', 3400, 70, 0, 0, 0, 0, 0, 0.25, '근력 +70 · 치명타 확률 +25% · 치명타 피해 +35% · 조합: 20kg 원판 + 헬스 장갑', true), { from: [1, 6], ie: true })
 ];
 function canShop(u) { return !u.alive || (u.team === 0 ? u.x < -38.5 - MAP_EXT : u.x > 38.5 + MAP_EXT); }
 let curBatch = 0;
@@ -476,34 +476,34 @@ const SK_BASE = {
 };
 const SK_SCALE = {
   azir: [
-    [['주문력', 0.35, '피해량']],
-    [['주문력', 0.35, '수호병 공격 피해량']],
-    [['주문력', 0.6, '피해량'], ['주문력', 0.6, '보호막']],
-    [['주문력', 0.75, '피해량']]
+    [['기합', 0.35, '피해량']],
+    [['기합', 0.35, '트레이너 공격 피해량']],
+    [['기합', 0.6, '피해량'], ['기합', 0.6, '보호막']],
+    [['기합', 0.75, '피해량']]
   ],
   yasuo: [
-    [['공격력', 1.05, '피해량'], ['공격력', 1.65375, '치명타 피해량']],
+    [['근력', 1.05, '피해량'], ['근력', 1.65375, '치명타 피해량']],
     [],
-    [['추가 공격력', 0.2, '피해량'], ['주문력', 0.6, '피해량']],
-    [['추가 공격력', 1.5, '피해량']]
+    [['추가 근력', 0.2, '피해량'], ['기합', 0.6, '피해량']],
+    [['추가 근력', 1.5, '피해량']]
   ]
 };
 const SK_LABEL = {
-  azir: ['피해량', '수호병 공격 피해량', '피해량 / 보호막', '피해량'],
+  azir: ['피해량', '트레이너 공격 피해량', '피해량 / 보호막', '피해량'],
   yasuo: ['피해량', '', '피해량', '피해량']
 };
 const SK_DESC = {
   azir: [
-    '조종 범위 안의 수호병들이 목표 지점으로 돌진해 경로의 적에게 마법 피해를 주고 1초 동안 25% 둔화시킵니다. 수호병은 그 자리에 남습니다.',
-    '지정 위치에 별 수호병를 소환합니다(최대 2회 충전, 수호병 지속 10초). 평타 시 사거리 안의 수호병이 일직선으로 관통 공격합니다.',
-    '가장 가까운 수호병에게 돌진하며 보호막을 얻고, 경로의 적에게 피해를 줍니다. 경로에 적이 있으면 W가 1회 충전됩니다. 적 챔피언에 닿으면 멈춥니다.',
-    '수호병 벽이 돌진해 적을 공중으로 띄워 밀어낸 뒤 잠시 벽으로 서 있습니다.'
+    '조종 범위 안의 트레이너들이 목표 지점으로 돌진해 경로의 적에게 기합 피해를 주고 1초 동안 25% 둔화시킵니다. 트레이너는 그 자리에 남습니다.',
+    '지정 위치에 트레이너를 소환합니다(최대 2회 충전, 트레이너 지속 10초). 평타 시 사거리 안의 트레이너가 일직선으로 관통 공격합니다.',
+    '가장 가까운 트레이너에게 돌진하며 보호막을 얻고, 경로의 적에게 피해를 줍니다. 경로에 적이 있으면 W가 1회 충전됩니다. 적 회원에 닿으면 멈춥니다.',
+    '트레이너 벽이 돌진해 적을 공중으로 띄워 밀어낸 뒤 잠시 벽으로 서 있습니다.'
   ],
   yasuo: [
-    '전방을 찌릅니다. 적중하면 6초간 유지되는 스택이 쌓이고, 스택 2가 되면 다음 사용 시 사거리 9.0의 회오리가 적을 1초간 공중에 띄웁니다. 평타로 취급되어 치명타가 적용되며, 재사용 대기시간과 시전 속도는 공격 속도에 비례해 줄어듭니다. 돌진 중에는 반경 3.2의 원형 베기가 됩니다.',
-    '앞쪽에 바람 장막을 만들어 4초 동안 적의 모든 투사체를 막습니다(포탑 공격 제외).',
+    '전방을 찌릅니다. 적중하면 6초간 유지되는 스택이 쌓이고, 스택 2가 되면 다음 사용 시 사거리 9.0의 회오리가 적을 1초간 공중에 띄웁니다. 평타로 취급되어 치명타가 적용되며, 재사용 대기시간과 시전 속도는 공격 속도에 비례해 줄어듭니다. 돌진 중에는 반경 3.2의 원형 휘두르기가 됩니다.',
+    '앞쪽에 바람막을 만들어 4초 동안 적의 모든 투사체를 막습니다(파워랙 공격 제외).',
     '적을 관통해 돌진합니다. 같은 적에게는 일정 시간 다시 쓸 수 없고(재사용 대기시간 감소 영향 없음), 연속 사용 시 피해가 최대 100%까지 늘어납니다. Q의 재사용 대기시간이 0.5초 이하면 초기화됩니다.',
-    '공중에 뜬 적 챔피언 뒤로 순간이동해 1초간 베어 주변의 공중에 뜬 적 챔피언까지 붙잡고, 마지막에 피해를 줍니다. 바람이 가득 차고 Q 스택을 잃으며, 15초간 치명타가 대상의 추가 방어력 60%를 무시합니다.'
+    '공중에 뜬 적 회원 뒤로 순간이동해 1초간 늘려 주변의 공중에 뜬 적 회원까지 붙잡고, 마지막에 피해를 줍니다. 바람이 가득 차고 Q 스택을 잃으며, 15초간 치명타가 대상의 추가 맷집 60%를 무시합니다.'
   ]
 };
 const SK_EXTRA = {
@@ -537,19 +537,19 @@ function passiveTipHtml(p) {
   if (EXT[p.kind]) return '<div class="tn">' + EXT[p.kind].passiveText[0] + ' <span class="tl">[패시브]</span></div><div>' + EXT[p.kind].passiveText[1] + '</div>';
   if (p.kind === 'aatrox') {
     const pc = 4 + 6 * (p.level - 1) / 17;
-    return '<div class="tn">수정 태세 <span class="tl">[패시브]</span></div><div>기본 공격이 대상 최대 체력에 비례하는 마법 피해를 추가로 입히고, 가한 피해량만큼 체력을 회복합니다(미니언 상대로는 회복 25%). 준비되면 기본 공격 사거리가 늘어납니다.</div><div>추가 피해: <span class="tv">최대 체력의 ' + pc.toFixed(1) + '%</span></div><div>재사용 대기시간: <span class="tv">' + axPasMax(p).toFixed(1) + '초</span>' + (p.pasT > 0 ? ' · 남은 시간 <span class="tv">' + Math.ceil(p.pasT) + '초</span>' : '') + '</div><div class="tl">챔피언에게 기본 공격·스킬이 적중하면 2초, 망치 끝이 적중하면 4초 감소</div>';
+    return '<div class="tn">펌핑 태세 <span class="tl">[패시브]</span></div><div>기본 공격이 대상 최대 체력에 비례하는 기합 피해를 추가로 입히고, 가한 피해량만큼 체력을 회복합니다(신입 상대로는 회복 25%). 준비되면 기본 공격 사거리가 늘어납니다.</div><div>추가 피해: <span class="tv">최대 체력의 ' + pc.toFixed(1) + '%</span></div><div>재사용 대기시간: <span class="tv">' + axPasMax(p).toFixed(1) + '초</span>' + (p.pasT > 0 ? ' · 남은 시간 <span class="tv">' + Math.ceil(p.pasT) + '초</span>' : '') + '</div><div class="tl">회원에게 기본 공격·스킬이 적중하면 2초, 바벨 끝이 적중하면 4초 감소</div>';
   }
   if (p.kind === 'azir') {
     const ad = Math.round(230 + (p.level - 1) * 10 + p.ap * 0.4);
-    return '<div class="tn">별의 탑 <span class="tl">[패시브]</span></div><div>파괴된 포탑의 잔해에 별의 표식이 생깁니다(파괴 1초 후). 600 거리 이내에서 표식을 우클릭하면 별의 탑을 세웁니다. 적 기지의 억제기·쌍둥이 포탑 잔해에는 설치할 수 없습니다.</div><div>지속시간 = 체력: 45초에 걸쳐 서서히 감소하며 피해를 받으면 더 빨리 사라집니다. 아군 포탑 잔해에도 설치할 수 있습니다.</div><div>체력 <span class="tv">3000</span> · 공격력 <span class="tv">' + ad + '</span> (+주문력 40%) · 마법 피해 · 방어력/마법 저항력 <span class="tv">' + Math.round(Math.min(90, 30 + (p.level - 1) * 60 / 17)) + '</span> (별지기가 주변에 없으면 0) · 파괴 시 50골드</div><div>설치 시간 1초 · 첫 공격까지 5초 · 사거리 750</div><div>재사용 대기시간: <span class="tv">' + SIGIL_CD + '초</span> (쌍둥이 포탑 잔해에 설치 시 ' + SIGIL_CD_TWIN + '초)' + (p.pCd > 0 ? ' · 남은 시간 <span class="tv">' + Math.ceil(p.pCd) + '초</span>' : ' · <span class="tv">준비 완료</span>') + '</div>';
+    return '<div class="tn">추가 입고 랙 <span class="tl">[패시브]</span></div><div>파괴된 파워랙의 잔해에 추가 입고 표식이 생깁니다(파괴 1초 후). 600 거리 이내에서 표식을 우클릭하면 추가 입고 랙을 세웁니다. 적 기지의 정수기·쌍둥이 랙 잔해에는 설치할 수 없습니다.</div><div>지속시간 = 체력: 45초에 걸쳐 서서히 감소하며 피해를 받으면 더 빨리 사라집니다. 아군 파워랙 잔해에도 설치할 수 있습니다.</div><div>체력 <span class="tv">3000</span> · 근력 <span class="tv">' + ad + '</span> (+기합 40%) · 기합 피해 · 맷집/정신력 <span class="tv">' + Math.round(Math.min(90, 30 + (p.level - 1) * 60 / 17)) + '</span> (관장님가 주변에 없으면 0) · 파괴 시 50코인</div><div>설치 시간 1초 · 첫 공격까지 5초 · 사거리 750</div><div>재사용 대기시간: <span class="tv">' + SIGIL_CD + '초</span> (쌍둥이 랙 잔해에 설치 시 ' + SIGIL_CD_TWIN + '초)' + (p.pCd > 0 ? ' · 남은 시간 <span class="tv">' + Math.ceil(p.pCd) + '초</span>' : ' · <span class="tv">준비 완료</span>') + '</div>';
   }
-  return '<div class="tn">바람의 길 <span class="tl">[패시브]</span></div><div>치명타 확률이 <span class="tv">2배</span>가 되지만, 치명타 피해량이 <span class="tv">10% 감소</span>합니다. 100%를 넘는 치명타 확률은 초과 1%당 공격력 0.5로 바뀝니다.</div><div>이동하면 바람이 차오르고, 바람이 100%일 때 피해를 받으면 <span class="tv">' + (125 + 28 * (p.level - 1)) + '</span>의 보호막을 얻습니다. (현재 바람 <span class="tv">' + Math.floor(p.mp) + '%</span>)</div>';
+  return '<div class="tn">유연한 몸 <span class="tl">[패시브]</span></div><div>치명타 확률이 <span class="tv">2배</span>가 되지만, 치명타 피해량이 <span class="tv">10% 감소</span>합니다. 100%를 넘는 치명타 확률은 초과 1%당 근력 0.5로 바뀝니다.</div><div>이동하면 바람이 차오르고, 바람이 100%일 때 피해를 받으면 <span class="tv">' + (125 + 28 * (p.level - 1)) + '</span>의 보호막을 얻습니다. (현재 바람 <span class="tv">' + Math.floor(p.mp) + '%</span>)</div>';
 }
 const AX_DESC = [
-  '망치를 내리쳐 물리 피해를 줍니다. 두 번 더 재사용할 수 있으며, 매번 범위 모양이 직선 → 부채꼴 → 원형으로 바뀌고 피해가 25%씩 늘어납니다. 범위 끝(망치 끝 · 원형은 중앙)에 맞은 적은 피해가 75% 늘어나고 잠시 공중에 뜹니다. 미니언에게는 일부 피해만 줍니다. 3초 안에 재사용하지 않으면 재사용 대기시간이 시작됩니다.',
-  '사슬을 던져 처음 맞은 적에게 물리 피해를 주고 둔화시킵니다. 챔피언은 1.5초 안에 충격 지대를 벗어나지 못하면 중심으로 끌려가며 같은 피해를 다시 받습니다. 미니언에게는 피해가 두 배입니다.',
-  '[기본 지속 효과] 적 챔피언에게 주는 모든 피해의 일부를 체력으로 회복합니다.<br>[사용 시] 지정한 방향으로 돌진하고 기본 공격이 초기화됩니다. 다른 스킬을 시전하는 중에도 사용할 수 있습니다.',
-  '악마의 모습을 드러내 주변 미니언을 3초간 공포에 빠뜨립니다. 이동 속도가 증가했다가 10초에 걸쳐 원래대로 돌아오며, 지속 시간 동안 공격력과 체력 회복 효과가 증가합니다. 챔피언 처치에 관여하면 지속 시간이 5초 늘어나고(최대 10초) 이동 속도 효과가 초기화됩니다.'
+  '바벨을 내려놓아 근력 피해를 줍니다. 두 번 더 재사용할 수 있으며, 매번 범위 모양이 직선 → 부채꼴 → 원형으로 바뀌고 피해가 25%씩 늘어납니다. 범위 끝(바벨 끝 · 원형은 중앙)에 맞은 적은 피해가 75% 늘어나고 잠시 공중에 뜹니다. 신입에게는 일부 피해만 줍니다. 3초 안에 재사용하지 않으면 재사용 대기시간이 시작됩니다.',
+  '밴드를 던져 처음 맞은 적에게 근력 피해를 주고 둔화시킵니다. 회원은 1.5초 안에 충격 지대를 벗어나지 못하면 중심으로 끌려가며 같은 피해를 다시 받습니다. 신입에게는 피해가 두 배입니다.',
+  '[기본 지속 효과] 적 회원에게 주는 모든 피해의 일부를 체력으로 회복합니다.<br>[사용 시] 지정한 방향으로 돌진하고 기본 공격이 초기화됩니다. 다른 스킬을 시전하는 중에도 사용할 수 있습니다.',
+  '셔츠를 벗어 근육을 드러내 주변 신입을 3초간 공포에 빠뜨립니다. 이동 속도가 증가했다가 10초에 걸쳐 원래대로 돌아오며, 지속 시간 동안 근력과 체력 회복 효과가 증가합니다. 회원 처치에 관여하면 지속 시간이 5초 늘어나고(최대 10초) 이동 속도 효과가 초기화됩니다.'
 ];
 function axVamp(p) { const bh = p.maxHp - p.def.hp - p.def.hpg * (p.level - 1); return 0.16 + 0.00013 * (bh > 0 ? bh : 0); }
 function aatroxTipHtml(p, i) {
@@ -560,17 +560,17 @@ function aatroxTipHtml(p, i) {
   const nx = rr < max;
   let h = '<div class="tn">' + k.n + ' <span class="tl">[' + 'QWER'.charAt(i) + '] 레벨 ' + r + ' / ' + max + '</span></div><div>' + AX_DESC[i] + '</div>';
   if (i === 0) {
-    h += '<div>첫 번째 피해: <span class="tv">' + AX_Q[rr - 1] + '</span>' + (nx ? ' → ' + AX_Q[rr] : '') + ' <span class="tl">(+총 공격력 ' + AX_QC[rr - 1].toFixed(3) + ')</span></div>';
-    h += '<div>망치 끝 피해: <span class="tv">' + (AX_Q[rr - 1] * 1.75).toFixed(1) + '</span> <span class="tl">(+총 공격력 ' + (AX_QC[rr - 1] * 1.75).toFixed(2) + ')</span></div>';
-    h += '<div>미니언 피해: <span class="tv">' + Math.round(AX_QM[rr - 1] * 100) + '%</span></div>';
+    h += '<div>첫 번째 피해: <span class="tv">' + AX_Q[rr - 1] + '</span>' + (nx ? ' → ' + AX_Q[rr] : '') + ' <span class="tl">(+총 근력 ' + AX_QC[rr - 1].toFixed(3) + ')</span></div>';
+    h += '<div>바벨 끝 피해: <span class="tv">' + (AX_Q[rr - 1] * 1.75).toFixed(1) + '</span> <span class="tl">(+총 근력 ' + (AX_QC[rr - 1] * 1.75).toFixed(2) + ')</span></div>';
+    h += '<div>신입 피해: <span class="tv">' + Math.round(AX_QM[rr - 1] * 100) + '%</span></div>';
   } else if (i === 1) {
-    h += '<div>피해: <span class="tv">' + AX_W[rr - 1] + '</span>' + (nx ? ' → ' + AX_W[rr] : '') + ' <span class="tl">(+총 공격력 0.40)</span></div>';
+    h += '<div>피해: <span class="tv">' + AX_W[rr - 1] + '</span>' + (nx ? ' → ' + AX_W[rr] : '') + ' <span class="tl">(+총 근력 0.40)</span></div>';
     h += '<div>둔화: <span class="tv">' + Math.round(AX_WS[rr - 1] * 100) + '%</span>' + (nx ? ' → ' + Math.round(AX_WS[rr] * 100) + '%' : '') + '</div>';
   } else if (i === 2) {
     h += '<div>모든 피해 흡혈: <span class="tv">' + (axVamp(p) * 100).toFixed(1) + '%</span> <span class="tl">(추가 체력 100당 +1.3%)</span></div>';
     h += '<div>돌진 거리: <span class="tv">3</span></div>';
   } else {
-    h += '<div>공격력: <span class="tv">+' + Math.round(AX_R_AD[rr - 1] * 100) + '%</span>' + (nx ? ' → +' + Math.round(AX_R_AD[rr] * 100) + '%' : '') + '</div>';
+    h += '<div>근력: <span class="tv">+' + Math.round(AX_R_AD[rr - 1] * 100) + '%</span>' + (nx ? ' → +' + Math.round(AX_R_AD[rr] * 100) + '%' : '') + '</div>';
     h += '<div>이동 속도: <span class="tv">+' + Math.round(AX_R_MS[rr - 1] * 100) + '%</span>' + (nx ? ' → +' + Math.round(AX_R_MS[rr] * 100) + '%' : '') + '</div>';
     h += '<div>회복 증가: <span class="tv">+' + Math.round(AX_R_HEAL[rr - 1] * 100) + '%</span>' + (nx ? ' → +' + Math.round(AX_R_HEAL[rr] * 100) + '%' : '') + '</div>';
   }
@@ -604,7 +604,7 @@ function tipHtml(p, i) {
   const cdMul = 1 - p.cdr;
   if (p.kind === 'yasuo' && i === 0) h += '<div>재사용 대기시간: <span class="tv">' + cdNow.toFixed(2) + '초</span> <span class="tl">(기본 ' + k.cds[rr - 1] + '초 · 추가 공격 속도 1.67%당 1% 감소, 최대 66%, 최소 1.33초)</span></div>';
   else h += '<div>재사용 대기시간: <span class="tv">' + cdNow.toFixed(1) + '초</span>' + (nx ? ' → ' + (k.cds[rr] * cdMul).toFixed(1) + '초' : '') + '</div>';
-  if (p.def.mana) h += '<div>마나 소모: <span class="tv">' + k.costs[rr - 1] + '</span>' + (nx ? ' → ' + k.costs[rr] : '') + '</div>';
+  if (p.def.mana) h += '<div>기력 소모: <span class="tv">' + k.costs[rr - 1] + '</span>' + (nx ? ' → ' + k.costs[rr] : '') + '</div>';
   if (r <= 0) h += '<div>아직 배우지 않은 스킬입니다.</div>';
   if (canLearn(p, i)) h += '<div class="tv">Shift + ' + 'QWER'.charAt(i) + ' 또는 ↑ 클릭으로 레벨업</div>';
   else if (i === 3 && r < 3 && p.level < R_LV[r]) h += '<div class="tl">다음 랭크: 레벨 ' + R_LV[r] + '</div>';
@@ -798,7 +798,7 @@ function createMinion(team, ranged, scale, cannon, sup) {
   u.order = 3;
   u.mx = team === 0 ? 46 + MAP_EXT : -(46 + MAP_EXT);
   u.mz = (Math.random() - 0.5) * 4;
-  u.name = '미니언';
+  u.name = '신입';
   const br = new THREE.Mesh(ringUnit, basic(0xffd45a, 0.85));
   br.position.y = 0.09;
   br.scale.set(1.1, 1, 1.1);
@@ -816,7 +816,7 @@ function createMinion(team, ranged, scale, cannon, sup) {
     u.radius = 0.7;
     u.barW = 52;
     u.headY = 2.9;
-    u.name = '대포 미니언';
+    u.name = '원판 카트';
     const ex = new THREE.Group();
     mdAdd(ex, 'cannon', 'body', team, 0.026);
     shadowed(ex);
@@ -834,7 +834,7 @@ function createMinion(team, ranged, scale, cannon, sup) {
     u.radius = 0.95;
     u.barW = 64;
     u.headY = 3.8;
-    u.name = '슈퍼 미니언';
+    u.name = '바벨 든 신입';
     const ex = new THREE.Group();
     mdAdd(ex, 'sup', 'body', team, 0.022);
     shadowed(ex);
@@ -867,7 +867,7 @@ function createTower(team, x, z) {
   u.radius = 1.05;
   u.barW = 80;
   u.headY = 4.6;
-  u.name = '포탑';
+  u.name = '파워랙';
   structList.push(u);
   return u;
 }

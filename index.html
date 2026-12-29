@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>미니 아레나</title>
-<link rel="stylesheet" href="css/style.css?v=20270101">
+<title>몇 세트 남으셨어요</title>
+<link rel="stylesheet" href="css/style.css?v=20270201">
 </head>
 <body>
 <div id="game"></div>
@@ -17,11 +17,11 @@
 <div id="ann"></div>
 <div id="snd" title="소리 켜기/끄기 (M)">🔊</div>
 <div id="gear" title="설정">⚙</div>
-<div id="setp"><div class="srow"><span>효과음</span><input type="range" id="sfxVol" min="0" max="100" value="100"></div><div class="srow"><span>배경음악</span><input type="range" id="musVol" min="0" max="100" value="100"></div><div class="sbtn" id="muteBtn">소리 전체 켜기/끄기</div><div class="sbtn" id="rotBtn">📱 가로 화면 회전 · 전체화면</div><div class="sbtn" id="reBtn">챔피언 다시 선택 (재시작)</div><div class="sbtn" id="closeBtn">닫기</div></div>
+<div id="setp"><div class="srow"><span>효과음</span><input type="range" id="sfxVol" min="0" max="100" value="100"></div><div class="srow"><span>배경음악</span><input type="range" id="musVol" min="0" max="100" value="100"></div><div class="sbtn" id="muteBtn">소리 전체 켜기/끄기</div><div class="sbtn" id="rotBtn">📱 가로 화면 회전 · 전체화면</div><div class="sbtn" id="reBtn">회원 다시 선택 (재시작)</div><div class="sbtn" id="closeBtn">닫기</div></div>
 <div id="tip"></div>
 <div id="fps">FPS</div>
 <div id="tl"><div id="kf"></div><div id="info" class="panel"></div></div>
-<div id="shop" class="panel"><div id="shopHead"><span>상점</span><span id="shopGold"></span><span id="shopX">✕</span></div><div id="shopInv"></div><div id="shopTabs"><span class="stab on" data-f="0">전체</span><span class="stab" data-f="1">기본</span><span class="stab" data-f="2">완성</span><span class="stab" data-f="3">구매 가능</span></div><div id="shopList"></div><div id="shopNote">기지(아군 넥서스 근처)나 사망 중에만 구매·판매 가능 · 인벤토리 아이템 우클릭: 70% 환급</div><div id="shopBtns"><div class="sbtn" id="undoBtn">↩ 되돌리기</div><div id="shopRow"><div class="sbtn" id="recBuyBtn">⭐ 추천 구매</div><div class="sbtn" id="shopClose">닫기</div></div></div></div>
+<div id="shop" class="panel"><div id="shopHead"><span>매점</span><span id="shopGold"></span><span id="shopX">✕</span></div><div id="shopInv"></div><div id="shopTabs"><span class="stab on" data-f="0">전체</span><span class="stab" data-f="1">기본</span><span class="stab" data-f="2">완성</span><span class="stab" data-f="3">구매 가능</span></div><div id="shopList"></div><div id="shopNote">기지(아군 벤치프레스 근처)나 사망 중에만 구매·판매 가능 · 인벤토리 용품 우클릭: 70% 환급</div><div id="shopBtns"><div class="sbtn" id="undoBtn">↩ 되돌리기</div><div id="shopRow"><div class="sbtn" id="recBuyBtn">⭐ 추천 구매</div><div class="sbtn" id="shopClose">닫기</div></div></div></div>
 <div id="tWarn"></div>
 <div id="dead"></div>
 <canvas id="minimap" width="260" height="82"></canvas>
@@ -29,14 +29,14 @@
 <div id="bar">
   <div id="statBtn">내 정보</div>
   <div id="stats" class="panel">
-    <div>공격력 <b id="stAd"></b></div>
-    <div>주문력 <b id="stAp"></b></div>
-    <div>방어력 <b id="stAr"></b></div>
-    <div>마법저항 <b id="stMr"></b></div>
+    <div>근력 <b id="stAd"></b></div>
+    <div>기합 <b id="stAp"></b></div>
+    <div>맷집 <b id="stAr"></b></div>
+    <div>정신력 <b id="stMr"></b></div>
     <div>이동속도 <b id="stSp"></b></div>
     <div>공격속도 <b id="stAs"></b></div>
     <div>치명타 <b id="stCr"></b></div>
-    <div>골드 <b id="stGold" style="color:#ffd45a"></b></div>
+    <div>코인 <b id="stGold" style="color:#ffd45a"></b></div>
   </div>
   <div id="portrait"><span id="pIcon"></span><div id="lvl">3</div><div id="moreBtn">더보기</div></div>
   <div id="mid" class="panel">
@@ -56,25 +56,25 @@
     <div class="gauge" id="mpg"><i id="mpf"></i><span id="mpt"></span></div>
     <div id="xpbar"><div id="xpf"></div></div>
   </div>
-  <div id="items" class="panel"><div class="it" id="it0"></div><div class="it" id="it1"></div><div class="it" id="it2"></div><div class="it" id="it3"></div><div class="it" id="it4"></div><div class="it" id="it5"></div><div id="shopBtn">🛒 상점 [P]</div><div id="recBtn">🏠 [B]</div></div>
+  <div id="items" class="panel"><div class="it" id="it0"></div><div class="it" id="it1"></div><div class="it" id="it2"></div><div class="it" id="it3"></div><div class="it" id="it4"></div><div class="it" id="it5"></div><div id="shopBtn">🛒 매점 [P]</div><div id="recBtn">🏠 [B]</div></div>
 </div>
 <div id="start">
 <div id="startIn">
-  <div id="csTop"><span class="csLogo">MINI ARENA</span><span id="csMsg">챔피언을 선택하세요</span><span class="csMode">2 VS 2</span></div>
+  <div id="csTop"><span class="csLogo">몇 세트 남으셨어요</span><span id="csMsg">오늘 운동할 회원을 고르세요</span><span class="csMode">2 VS 2</span></div>
   <div id="csMain">
     <div id="csL" class="csTeam">
       <div class="csTn">아군</div>
-      <div class="slot on" id="slotMe"><div class="sph" id="meSph"></div><div class="sti"><span class="sn">나</span><span class="sc" id="meSc">챔피언 선택 중...</span></div><div class="ssp" id="meSsp"></div></div>
+      <div class="slot on" id="slotMe"><div class="sph" id="meSph"></div><div class="sti"><span class="sn">나</span><span class="sc" id="meSc">회원 선택 중...</span></div><div class="ssp" id="meSsp"></div></div>
       <div class="slot"><div class="sph q">?</div><div class="sti"><span class="sn">아군 AI</span><span class="sc">자동 선택</span></div></div>
     </div>
     <div id="csC">
-      <div id="csHero"><div id="hrImg"></div><div id="hrTxt"><div id="hrName">챔피언 선택</div><div id="hrRole"></div></div></div>
+      <div id="csHero"><div id="hrImg"></div><div id="hrTxt"><div id="hrName">회원 선택</div><div id="hrRole"></div></div></div>
       <div id="csGrid">
       </div>
       <div id="csSp">
         <div class="spb" data-r="0"><span class="spk">D</span><div class="spi"></div></div>
         <div class="spb" data-r="1"><span class="spk">F</span><div class="spi"></div></div>
-        <div id="spPop"><div class="spH">소환사 주문</div><div id="spGrid"></div><div id="spD2"></div></div>
+        <div id="spPop"><div class="spH">비장의 카드</div><div id="spGrid"></div><div id="spD2"></div></div>
       </div>
     </div>
     <div id="csR" class="csTeam">
@@ -83,22 +83,22 @@
       <div class="slot foe"><div class="sph q">?</div><div class="sti"><span class="sn">상대 AI 2</span><span class="sc">선택 대기</span></div></div>
       <div id="csOpts">
         <div class="opH">게임 모드</div>
-        <div class="modes"><div class="mode on" id="modeN"><b>일반</b><span>표준 규칙</span></div><div class="mode" id="augBtn"><b>✦ 증강</b><span>3지선다 증강 4번 선택</span></div><div class="mode" id="urfBtn"><b>⚡ 우르프</b><span>쿨타임 단축 · 마나 소모 없음 · 시작 골드 3000</span></div></div>
+        <div class="modes"><div class="mode on" id="modeN"><b>일반</b><span>표준 규칙</span></div><div class="mode" id="augBtn"><b>✦ 특훈</b><span>3지선다 특훈 4번 선택</span></div><div class="mode" id="urfBtn"><b>⚡ 무제한 이용권</b><span>쿨타임 단축 · 기력 소모 없음 · 시작 코인 3000</span></div></div>
         <div class="opH">진영</div>
-        <div class="sides"><div class="side on" data-s="0">블루 진영</div><div class="side red" data-s="1">레드 진영</div></div>
+        <div class="sides"><div class="side on" data-s="0">청팀</div><div class="side red" data-s="1">홍팀</div></div>
         <div class="opH">AI 난이도</div>
         <div class="dd" id="ddDiff"><div class="ddb" id="ddBtn"></div><div class="ddl" id="ddList"></div></div>
       </div>
     </div>
   </div>
-  <div id="csBot"><div class="tbtn" id="recOpen">📊 전적 · 숙련도</div><button id="lockBtn" disabled>챔피언 확정</button></div>
+  <div id="csBot"><div class="tbtn" id="recOpen">📊 전적 · 숙련도</div><button id="lockBtn" disabled>이 회원으로 등록</button></div>
 </div>
 </div>
 <div id="load">
   <div class="ldRow" id="ldTop"></div>
   <div id="ldVs">VS</div>
   <div class="ldRow" id="ldBot"></div>
-  <div id="ldMsg">게임을 불러오는 중...</div>
+  <div id="ldMsg">헬스장 문 여는 중...</div>
 </div>
 <div id="recP"><div id="recBox" class="panel"><div id="recHead"><span>📊 전적 · 숙련도</span><span id="recX">✕</span></div><div id="recTabs"><span class="rtab on" data-t="0">전적</span><span class="rtab" data-t="1">숙련도</span></div><div id="recBody"></div><div id="recFoot"><button id="recReset">기록 초기화</button></div></div></div>
 <div id="end">
@@ -110,27 +110,25 @@
 <div id="augPick"><div id="augTitle"></div><div id="augRow"></div></div>
 <div id="augBar"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/models.js?v=20270101"></script>
-<script src="js/stone.js?v=20270101"></script>
-<script src="js/config.js?v=20270101"></script>
-<script src="js/model.js?v=20270101"></script>
-<script src="js/world.js?v=20270101"></script>
-<script src="js/effects.js?v=20270101"></script>
-<script src="js/roster.js?v=20270101"></script>
-<script src="js/roster2.js?v=20270101"></script>
-<script src="js/roster3.js?v=20270101"></script>
-<script src="js/augment.js?v=20270101"></script>
-<script src="js/audio.js?v=20270101"></script>
-<script src="js/items.js?v=20270101"></script>
-<script src="js/units.js?v=20270101"></script>
-<script src="js/skills.js?v=20270101"></script>
-<script src="js/champions.js?v=20270101"></script>
-<script src="js/ai.js?v=20270101"></script>
-<script src="js/input.js?v=20270101"></script>
-<script src="js/ui.js?v=20270101"></script>
-<div id="dpTitle"><i>MINI ARENA</i><b>협곡 듀오전</b><span>챔피언 고르고 2 VS 2</span><button type="button">▶ 게임 시작</button></div>
-<script src="js/title.js?v=20270101"></script>
-<div id="dpHook"><strong>아군 탓 금지 ㅋ</strong><b>협곡 듀오전</b><small>탭하면 바로 시작</small></div>
-<script src="js/hook.js?v=20270101"></script>
+<script src="js/gym.js?v=20270201"></script>
+<script src="js/config.js?v=20270201"></script>
+<script src="js/model.js?v=20270201"></script>
+<script src="js/world.js?v=20270201"></script>
+<script src="js/effects.js?v=20270201"></script>
+<script src="js/roster.js?v=20270201"></script>
+<script src="js/roster2.js?v=20270201"></script>
+<script src="js/roster3.js?v=20270201"></script>
+<script src="js/augment.js?v=20270201"></script>
+<script src="js/audio.js?v=20270201"></script>
+<script src="js/items.js?v=20270201"></script>
+<script src="js/gymicon.js?v=20270201"></script>
+<script src="js/units.js?v=20270201"></script>
+<script src="js/skills.js?v=20270201"></script>
+<script src="js/champions.js?v=20270201"></script>
+<script src="js/ai.js?v=20270201"></script>
+<script src="js/input.js?v=20270201"></script>
+<script src="js/ui.js?v=20270201"></script>
+<div id="dpTitle"><b>몇 세트 <br>남으셨어요</b><span>벤치 하나를 두고 벌이는 헬스장 2 대 2</span><svg viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="600" cy="640" rx="560" ry="20" fill="#0004"/><g stroke="#1a1d26" stroke-width="7" stroke-linejoin="round"><path d="M440 400h26v240h-26zM734 400h26v240h-26z" fill="#ffd23c"/><rect x="450" y="520" width="300" height="46" rx="16" fill="#e5443c"/><rect x="500" y="566" width="30" height="74" fill="#2b2f3a"/><rect x="670" y="566" width="30" height="74" fill="#2b2f3a"/><rect x="330" y="404" width="540" height="16" rx="8" fill="#c6cedb"/><rect x="366" y="326" width="30" height="172" rx="10" fill="#e5443c"/><rect x="336" y="346" width="28" height="132" rx="10" fill="#3b7ddd"/><rect x="804" y="326" width="30" height="172" rx="10" fill="#e5443c"/><rect x="836" y="346" width="28" height="132" rx="10" fill="#3b7ddd"/><path d="M520 500h160l-8 62h-144z" fill="#fff"/><path d="M530 520h140M528 538h144" stroke="#4fc3a1" stroke-width="6"/></g><g transform="translate(200 0) scale(1 1)" stroke="#1a1d26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 470l-14 150h52l14-110 14 110h52l-14-150z" fill="#2b2f3a"/><path d="M-78 618h70v26h-86q0-20 16-26zM10 618h64q22 6 22 26h-86z" fill="#fff"/><path d="M-96 268q-6 130 34 214h124q40-84 34-214-96-44-192 0z" fill="#4a8fff"/><path d="M-94 270q-58 14-62 92-4 66 44 84l22-34q-26-18-20-58l22-38z" fill="#f2c199"/><path d="M92 270q66 20 84 86 40 10 96-8l12 40q-86 40-136 16-44-26-60-70z" fill="#f2c199"/><path d="M276 340l64-20 18 6-14 14 30 10-30 14 8 16-60 12z" fill="#f2c199"/><rect x="-30" y="216" width="60" height="50" fill="#f2c199"/><circle cx="0" cy="150" r="88" fill="#f2c199"/><path d="M-90 150q-14-104 90-106 104 2 90 98-16-46-44-52-70 14-110-8-22 22-26 68z" fill="#30333d"/><path d="M-88 118q88-34 176 0" stroke="#fff" stroke-width="17" fill="none"/><path d="M18 128l50 22M-46 118l36 26" stroke-width="13"/><circle cx="40" cy="166" r="15" fill="#fff" stroke-width="5"/><circle cx="46" cy="168" r="5" fill="#1a1d26"/><circle cx="-24" cy="160" r="15" fill="#fff" stroke-width="5"/><circle cx="-17" cy="162" r="5" fill="#1a1d26"/><path d="M-8 206q26-18 52 2" fill="none"/><path d="M78 112q14 18 2 28-14-6-2-28z" fill="#8fe0ff" stroke-width="4"/></g><g transform="translate(1000 0) scale(-1 1)" stroke="#1a1d26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 470l-14 150h52l14-110 14 110h52l-14-150z" fill="#2b2f3a"/><path d="M-78 618h70v26h-86q0-20 16-26zM10 618h64q22 6 22 26h-86z" fill="#fff"/><path d="M-96 268q-6 130 34 214h124q40-84 34-214-96-44-192 0z" fill="#e5443c"/><path d="M-94 270q-58 14-62 92-4 66 44 84l22-34q-26-18-20-58l22-38z" fill="#d99a6a"/><path d="M92 270q66 20 84 86 40 10 96-8l12 40q-86 40-136 16-44-26-60-70z" fill="#d99a6a"/><path d="M276 340l64-20 18 6-14 14 30 10-30 14 8 16-60 12z" fill="#d99a6a"/><rect x="-30" y="216" width="60" height="50" fill="#d99a6a"/><circle cx="0" cy="150" r="88" fill="#d99a6a"/><path d="M-88 160q-8-20 0-40M-74 70q70-60 146 0" fill="none" stroke-width="5"/><path d="M18 128l50 22M-46 118l36 26" stroke-width="13"/><circle cx="40" cy="166" r="15" fill="#fff" stroke-width="5"/><circle cx="46" cy="168" r="5" fill="#1a1d26"/><circle cx="-24" cy="160" r="15" fill="#fff" stroke-width="5"/><circle cx="-17" cy="162" r="5" fill="#1a1d26"/><path d="M-8 206q26-18 52 2" fill="none"/><path d="M78 112q14 18 2 28-14-6-2-28z" fill="#8fe0ff" stroke-width="4"/><path d="M-56 196q50 60 104 8-6 50-52 52-44-6-52-60z" fill="#4a3020"/><path d="M-8 212q26-14 50 0" stroke="#fff" stroke-width="6" fill="none"/></g></svg><button type="button">오늘도 등록하기</button></div>
+<script src="js/title.js?v=20270201"></script>
 </body>
 </html>

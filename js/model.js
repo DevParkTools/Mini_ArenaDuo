@@ -1,29 +1,54 @@
 'use strict';
+const MD_GEO = { b: THREE.BoxGeometry, c: THREE.CylinderGeometry, s: THREE.SphereGeometry, t: THREE.TorusGeometry };
 function mdGeo(model, name, slot) {
   const key = model + '.' + name + '.' + slot;
   let g = mdGeoCache.get(key);
   if (g) return g;
-  const bin = atob(MD[model][name].g[slot]);
-  const u8 = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-  const head = new Uint32Array(u8.buffer, 0, 2);
-  const nv = head[0];
-  const ps = new Int16Array(u8.buffer, 8, nv * 3);
-  const ns = new Int8Array(u8.buffer, 8 + nv * 6, nv * 3);
-  const cs = new Uint8Array(u8.buffer, 8 + nv * 9, nv * 3);
+  const list = MD[model][name].g[slot];
+  const made = [];
+  let nv = 0;
+  let ni = 0;
+  const dm = new THREE.Object3D();
+  for (let i = 0; i < list.length; i++) {
+    const q = list[i];
+    const a = q[1];
+    const e = new MD_GEO[q[0]](a[0], a[1], a[2], a[3]);
+    dm.position.set(q[2], q[3], q[4]);
+    dm.rotation.set(q[6], q[7], q[8]);
+    dm.scale.set(q[9] || 1, q[10] || 1, q[11] || 1);
+    dm.updateMatrix();
+    e.applyMatrix4(dm.matrix);
+    made.push(e);
+    nv += e.attributes.position.count;
+    ni += e.index.count;
+  }
   const pos = new Float32Array(nv * 3);
   const nrm = new Float32Array(nv * 3);
   const col = new Float32Array(nv * 3);
-  for (let i = 0; i < nv * 3; i++) {
-    pos[i] = ps[i] / 3500;
-    nrm[i] = ns[i] / 127;
-    col[i] = cs[i] / 255;
+  const idx = new Uint16Array(ni);
+  let vo = 0;
+  let io = 0;
+  for (let i = 0; i < made.length; i++) {
+    const e = made[i];
+    const n = e.attributes.position.count;
+    const c = list[i][5];
+    pos.set(e.attributes.position.array, vo * 3);
+    nrm.set(e.attributes.normal.array, vo * 3);
+    for (let k = 0; k < n; k++) {
+      col[(vo + k) * 3] = (c >> 16 & 255) / 255;
+      col[(vo + k) * 3 + 1] = (c >> 8 & 255) / 255;
+      col[(vo + k) * 3 + 2] = (c & 255) / 255;
+    }
+    for (let k = 0; k < e.index.count; k++) idx[io + k] = e.index.array[k] + vo;
+    vo += n;
+    io += e.index.count;
+    e.dispose();
   }
   g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.setIndex(new THREE.BufferAttribute(new Uint16Array(u8.buffer, 8 + nv * 12, head[1]), 1));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
   g.computeBoundingSphere();
   mdGeoCache.set(key, g);
   return g;
@@ -114,151 +139,76 @@ function shadowed(g) {
 const SNOW_N = 360;
 const snowPos = new Float32Array(SNOW_N * 3);
 const snowGeo = new THREE.BufferGeometry();
-const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.55, depthWrite: false }));
-function paintBridge(c, stone) {
+const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.18, depthWrite: false }));
+function paintBridge(c) {
   const g = c.getContext('2d');
-  g.fillStyle = '#6a8097';
+  g.fillStyle = '#3d4452';
   g.fillRect(0, 0, 2048, 512);
   let sd = 7;
   function rn() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
-  if (stone) {
-    for (let x = 0; x < 2048; x += 192) {
-      for (let y = 0; y < 512; y += 192) g.drawImage(stone, x, y, 192, 192);
-    }
-    g.fillStyle = 'rgba(12,26,52,0.22)';
-    g.fillRect(0, 0, 2048, 512);
+  for (let x = 0; x < 2048; x += 64) for (let y = 0; y < 512; y += 64) {
+    g.fillStyle = ((x + y) >> 6) & 1 ? '#424a59' : '#3a414f';
+    g.fillRect(x, y, 63, 63);
   }
-  g.strokeStyle = 'rgba(190,230,255,0.35)';
-  g.lineWidth = 1;
-  for (let i = 0; i < 40; i++) {
-    let x = rn() * 2048;
-    let y = rn() * 512;
-    g.beginPath();
-    g.moveTo(x, y);
-    for (let k = 0; k < 6; k++) { x += (rn() - 0.4) * 40; y += (rn() - 0.5) * 40; g.lineTo(x, y); }
-    g.stroke();
+  const FC = ['#6b7689', '#58a6ff', '#ffd23c', '#7d889b'];
+  for (let i = 0; i < 5200; i++) {
+    g.fillStyle = FC[(rn() * 4) | 0];
+    g.globalAlpha = 0.5;
+    g.fillRect(rn() * 2048, rn() * 512, 2, 2);
   }
-  g.fillStyle = 'rgba(255,255,255,0.07)';
-  g.fillRect(0, 192, 2048, 128);
+  g.globalAlpha = 1;
+  g.fillStyle = '#c98f52';
+  g.fillRect(260, 186, 1528, 140);
+  for (let y = 186; y < 326; y += 20) {
+    g.fillStyle = (y / 20 | 0) % 2 ? '#d59c5e' : '#c28749';
+    g.fillRect(260, y, 1528, 19);
+    g.fillStyle = 'rgba(90,50,20,0.35)';
+    for (let x = 260 + rn() * 80; x < 1788; x += 90 + rn() * 60) g.fillRect(x, y, 2, 19);
+  }
+  g.strokeStyle = '#ffd23c';
+  g.lineWidth = 6;
+  g.strokeRect(263, 189, 1522, 134);
   const gr = g.createLinearGradient(0, 0, 2048, 0);
-  gr.addColorStop(0, 'rgba(74,143,255,0.38)');
-  gr.addColorStop(0.28, 'rgba(74,143,255,0)');
-  gr.addColorStop(0.72, 'rgba(229,68,60,0)');
-  gr.addColorStop(1, 'rgba(229,68,60,0.38)');
+  gr.addColorStop(0, 'rgba(74,143,255,0.42)');
+  gr.addColorStop(0.24, 'rgba(74,143,255,0)');
+  gr.addColorStop(0.76, 'rgba(229,68,60,0)');
+  gr.addColorStop(1, 'rgba(229,68,60,0.42)');
   g.fillStyle = gr;
   g.fillRect(0, 0, 2048, 512);
-  g.strokeStyle = 'rgba(214,166,54,0.55)';
-  g.lineWidth = 4;
-  g.strokeRect(10, 10, 2028, 492);
-  g.lineWidth = 2;
-  for (let x = 128; x < 2048; x += 256) {
-    g.beginPath();
-    g.moveTo(x, 256 - 22);
-    g.lineTo(x + 22, 256);
-    g.lineTo(x, 256 + 22);
-    g.lineTo(x - 22, 256);
-    g.closePath();
-    g.stroke();
+  g.strokeStyle = '#ffd23c';
+  g.lineWidth = 5;
+  g.strokeRect(8, 8, 2032, 496);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = '900 44px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  const TX = ['원판은 제자리에', '거울 앞 셀카 금지', '땀은 닦고 가기', '덤벨 던지지 마세요'];
+  g.fillStyle = 'rgba(255,255,255,0.55)';
+  for (let i = 0; i < 4; i++) {
+    g.fillText(TX[i], 420 + i * 402, 96);
+    g.fillText(TX[(i + 2) % 4], 420 + i * 402, 420);
   }
-  g.beginPath();
-  g.arc(1024, 256, 110, 0, 6.2832);
-  g.stroke();
-  g.beginPath();
-  g.arc(1024, 256, 70, 0, 6.2832);
-  g.stroke();
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4;
-    g.beginPath();
-    g.moveTo(1024 + Math.cos(a) * 70, 256 + Math.sin(a) * 70);
-    g.lineTo(1024 + Math.cos(a) * 110, 256 + Math.sin(a) * 110);
-    g.stroke();
-  }
-  g.fillStyle = 'rgba(15,30,50,0.55)';
-  g.fillRect(0, 0, 2048, 14);
-  g.fillRect(0, 498, 2048, 14);
-  for (let i = 0; i < 70; i++) {
-    const px = rn() * 2048;
-    const py = rn() < 0.5 ? rn() * 70 : 442 + rn() * 70;
-    const rg2 = g.createRadialGradient(px, py, 2, px, py, 28 + rn() * 40);
-    rg2.addColorStop(0, 'rgba(255,255,255,0.32)');
-    rg2.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = rg2;
-    g.fillRect(px - 80, py - 80, 160, 160);
-  }
-  const eg = g.createLinearGradient(0, 14, 0, 70);
-  eg.addColorStop(0, 'rgba(235,248,255,0.3)');
-  eg.addColorStop(1, 'rgba(235,248,255,0)');
-  g.fillStyle = eg;
-  g.fillRect(0, 14, 2048, 56);
-  const eg2 = g.createLinearGradient(0, 498, 0, 442);
-  eg2.addColorStop(0, 'rgba(235,248,255,0.3)');
-  eg2.addColorStop(1, 'rgba(235,248,255,0)');
-  g.fillStyle = eg2;
-  g.fillRect(0, 442, 2048, 56);
-  g.save();
-  g.shadowColor = 'rgba(120,220,255,0.9)';
-  g.shadowBlur = 8;
-  g.strokeStyle = 'rgba(150,225,255,0.45)';
-  g.lineWidth = 2;
-  for (let i = 0; i < 22; i++) {
-    let x = rn() * 2048;
-    let y = rn() * 512;
-    g.beginPath();
-    g.moveTo(x, y);
-    for (let k = 0; k < 5; k++) { x += (rn() - 0.5) * 60; y += (rn() - 0.5) * 46; g.lineTo(x, y); }
-    g.stroke();
-  }
-  g.restore();
+  g.font = '900 58px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  g.fillStyle = 'rgba(110,62,24,0.6)';
+  g.fillText('몇 세트 남으셨어요', 1024, 258);
   for (let b = 0; b < 2; b++) {
     const cx = b === 0 ? 116 : 1932;
     const col = b === 0 ? '74,143,255' : '229,68,60';
-    const rg = g.createRadialGradient(cx, 256, 10, cx, 256, 150);
-    rg.addColorStop(0, 'rgba(' + col + ',0.35)');
-    rg.addColorStop(1, 'rgba(' + col + ',0)');
-    g.fillStyle = rg;
-    g.fillRect(cx - 150, 106, 300, 300);
-    g.strokeStyle = 'rgba(' + col + ',0.85)';
-    g.lineWidth = 4;
+    g.fillStyle = 'rgba(' + col + ',0.4)';
+    g.beginPath(); g.arc(cx, 256, 112, 0, 6.2832); g.fill();
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = 6;
     g.beginPath(); g.arc(cx, 256, 112, 0, 6.2832); g.stroke();
-    g.lineWidth = 2;
-    g.beginPath(); g.arc(cx, 256, 84, 0, 6.2832); g.stroke();
-    g.beginPath(); g.arc(cx, 256, 56, 0, 6.2832); g.stroke();
-    for (let i = 0; i < 12; i++) {
-      const a = i * Math.PI / 6;
-      g.beginPath();
-      g.moveTo(cx + Math.cos(a) * 56, 256 + Math.sin(a) * 56);
-      g.lineTo(cx + Math.cos(a) * 112, 256 + Math.sin(a) * 112);
-      g.stroke();
-    }
-    g.fillStyle = 'rgba(' + col + ',0.8)';
-    for (let i = 0; i < 6; i++) {
-      const a = i * Math.PI / 3 + Math.PI / 6;
-      const px = cx + Math.cos(a) * 98;
-      const py = 256 + Math.sin(a) * 98;
-      g.beginPath();
-      g.moveTo(px + Math.cos(a) * 12, py + Math.sin(a) * 12);
-      g.lineTo(px + Math.cos(a + 2.4) * 9, py + Math.sin(a + 2.4) * 9);
-      g.lineTo(px + Math.cos(a - 2.4) * 9, py + Math.sin(a - 2.4) * 9);
-      g.closePath();
-      g.fill();
-    }
+    g.lineWidth = 3;
+    g.beginPath(); g.arc(cx, 256, 92, 0, 6.2832); g.stroke();
   }
-  g.strokeStyle = 'rgba(160,225,255,0.22)';
-  g.lineWidth = 3;
-  g.setLineDash([26, 22]);
-  g.beginPath(); g.moveTo(260, 256); g.lineTo(1788, 256); g.stroke();
-  g.setLineDash([]);
 }
 function makeBridgeTexture() {
   const c = document.createElement('canvas');
   c.width = 2048;
   c.height = 512;
-  paintBridge(c, null);
+  paintBridge(c);
   const t = new THREE.CanvasTexture(c);
   t.anisotropy = 4;
-  const img = new Image();
-  img.onload = function () { paintBridge(c, img); t.needsUpdate = true; };
-  img.src = STONE_SRC;
   return t;
 }
 function makeSkyTexture() {
@@ -267,13 +217,28 @@ function makeSkyTexture() {
   c.height = 256;
   const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#3f6fb0');
-  gr.addColorStop(0.45, '#7fa9d6');
-  gr.addColorStop(0.8, '#bcd8ee');
-  gr.addColorStop(1, '#e3eef8');
+  gr.addColorStop(0, '#cfd8e6');
+  gr.addColorStop(1, '#8b97ab');
   g.fillStyle = gr;
   g.fillRect(0, 0, 4, 256);
+  return new THREE.CanvasTexture(c);
+}
+function makeRoomTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d');
+  for (let y = 0; y < 256; y += 32) {
+    g.fillStyle = (y >> 5) & 1 ? '#b98a58' : '#ad7d4c';
+    g.fillRect(0, y, 256, 31);
+    g.fillStyle = 'rgba(70,40,16,0.4)';
+    g.fillRect(0, y + 30, 256, 2);
+    g.fillRect((y * 37) % 256, y, 3, 32);
+    g.fillRect((y * 37 + 130) % 256, y, 3, 32);
+  }
   const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(40, 40);
   return t;
 }
 function makeCloudTexture() {

@@ -88,7 +88,7 @@ function renderRec() {
     const kda = t.g > 0 ? ((t.k + t.a) / Math.max(1, t.d)).toFixed(2) : '0.00';
     h += '<div class="rsum"><div>경기<b>' + t.g + '</b></div><div>승 / 패<b>' + t.w + ' / ' + (t.g - t.w) + '</b></div><div>승률<b>' + wr + '%</b></div><div>평균 KDA<b>' + kda + '</b></div>';
     h += '<div>총 킬<b>' + t.k + '</b></div><div>총 어시스트<b>' + t.a + '</b></div><div>최다 킬<b>' + t.bk + '</b></div><div>최다 연승<b>' + t.bstreak + '</b></div>';
-    h += '<div>최고 챔피언 피해<b>' + t.bdmg + '</b></div><div>최단 승리<b>' + (t.fast > 0 ? fmtDur(t.fast) : '-') + '</b></div><div>총 플레이<b>' + Math.floor(t.t / 60) + '분</b></div><div>총 CS<b>' + t.cs + '</b></div></div>';
+    h += '<div>최고 회원 피해<b>' + t.bdmg + '</b></div><div>최단 승리<b>' + (t.fast > 0 ? fmtDur(t.fast) : '-') + '</b></div><div>총 플레이<b>' + Math.floor(t.t / 60) + '분</b></div><div>총 CS<b>' + t.cs + '</b></div></div>';
     if (save.hist.length === 0) h += '<div class="rempty">아직 기록이 없습니다. 한 판 플레이해 보세요!</div>';
     for (let i = 0; i < save.hist.length; i++) {
       const e = save.hist[i];
@@ -250,7 +250,7 @@ function pressSkill(slot) {
   aimKey = slot;
   if (!p || !p.alive) return;
   updateMouseWorld();
-  if (!cast(p, slot, mouseX, mouseZ) && castFail) { showMsg(castFail); sfx(28); if (castFail === '마나가 부족합니다' && mpGauge && mpGauge.classList) { mpGauge.classList.add('lack'); setTimeout(function () { mpGauge.classList.remove('lack'); }, 350); } }
+  if (!cast(p, slot, mouseX, mouseZ) && castFail) { showMsg(castFail); sfx(28); if (castFail === '기력이 부족합니다' && mpGauge && mpGauge.classList) { mpGauge.classList.add('lack'); setTimeout(function () { mpGauge.classList.remove('lack'); }, 350); } }
 }
 sndEl.addEventListener('mousedown', function (e) { e.stopPropagation(); });
 sndEl.addEventListener('click', function () { toggleMute(); });

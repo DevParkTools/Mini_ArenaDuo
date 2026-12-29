@@ -119,36 +119,36 @@ function floater(u, v, t) {
 }
 const DEFS = {
   yasuo: {
-    name: '바람 검객', icon: '🍃', hp: 590, hpg: 110, mp: 100, mpg: 0, mana: false,
+    name: '봉 스트레칭족', icon: '🍃', hp: 590, hpg: 110, mp: 100, mpg: 0, mana: false,
     ad: 60, adg: 2.5, ap: 15, apg: 3, armor: 32, arg: 4.6, mr: 32, mrg: 2.05,
     speed: 3.45, as: 0.67, asg: 0.035, range: 1.75, windup: 0.22, regen: 1.3, regg: 0.18, mpr: 0, mprg: 0,
     skills: [
-      { n: '바람 베기', cd: 4, cost: 0, cds: [4, 4, 4, 4, 4], costs: [0, 0, 0, 0, 0], ic: 'K_YQ', r: 4.5 },
-      { n: '바람 방벽', cd: 25, cost: 0, cds: [25, 23, 21, 19, 17], costs: [0, 0, 0, 0, 0], ic: 'K_YW', r: 2.5 },
-      { n: '돌진 베기', cd: 0.5, cost: 0, cds: [0.5, 0.5, 0.5, 0.5, 0.5], costs: [0, 0, 0, 0, 0], ic: 'K_YE', r: 4.75 },
-      { n: '낙하 일격', cd: 70, cost: 0, cds: [70, 50, 30], costs: [0, 0, 0], ic: 'K_YR', r: 14 }
+      { n: '봉 찌르기', cd: 4, cost: 0, cds: [4, 4, 4, 4, 4], costs: [0, 0, 0, 0, 0], ic: 'K_YQ', r: 4.5 },
+      { n: '선풍기 바람막', cd: 25, cost: 0, cds: [25, 23, 21, 19, 17], costs: [0, 0, 0, 0, 0], ic: 'K_YW', r: 2.5 },
+      { n: '기구 사이로 슥', cd: 0.5, cost: 0, cds: [0.5, 0.5, 0.5, 0.5, 0.5], costs: [0, 0, 0, 0, 0], ic: 'K_YE', r: 4.75 },
+      { n: '공중 스트레칭', cd: 70, cost: 0, cds: [70, 50, 30], costs: [0, 0, 0], ic: 'K_YR', r: 14 }
     ]
   },
   azir: {
-    name: '별지기', icon: '🌟', hp: 575, hpg: 108, mp: 320, mpg: 50, mana: true,
+    name: '관장님', icon: '🌟', hp: 575, hpg: 108, mp: 320, mpg: 50, mana: true,
     ad: 56, adg: 3.5, ap: 40, apg: 9, armor: 25, arg: 5, mr: 30, mrg: 1.3,
     speed: 3.3, as: 0.625, asg: 0.05, range: 5.25, windup: 0.2, regen: 1.4, regg: 0.15, mpr: 1.6, mprg: 0.16,
     skills: [
-      { n: '별빛 돌격', cd: 8, cost: 60, cds: [14, 12, 10, 8, 6], costs: [70, 80, 90, 100, 110], ic: 'K_AQ', r: 6.6 },
-      { n: '수호병 소환', cd: 1.5, cost: 40, cds: [1.5, 1.5, 1.5, 1.5, 1.5], costs: [40, 35, 30, 25, 20], ic: 'K_AW', r: 5.0 },
-      { n: '별빛 도약', cd: 22, cost: 60, cds: [22, 20.5, 19, 17.5, 16], costs: [60, 60, 60, 60, 60], ic: 'K_AE', r: 11 },
-      { n: '별의 장벽', cd: 45, cost: 100, cds: [45, 40, 35], costs: [100, 120, 140], ic: 'K_AR', r: 6.5 }
+      { n: '트레이너 출동', cd: 8, cost: 60, cds: [14, 12, 10, 8, 6], costs: [70, 80, 90, 100, 110], ic: 'K_AQ', r: 6.6 },
+      { n: '트레이너 호출', cd: 1.5, cost: 40, cds: [1.5, 1.5, 1.5, 1.5, 1.5], costs: [40, 35, 30, 25, 20], ic: 'K_AW', r: 5.0 },
+      { n: '순찰 도는 척', cd: 22, cost: 60, cds: [22, 20.5, 19, 17.5, 16], costs: [60, 60, 60, 60, 60], ic: 'K_AE', r: 11 },
+      { n: '트레이너 장벽', cd: 45, cost: 100, cds: [45, 40, 35], costs: [100, 120, 140], ic: 'K_AR', r: 6.5 }
     ]
   },
   aatrox: {
-    name: '수정 골렘', icon: '💎', hp: 650, hpg: 114, mp: 100, mpg: 0, mana: false,
+    name: '3대 500 형님', icon: '💎', hp: 650, hpg: 114, mp: 100, mpg: 0, mana: false,
     ad: 60, adg: 5, ap: 0, apg: 0, armor: 38, arg: 4.8, mr: 32, mrg: 2.05,
     speed: 3.45, as: 0.651, asg: 0.025, range: 1.75, windup: 0.3, regen: 3, regg: 0.5, mpr: 0, mprg: 0,
     skills: [
-      { n: '수정 강타', cd: 14, cost: 0, cds: [14, 12, 10, 8, 6], costs: [0, 0, 0, 0, 0], ic: 'K_GQ', r: 6.5 },
-      { n: '수정 사슬', cd: 18, cost: 0, cds: [18, 16.5, 15, 13.5, 12], costs: [0, 0, 0, 0, 0], ic: 'K_GW', r: 8.25 },
-      { n: '파쇄 돌진', cd: 9, cost: 0, cds: [9, 8, 7, 6, 5], costs: [0, 0, 0, 0, 0], ic: 'K_GE', r: 3 },
-      { n: '수정 각성', cd: 120, cost: 0, cds: [120, 100, 80], costs: [0, 0, 0], ic: 'K_GR', r: 6 }
+      { n: '바벨 내려놓기', cd: 14, cost: 0, cds: [14, 12, 10, 8, 6], costs: [0, 0, 0, 0, 0], ic: 'K_GQ', r: 6.5 },
+      { n: '저항밴드 걸기', cd: 18, cost: 0, cds: [18, 16.5, 15, 13.5, 12], costs: [0, 0, 0, 0, 0], ic: 'K_GW', r: 8.25 },
+      { n: '레그프레스 돌진', cd: 9, cost: 0, cds: [9, 8, 7, 6, 5], costs: [0, 0, 0, 0, 0], ic: 'K_GE', r: 3 },
+      { n: '근성장 각성', cd: 120, cost: 0, cds: [120, 100, 80], costs: [0, 0, 0], ic: 'K_GR', r: 6 }
     ]
   }
 };
@@ -186,9 +186,9 @@ let masterG = null;
 const SAVE_KEY = 'miniArenaSave1';
 const SV_KINDS = ['azir', 'yasuo', 'aatrox'];
 const MS_XP = [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200];
-const MS_NAME = ['입문', '견습', '숙련', '정예', '베테랑', '달인', '명인', '마스터', '그랜드마스터', '전설'];
+const MS_NAME = ['무료 체험', '한 달 회원', '석 달 회원', '반년 회원', '일 년 회원', '새벽반', '고인물', '터줏대감', '부관장', '헬스장 지박령'];
 const MS_DM = [0.7, 1, 1.3, 1.6];
-const KIND_NAME = { azir: '별지기', yasuo: '바람 검객', aatrox: '수정 골렘' };
+const KIND_NAME = { azir: '관장님', yasuo: '봉 스트레칭족', aatrox: '3대 500 형님' };
 const KIND_ICON = { azir: 'P_AZ', yasuo: 'P_YA', aatrox: 'P_AX' };
 const DIFF_NAME = ['쉬움', '보통', '어려움', '익스트림'];
 function newMs() { return { xp: 0, g: 0, w: 0, k: 0, d: 0, a: 0 }; }

@@ -12,7 +12,7 @@ function createInhib(team, x) {
   u.colR = 1.7;
   u.barW = 70;
   u.headY = 3.0;
-  u.name = '억제기';
+  u.name = '정수기';
   structList.push(u);
   return u;
 }
@@ -29,7 +29,7 @@ function createNexus(team, x) {
   u.barW = 120;
   u.headY = 5.2;
   u.targetable = false;
-  u.name = '넥서스';
+  u.name = '벤치프레스';
   structList.push(u);
   return u;
 }
@@ -323,7 +323,7 @@ function damage(src, dst, amount, type) {
   if (cs !== null && cs.isChamp && dst.isChamp) dst.dmgTs[cs.cid] = gameTime;
   if (dst.kind === 'tower' && !dst.temp && src !== null && src.isChamp && !allyMinionNear(dst, src.team, 10)) {
     a *= 0.2;
-    if (src === player && gameTime - siegeMsgT > 4) { siegeMsgT = gameTime; showMsg('주변에 아군 미니언이 없어 포탑 피해 80% 감소'); }
+    if (src === player && gameTime - siegeMsgT > 4) { siegeMsgT = gameTime; showMsg('주변에 아군 신입이 없어 파워랙 피해 80% 감소'); }
   }
   if (src !== null && (src.kind === 'melee' || src.kind === 'ranged') && (dst.isChamp || dst.isStruct)) a *= 0.5;
   if (src !== null && src.kind === 'yasuo' && (dst.cannon || dst.sup)) a *= 1.2;
@@ -434,7 +434,7 @@ function killLog(k, d) {
 function structLog(d) {
   const row = kfRow();
   kfIcon(row, d.kind === 'inhib' ? '💠' : '🗼', d.team);
-  kfSpan(row, (d.team === 0 ? '아군 ' : '적 ') + (d.kind === 'inhib' ? '억제기' : '포탑') + ' 파괴', TEAM_CSS[d.team]);
+  kfSpan(row, (d.team === 0 ? '아군 ' : '적 ') + (d.kind === 'inhib' ? '정수기' : '파워랙') + ' 파괴', TEAM_CSS[d.team]);
 }
 function tickKf(dt) {
   for (let i = kfList.length - 1; i >= 0; i--) {
@@ -534,7 +534,7 @@ function updateSigils(dt) {
       d.sigil.visible = true;
       d.sigil.rotation.y = sigT * 0.8;
       d.sigil.userData.s.position.y = 0.9 + Math.sin(sigT * 3) * 0.15;
-      if (!d.hinted && my === player) { d.hinted = true; showMsg('별의 표식! 가까이 가서 우클릭하면 별의 탑을 세웁니다'); }
+      if (!d.hinted && my === player) { d.hinted = true; showMsg('추가 입고 표식! 가까이 가서 우클릭하면 추가 입고 랙을 세웁니다'); }
     } else if (d.sigil !== null && d.sigil.visible) d.sigil.visible = false;
   }
 }
@@ -555,7 +555,7 @@ function placeSolar(az, d) {
   u.armor = u.mr = Math.min(90, 30 + (lv - 1) * 60 / 17);
   u.range = 6.6;
   u.period = 1.2;
-  u.name = '별의 탑';
+  u.name = '추가 입고 랙';
   u.atkCd = 5;
   u.buildT = 1;
   u.targetable = false;
@@ -600,7 +600,7 @@ function removeTemp(d) {
   sfx(22, d.x, d.z);
 }
 function expireTemp(d) {
-  showMsg(d.team === 0 ? '아군 팀 포탑이 파괴되었습니다' : '적 팀 포탑이 파괴되었습니다');
+  showMsg(d.team === 0 ? '아군 팀 파워랙이 파괴되었습니다' : '적 팀 파워랙이 파괴되었습니다');
   removeTemp(d);
 }
 let hitStopT = 0;

@@ -264,10 +264,10 @@ function tryBuy(k) {
   curBatch = ++buyBatch;
   curRecPos = -1;
   const r = buyItem(p, k);
-  if (r === 1) showMsg('골드가 부족합니다');
-  else if (r === 2) showMsg('이미 보유한 아이템입니다');
+  if (r === 1) showMsg('코인이 부족합니다');
+  else if (r === 2) showMsg('이미 보유한 용품입니다');
   else if (r === 3) showMsg('인벤토리가 가득 찼습니다');
-  else if (r === 4) showMsg('가죽 장화가 필요합니다');
+  else if (r === 4) showMsg('실내용 운동화가 필요합니다');
   else { sfx(8); refreshStats(); refreshShop(); }
 }
 let itemTipIdx = -1;
@@ -293,10 +293,10 @@ function tryRecBuy() {
   const p = player;
   if (!canShop(p)) { showMsg('기지에서만 구매할 수 있습니다'); return; }
   const n = recBuy(p);
-  if (n > 0) { sfx(8); showMsg('추천 아이템 ' + n + '개 구매'); refreshStats(); refreshShop(); }
-  else if (n === -2) showMsg('골드가 부족합니다');
+  if (n > 0) { sfx(8); showMsg('추천 용품 ' + n + '개 구매'); refreshStats(); refreshShop(); }
+  else if (n === -2) showMsg('코인이 부족합니다');
   else if (n === -4) showMsg('인벤토리가 가득 찼습니다');
-  else showMsg('구매할 추천 아이템이 없습니다');
+  else showMsg('구매할 추천 용품이 없습니다');
 }
 function tryUndo() {
   const p = player;
@@ -449,7 +449,7 @@ function updateHud(dt) {
         el.mpf.style.background = '#e0384a';
         el.mpt.style.color = '#fff';
         el.mpf.style.width = Math.min(100, rt * 10) + '%';
-        el.mpt.textContent = '수정 각성 ' + rt.toFixed(1) + '초';
+        el.mpt.textContent = '근성장 각성 ' + rt.toFixed(1) + '초';
       }
     }
   } else {
@@ -468,7 +468,7 @@ function updateHud(dt) {
       el.mpf.style.background = rdy ? '#ffffff' : '';
       el.mpt.style.color = rdy ? '#1a2a44' : '';
       el.mpf.style.width = (p.mp / p.maxMp * 100) + '%';
-      el.mpt.textContent = p.def.mana ? mp + ' / ' + Math.floor(p.maxMp) : (p.kind === 'aatrox' ? (rdy ? '수정 태세 준비' : '수정 태세 ' + mp + '%') : (rdy ? '바람 100% · 보호막 준비' : '바람 ' + mp + '%'));
+      el.mpt.textContent = p.def.mana ? mp + ' / ' + Math.floor(p.maxMp) : (p.kind === 'aatrox' ? (rdy ? '펌핑 태세 준비' : '펌핑 태세 ' + mp + '%') : (rdy ? '유연함 100% · 보호막 준비' : '유연함 ' + mp + '%'));
     }
   }
   const xp = p.level >= MAX_LEVEL ? 100 : Math.floor(p.xp / xpNeed(p.level) * 100);
@@ -563,14 +563,14 @@ function updateHud(dt) {
   }
   if (teamKills[0] !== last.sb) { last.sb = teamKills[0]; el.sb.textContent = teamKills[0]; }
   if (teamKills[1] !== last.sr) { last.sr = teamKills[1]; el.sr.textContent = teamKills[1]; }
-  const kda = (urf ? '⚡URF  ' : (augMode ? '✦증강  ' : '')) + p.kills + '/' + p.deaths + '/' + p.assists + '   CS ' + p.cs;
+  const kda = (urf ? '⚡URF  ' : (augMode ? '✦특훈  ' : '')) + p.kills + '/' + p.deaths + '/' + p.assists + '   CS ' + p.cs;
   if (kda !== last.kda) { last.kda = kda; el.kda.textContent = kda; }
   if (!p.alive) {
     const ds = Math.ceil(p.respawnT);
     if (ds !== last.deadSec) {
       last.deadSec = ds;
       el.dead.style.display = 'flex';
-      el.dead.textContent = '부활까지 ' + ds + '초';
+      el.dead.textContent = '복귀까지 ' + ds + '초';
     }
   } else if (last.deadSec !== -1) {
     last.deadSec = -1;
@@ -624,8 +624,8 @@ function drawHud(dt) {
     hctx.fillStyle = 'rgba(255,70,70,' + (0.65 + Math.sin(gameTime * 10) * 0.3) + ')';
     hctx.strokeStyle = 'rgba(0,0,0,0.8)';
     hctx.lineWidth = 4;
-    hctx.strokeText('⚠ 적 포탑이 공격 중!', W / 2, 96);
-    hctx.fillText('⚠ 적 포탑이 공격 중!', W / 2, 96);
+    hctx.strokeText('⚠ 적 파워랙이 공격 중!', W / 2, 96);
+    hctx.fillText('⚠ 적 파워랙이 공격 중!', W / 2, 96);
   }
   for (let i = 0; i < orbs.length; i++) {
     const o = orbs[i];
@@ -1015,7 +1015,7 @@ let loadPick = null;
 let loading = false;
 let portR = null;
 const portCache = {};
-const KIND_ROLE = { azir: '별의 인도자', yasuo: '떠도는 검사', aatrox: '깨어난 바위' };
+const KIND_ROLE = { azir: '트레이너를 부르는 자', yasuo: '몸 풀러 왔다가 세 시간째', aatrox: '인사하면 자세를 봐 준다' };
 for (const k in EXT) KIND_ROLE[k] = EXT[k].role;
 const ROLE_ORDER = ['전사', '탱커', '암살자', '마법사', '원딜', '지원가'];
 const BASE_CLS = { azir: '마법사', yasuo: '전사', aatrox: '전사' };

@@ -397,7 +397,7 @@ function castYasuo(u, slot, tx, tz, eq) {
     const cd = cx * cx + cz * cz;
     if (cd < bd) { bd = cd; best = e; }
   }
-  if (!best) { castFail = '공중에 뜬 적 챔피언이 없습니다'; return false; }
+  if (!best) { castFail = '공중에 뜬 적 회원이 없습니다'; return false; }
   u.dashT = 0;
   u.dashKind = 0;
   u.eqQueued = false;
@@ -760,7 +760,7 @@ function castAzir(u, slot, tx, tz) {
   const nx = dx / d;
   const nz = dz / d;
   if (slot === 1) {
-    if (u.wCharges <= 0) { castFail = '충전된 별 수호병가 없습니다'; return false; }
+    if (u.wCharges <= 0) { castFail = '충전된 트레이너가 없습니다'; return false; }
     const r = Math.min(d, 5.0);
     pushOutStruct(clampX(u.x + nx * r), clampZ(u.z + nz * r), 0.5);
     spawnSoldier(u, outX, outZ);
@@ -778,7 +778,7 @@ function castAzir(u, slot, tx, tz) {
       const s = soldiers[i];
       if (s.on && s.owner === u) n++;
     }
-    if (n === 0) { castFail = '별 수호병가 없습니다'; return false; }
+    if (n === 0) { castFail = '트레이너가 없습니다'; return false; }
     const r = Math.min(d, SOL_CTRL);
     const px = clampX(u.x + nx * r);
     const pz = clampZ(u.z + nz * r);
@@ -816,11 +816,11 @@ function castAzir(u, slot, tx, tz) {
       const cd = cx * cx + cz * cz;
       if (cd < bd) { bd = cd; best = s; }
     }
-    if (!best) { castFail = '사거리 내 별 수호병가 없습니다'; return false; }
+    if (!best) { castFail = '사거리 내 트레이너가 없습니다'; return false; }
     const ex = best.x - u.x;
     const ez = best.z - u.z;
     const el = Math.sqrt(ex * ex + ez * ez);
-    if (el < 0.8) { castFail = '수호병이 너무 가깝습니다'; return false; }
+    if (el < 0.8) { castFail = '트레이너가 너무 가깝습니다'; return false; }
     u.dvx = ex / el * AZ_E_SPD;
     u.dvz = ez / el * AZ_E_SPD;
     u.dashT = 3.5;
@@ -862,7 +862,7 @@ function cast(u, slot, tx, tz) {
   if (u.sl[slot] <= 0) { castFail = '아직 배우지 않은 스킬입니다'; return false; }
   if (u.cd[slot] > 0) { castFail = '재사용 대기 중'; return false; }
   const cost = skCost(u, slot);
-  if (u.def.mana && u.mp < cost) { castFail = '마나가 부족합니다'; return false; }
+  if (u.def.mana && u.mp < cost) { castFail = '기력이 부족합니다'; return false; }
   const ok = ext ? ext.cast(u, slot, tx, tz) : u.kind === 'yasuo' ? castYasuo(u, slot, tx, tz, eq) : (u.kind === 'aatrox' ? castAatrox(u, slot, tx, tz) : castAzir(u, slot, tx, tz));
   if (!ok) return false;
   if (u.kind === 'yasuo' && slot === 0 && !eq) u.lockT = Math.max(u.lockT, u.bigQ ? 0.3 : 0.22);
@@ -909,7 +909,7 @@ function useSummoner(u, idx, tx, tz) {
         const d2 = mx * mx + mz * mz;
         if (d2 < fd) { fd = d2; far = c; }
       }
-      if (u !== player || far === null) { spFail = '사거리 내 적 챔피언이 없습니다'; return false; }
+      if (u !== player || far === null) { spFail = '사거리 내 적 회원이 없습니다'; return false; }
       u.spQ = idx;
       u.spT = far;
       u.spUntil = gameTime + 6;
