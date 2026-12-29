@@ -84,7 +84,7 @@ function updateCamera(dt) {
   let shz = 0;
   if (shakeT > 0) {
     shakeT -= dt;
-    const sk = shakeA * Math.max(0, shakeT) / 0.4;
+    const sk = shakeA * Math.max(0, shakeT) * 0.75;
     shx = (Math.random() - 0.5) * sk;
     shz = (Math.random() - 0.5) * sk;
   }
