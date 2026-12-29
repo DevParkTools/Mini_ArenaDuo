@@ -1310,6 +1310,6 @@ function frame(now) {
   else if (hitStopT > 0) { hitStopT -= dt; dt *= 0.06; }
   if (duelNet === null && started && !settingsOpen && !augPause) { update(dt); musicTick(); qHumTick(); }
   updateSnow(dt);
-  renderer.render(scene, camera);
+  GFX.render();
 }
 requestAnimationFrame(frame);
