@@ -33,7 +33,7 @@ function arBegin() {
 if (!DUEL_CHILD) Duel.setup({
   game: 'Mini_ArenaDuo', title: '벤치 쟁탈 2 대 2', desc: '나와 AI 한 명이 한 팀입니다. 상대 기지를 먼저 부수거나 8분 동안 더 많이 쫓아내면 이깁니다. 회원 선택 화면에서 마지막에 고른 회원으로 나갑니다.', top: 6, topTall: 6,
   theme: { accent: '#ffd23c', accentInk: '#1a1d26', bg: '#1b1f2b', ink: '#ffffff', line: '#ffd23c' },
-  launcher: { text: '대전하기', css: 'right:calc(env(safe-area-inset-right,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px + clamp(0px,(100vh - 100vw) * 1000,100% - 226px))', when: function () { return !started && !loading; } },
+  launcher: { text: '대전하기', css: 'right:calc(env(safe-area-inset-right,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px + clamp(0px,(100vh - 100vw) * 1000,100% - 226px))', when: function () { return !started && !loading && (innerWidth > innerHeight || document.getElementById('dpTitle') === null); } },
   prepare: function (m) {
     arClose();
     duelIdle = true;
@@ -75,3 +75,4 @@ if (!DUEL_CHILD) Duel.setup({
     document.body.classList.remove('arena-host');
   }
 });
+if (!DUEL_CHILD) DPRotate.button({ css: 'left:12px;bottom:12px', when: function () { return !Duel.on && !Duel.menu && document.getElementById('dpTitle') !== null; } });

@@ -275,17 +275,9 @@ sfxRange.addEventListener('change', saveSet);
 musRange.addEventListener('change', saveSet);
 sfxRange.addEventListener('input', function () { sfxVol = sfxRange.value / 100; if (sfxG) sfxG.gain.value = 0.7 * sfxVol; });
 musRange.addEventListener('input', function () { musVol = musRange.value / 100; if (musG) musG.gain.value = 0.16 * musVol; });
-function lockLandscape() {
-  const so = window.screen && window.screen.orientation;
-  if (so && so.lock) so.lock('landscape').catch(function () { showMsg('화면 회전 잠금을 해제하고 가로로 돌려주세요'); });
-  else showMsg('기기를 가로로 돌려주세요');
-}
+if (!DPRotate.can) $('rotBtn').style.display = 'none';
 $('rotBtn').addEventListener('click', function () {
-  const d = document.documentElement;
-  const rq = d.requestFullscreen || d.webkitRequestFullscreen;
-  const r = rq ? rq.call(d) : null;
-  if (r && r.then) r.then(lockLandscape, lockLandscape);
-  else lockLandscape();
+  DPRotate.toggle();
   setSettings(false);
 });
 window.addEventListener('mousedown', initAudio);
